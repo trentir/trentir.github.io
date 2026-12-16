@@ -1,0 +1,2061 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Languagochi · Берег</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173c36;background:#f4f3eb;font:16px/1.48 system-ui,sans-serif}main,header{width:min(1150px,94%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{height:74px}strong{font-size:22px;letter-spacing:-1px}strong:before{content:'';display:inline-block;width:22px;height:22px;border-radius:50% 50% 50% 0;background:#f59a51;transform:rotate(-25deg);margin-right:9px;vertical-align:-3px}h1,h2,h3,p{margin:0 0 12px}h1,h2{font: bold 32px/1.08 Georgia,serif;letter-spacing:-1px}h1{font-size:clamp(39px,5vw,68px)}small,.tiny{font-size:13px;font-weight:600;color:#506960}button,input{font:inherit;padding:11px 15px;border-radius:13px;border:1px solid #cad6cc;background:#fffefa;color:inherit;max-width:100%;cursor:pointer;font-weight:600}button:hover:enabled{border-color:#155f50;box-shadow:0 2px #155f50}button:disabled{opacity:.55;cursor:default}.primary,.sel{background:#145747;color:white;border-color:#145747}.hero{background:#cee8de;border-radius:28px;overflow:hidden}.hero section{padding:42px 5% 0;max-width:790px}.hero svg,aside svg{display:block;width:100%}.start,.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.box,.entry,aside{border-radius:22px;background:#fffefa;border:1px solid #e1e3d8;padding:22px;min-width:0;overflow-wrap:anywhere}input{width:100%;margin:6px 0 15px;cursor:text}.layout{grid-template-columns:245px minmax(0,1fr) 235px;align-items:start}aside{position:sticky;top:10px;padding:17px;font-size:14px}aside:first-child{background:#dcece1}aside svg{width:calc(100% + 34px);margin:8px -17px}aside h2{font-size:26px}hr{border:none;border-top:1px solid #cfdcd2;margin:14px 0}.meter{height:7px;border-radius:6px;background:#c4d9cd;margin:7px 0 12px}.meter div{height:100%;border-radius:inherit;background:#26775c}.pill{display:inline-block;border-radius:18px;padding:6px 11px;background:#ffe5af;font-size:14px;font-weight:650}.person{display:flex;align-items:center;gap:10px;margin:14px 0}.avatar{flex:none;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;font-weight:750;background:#ffd6b2}.person:nth-child(odd) .avatar{background:#d4e4f8}.feed{border-left:2px solid #cddcd1;margin:20px 11px;padding-left:22px}.note{position:relative;margin:0 0 22px;overflow-wrap:anywhere}.note:before{content:'';position:absolute;left:-29px;top:6px;border-radius:50%;width:12px;height:12px;background:#4b8974;border:1px solid ivory}.note b,.choice small{display:block}.note:first-child{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(-5px);opacity:.2}}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}.choice{width:100%;text-align:left;margin:5px 0}.quote{font:bold 24px/1.25 Georgia,serif;margin:13px 0}.draft,.tip{background:#edf3ed;padding:13px;border-radius:13px;margin:12px 0}.tip{background:#fff0d6}.axis{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0}.axis span{border-top:5px solid #c5d3ca;padding-top:4px;text-align:center;font-size:13px}.axis .on{border-color:#da7837;color:#854111;font-weight:bold}.help button{font-size:14px;padding:8px}.progress{font-size:14px;color:#527168}.entry{margin-bottom:16px}article{min-width:0}summary{cursor:pointer}details{margin-top:12px}footer{height:60px}
+@media(max-width:950px){.layout{grid-template-columns:215px minmax(0,1fr)}aside:last-child{grid-column:1;grid-row:2;position:static}article{grid-column:2;grid-row:1/3}aside{position:static}}
+@media(max-width:700px){header{height:59px}strong{font-size:19px}.start,.layout{display:flex;flex-direction:column;gap:10px;margin:8px 0}.layout>*{width:100%}aside svg{display:none}aside{padding:12px}aside h2{font-size:22px;margin:0}.box,.entry{padding:15px}.hero section{padding:22px}.hero svg{width:155%;margin-left:-30%}.quote{font-size:21px}button{padding:10px 12px}.compact{display:none}aside.open .compact{display:block}aside:last-child{order:-1}aside:first-child{order:-2}aside:last-child .person{display:inline-flex;margin:5px 10px 0 0;font-size:12px}.avatar{width:25px;height:25px}aside:last-child small{font-size:11px}.row button{padding:6px 10px}.entry p{margin-bottom:6px}}
+@media(min-width:701px){.mobile{display:none}}
+.start select{display:block;margin:.25rem 0 .6rem;padding:.35rem;color:inherit;font:inherit}
+.axis.axis-perfect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem .5rem}
+.axis .perfect-range{grid-column:1 / 3;grid-row:2;border:0;border-top:3px solid #28665f;border-radius:0;color:#173c36;opacity:1;text-align:center;padding:.2rem 0 0}
+.choice-result .response,.choice-result .consequence{margin:.35rem 0}
+
+</style>
+<header><strong>Languagochi</strong><span id="wallet"></span></header><main id="root"></main><footer></footer>
+<script>
+// Языковые сцены · возраст, реплики, подсказки, варианты ответа и последствия
+// choices: [начало реплики, продолжение, ключ смысла, ответ собеседника, последствие].
+const events = [
+  {
+    age: 8,
+    context: 'На школьной ярмарке Айдар боится выйти на сцену.',
+    line: 'Will you sing with me?',
+    verb: 'sing',
+    hint: 'Here, “I will” means yes. “I might” means you are not sure.',
+    compare: "I will sing. I might sing. I won't sing.",
+    help: 'Will gives Aidar a clear yes. With might, Aidar may need another singer.',
+    choices: [
+      [
+        'I will',
+        'sing with you.',
+        'promise',
+        "Let's do it!",
+        'Вы спели дуэтом и подружились.',
+      ],
+      [
+        'I might',
+        'sing with you.',
+        'maybe',
+        "I'll ask Timur too.",
+        'Айдар позвал ещё и Тимура.',
+      ],
+      [
+        'I will',
+        'to sing with you.',
+        'promise',
+        "Let's do it!",
+        'Вы спели дуэтом и подружились.',
+      ],
+    ],
+    rule: 'Use will + verb. No to or -s.',
+  },
+  {
+    age: 11,
+    context: 'Айдар нашёл раненую птицу у школьного сада.',
+    line: 'What will you do with the bird?',
+    verb: 'help',
+    hint: 'A vet is a doctor for animals.',
+    compare: 'I will help. I might help. I can help.',
+    help: 'You can help the bird yourself or call an animal doctor.',
+    choices: [
+      [
+        'I will',
+        'help the bird.',
+        'promise',
+        'Good. Let us find help.',
+        'Вы вместе позвали смотрителя.',
+      ],
+      [
+        'I can',
+        'call a vet.',
+        'can',
+        'A vet can help.',
+        'По твоему звонку приехал ветеринар.',
+      ],
+      [
+        'I will',
+        'to help the bird.',
+        'promise',
+        'Good. Let us find help.',
+        'Вы вместе позвали смотрителя.',
+      ],
+    ],
+    rule: 'Use will + verb. No to or -s.',
+  },
+  {
+    age: 14,
+    context: 'Айдар потерял важную записку перед школьным спектаклем.',
+    line: 'What did you do with the note?',
+    verb: 'find',
+    hint: 'Found is the past form of find.',
+    compare: 'I found it. I have found it. I might find it.',
+    help: 'I found it tells a past story. I have found it means we can use it now.',
+    choices: [
+      [
+        'I',
+        'found the note.',
+        'past',
+        'You found it in time!',
+        'Записка нашлась в твоём рюкзаке.',
+      ],
+      [
+        'I have',
+        'found the note.',
+        'done',
+        'So it is safe now.',
+        'Ты показываешь Айдар найденную записку.',
+      ],
+      [
+        'I',
+        'finded the note.',
+        'past',
+        'You found it in time!',
+        'Записка нашлась в твоём рюкзаке.',
+      ],
+    ],
+    rule: 'Use the past form for a finished action.',
+  },
+  {
+    age: 16,
+    context: 'Айдар хочет записать смешной ролик с бумажным журавлём.',
+    line: 'What are you doing now?',
+    verb: 'make',
+    hint: 'Making is the -ing form of make.',
+    compare: 'I am making a bird. I will make a bird. I can make a bird.',
+    help: 'Am making means you started. Will make means you can start later.',
+    choices: [
+      [
+        'I am',
+        'making a paper bird.',
+        'now',
+        'Great! It can dance too.',
+        'Вы сняли смешной ролик вместе.',
+      ],
+      [
+        'I will',
+        'make a paper bird.',
+        'promise',
+        'I will bring bright paper.',
+        'Айдар принёс цветную бумагу позже.',
+      ],
+      [
+        'I am',
+        'make a paper bird.',
+        'now',
+        'Great! It can dance too.',
+        'Вы сняли смешной ролик вместе.',
+      ],
+    ],
+    rule: 'Use am + a verb ending in -ing.',
+  },
+  {
+    age: 22,
+    context: 'Айдар зовёт тебя в длинный поход. Дорога мокрая, но безопасная.',
+    line: 'What might you do on the trip?',
+    verb: 'hike',
+    hint: 'Might means maybe, not a promise.',
+    compare: 'I might hike. I will hike. I can hike.',
+    help: 'A hike is a long walk. You can walk or stay near the water.',
+    choices: [
+      [
+        'I might',
+        'hike with you.',
+        'maybe',
+        'No rush. Think about it.',
+        'Айдар подождал с решением.',
+      ],
+      [
+        'I will',
+        'stay by the lake.',
+        'promise',
+        'I will take the lake path.',
+        'Айдар пошёл по короткой тропе у озера.',
+      ],
+      [
+        'I might',
+        'to hike with you.',
+        'maybe',
+        'No rush. Think about it.',
+        'Айдар подождал с решением.',
+      ],
+    ],
+    rule: 'Use might + verb without to.',
+  },
+  {
+    age: 29,
+    context:
+      'Айдар показывает старый рисунок. Он хочет знать, что ты сделал с копией.',
+    line: 'What have you done with my copy?',
+    verb: 'keep',
+    hint: 'Have plus kept tells about a result now.',
+    compare: 'I have kept it. I kept it. I might keep it.',
+    help: 'If you kept the copy, you still have it. If you gave it away, the club has it.',
+    choices: [
+      [
+        'I have',
+        'kept your copy.',
+        'done',
+        'I am glad you kept it.',
+        'Копия осталась у тебя, и Айдар её увидел.',
+      ],
+      [
+        'I',
+        'gave it to the art club.',
+        'past',
+        'The club can have it.',
+        'Теперь копия хранится в художественном кружке.',
+      ],
+      [
+        'I have',
+        'keeped your copy.',
+        'done',
+        'I am glad you kept it.',
+        'Копия осталась у тебя, и Айдар её увидел.',
+      ],
+    ],
+    rule: 'Use have + the past participle.',
+  },
+  {
+    age: 37,
+    context:
+      'Вы с Айдаром сверяете старую карту. Вдоль ручья тянется тропа, а у пристани скоро начнётся встреча волонтёров.',
+    line: 'What will you do about the trail?',
+    verb: 'follow',
+    hint: 'Can — могу пойти. Will — решил пойти.',
+    compare:
+      '<b>I can follow the stream.</b> — предлагаешь маршрут.<br><b>I will follow the stream.</b> — говоришь, что уже выбрал маршрут.',
+    help: 'В обоих случаях речь о той же тропе вдоль ручья.',
+    choices: [
+      [
+        'I can',
+        'follow the stream.',
+        'can',
+        'Good idea. Let’s take that path.',
+        'Вы находите у ручья лодку, возвращаетесь по воде и успеваете к встрече волонтёров на пристани.',
+      ],
+      [
+        'I will',
+        'follow the stream.',
+        'promise',
+        'I’ll come with you.',
+        'Вы находите у ручья лодку, возвращаетесь по воде и успеваете к встрече волонтёров на пристани.',
+      ],
+      [
+        'I can',
+        'to follow the stream.',
+        'can',
+        'Good idea. Let’s take that path.',
+        'Вы находите у ручья лодку, возвращаетесь по воде и успеваете к встрече волонтёров на пристани.',
+      ],
+    ],
+    rule: 'Use can + verb without to.',
+    effects: [joinVolunteers, joinVolunteers, joinVolunteers],
+  },
+  {
+    age: 44,
+    context: 'Айдар предлагает помочь вернуть потерянный шарф его владельцу.',
+    line: 'What are you doing with it?',
+    verb: 'return',
+    hint: 'Returning is happening now.',
+    compare: 'I am returning it. I will return it. I can return it.',
+    help: 'Return means give it back. Keep it safe means look after it.',
+    choices: [
+      [
+        'I am',
+        'returning the scarf.',
+        'now',
+        'Thank you. The owner is here.',
+        'Вы вернули шарф его владельцу.',
+      ],
+      [
+        'I will',
+        'keep it safe here.',
+        'promise',
+        'I can watch it.',
+        'Шарф остался у тебя до прихода хозяина.',
+      ],
+      [
+        'I am',
+        'return the scarf.',
+        'now',
+        'Thank you. The owner is here.',
+        'Вы вернули шарф его владельцу.',
+      ],
+    ],
+    rule: 'Use am + a verb ending in -ing.',
+  },
+  {
+    age: 53,
+    context: 'Айдар спрашивает, что ты сделал с коробкой старых игрушек.',
+    line: 'What did you do with the toys?',
+    verb: 'share',
+    hint: 'Shared is the past form of share.',
+    compare: 'I shared them. I have shared them. I will share them.',
+    help: 'Shared means the children already played. Save means keep the toys for later.',
+    choices: [
+      [
+        'I',
+        'shared them with the play group.',
+        'past',
+        'They had a happy game.',
+        'Дети поиграли с игрушками.',
+      ],
+      [
+        'I will',
+        'save them for later.',
+        'promise',
+        'That is fine. Keep them safe.',
+        'Коробка пока остаётся у тебя.',
+      ],
+      [
+        'I',
+        'share them yesterday.',
+        'past',
+        'They had a happy game.',
+        'Дети поиграли с игрушками.',
+      ],
+    ],
+    rule: 'Use the past form for a finished action.',
+  },
+  {
+    age: 61,
+    context:
+      'Айдар предлагает загадку: спрятать смешную шляпу в коробке с надписью «сыр».',
+    line: 'What will you do with the hat?',
+    verb: 'hide',
+    hint: 'Hide means put something where it is hard to see.',
+    compare: 'I will hide it. I might hide it. I can hide it.',
+    help: 'Hide means put it out of sight. Wear means put it on your head.',
+    choices: [
+      [
+        'I will',
+        'hide the hat.',
+        'promise',
+        'The box says cheese!',
+        'Вы спрятали шляпу, и Айдар рассмеялся.',
+      ],
+      [
+        'I might',
+        'wear the hat now.',
+        'maybe',
+        'Maybe it is a good hat.',
+        'Ты примеряешь шляпу, и Айдар объявляет показ мод.',
+      ],
+      [
+        'I will',
+        'hides the hat.',
+        'promise',
+        'The box says cheese!',
+        'Вы спрятали шляпу, и Айдар рассмеялся.',
+      ],
+    ],
+    rule: 'Use will + verb. No to or -s.',
+  },
+  {
+    age: 68,
+    context:
+      'Айдар и друзья собираются на открытое наблюдение лунного затмения. Группа зовёт тебя присоединиться. Облака могут закрыть небо.',
+    line: 'What might you do tonight?',
+    verb: 'watch',
+    hint: 'Might shows that something is possible.',
+    compare: 'I might watch. I will watch. I can watch.',
+    help: 'Might leaves time to check the clouds. Will gives Aidar a clear plan.',
+    choices: [
+      [
+        'I might',
+        'watch the eclipse with the group.',
+        'maybe',
+        'Let us check the clouds first.',
+        'Друзья договорились проверить небо позже.',
+      ],
+      [
+        'I will',
+        'read the sky map aloud.',
+        'promise',
+        'I will bring the map.',
+        'Ты читаешь карту звёзд всей группе.',
+      ],
+      [
+        'I might',
+        'to watch the eclipse with the group.',
+        'maybe',
+        'Let us check the clouds first.',
+        'Друзья договорились проверить небо позже.',
+      ],
+    ],
+    rule: 'Use might + verb without to.',
+  },
+  {
+    age: 76,
+    context: 'Айдар нашёл коробку со старыми письмами.',
+    line: 'Do you remember my letter?',
+    verb: 'save',
+    hint: 'Have saved means the letter is still here.',
+    compare: 'I have saved it. I saved it. I might save it.',
+    help: 'Have saved means you still have the letter. Last spring tells us when you read it.',
+    choices: [
+      [
+        'I have',
+        'saved your letter.',
+        'done',
+        'I still have yours too.',
+        'Вы обменялись письмами и перечитали их.',
+      ],
+      [
+        'I',
+        'read it last spring.',
+        'past',
+        'That was a lovely day.',
+        'Вы вспоминаете прошлую весну.',
+      ],
+      [
+        'I have',
+        'save your letter.',
+        'done',
+        'I still have yours too.',
+        'Вы обменялись письмами и перечитали их.',
+      ],
+    ],
+    rule: 'Use have + the past participle.',
+  },
+  {
+    age: 11,
+    context:
+      'Айдар приглашает тебя на школьный пикник. Во время пикника может пойти дождь.',
+    line: 'What will you do at the picnic?',
+    verb: 'bring',
+    hint: 'Bring means take something to a place.',
+    compare: 'I will bring a game. I might bring a game. I can bring a game.',
+    help: 'You can play a board game inside. A kite needs wind outside.',
+    choices: [
+      [
+        'I will',
+        'bring a board game.',
+        'promise',
+        'Great, we can play inside.',
+        'Вы сыграли в настольную игру в помещении.',
+      ],
+      [
+        'I might',
+        'bring a kite.',
+        'maybe',
+        'A kite could be fun too.',
+        'Айдар приготовил место для воздушного змея.',
+      ],
+      [
+        'I will',
+        'brings a board game.',
+        'promise',
+        'Great, we can play inside.',
+        'Вы сыграли в настольную игру в помещении.',
+      ],
+    ],
+    rule: 'Use will + verb. No to or -s.',
+  },
+  {
+    age: 22,
+    context:
+      'Айдар просит решить, куда отправить открытку с найденным рисунком.',
+    line: 'What will you do with it?',
+    verb: 'send',
+    hint: 'Send means make a letter go to someone.',
+    compare: 'I will send it. I might send it. I will keep it.',
+    help: 'Send means it goes to the class. Keep means it stays with you.',
+    choices: [
+      [
+        'I will',
+        'send it to the art room.',
+        'promise',
+        'They can show it there.',
+        'Айдар отнёс открытку в художественный класс.',
+      ],
+      [
+        'I might',
+        'keep it in the box.',
+        'maybe',
+        'It can stay safe here.',
+        'Айдар оставил открытку в коробке.',
+      ],
+      [
+        'I will',
+        'to send it to the art room.',
+        'promise',
+        'They can show it there.',
+        'Айдар отнёс открытку в художественный класс.',
+      ],
+    ],
+    rule: 'Use will + verb. No to or -s.',
+  },
+  {
+    age: 44,
+    context:
+      'Айдар показывает старую тропу и спрашивает, что ты делаешь сейчас.',
+    line: 'What are you doing now?',
+    verb: 'follow',
+    hint: 'Following means going after a path or person.',
+    compare: 'I am following the trail. I will follow it. I can follow it.',
+    help: 'Following means you are on the path now. Can read means you know how to use the map.',
+    choices: [
+      [
+        'I am',
+        'following the trail.',
+        'now',
+        'The trail leads to a small pond.',
+        'Вы дошли по тропе до пруда.',
+      ],
+      [
+        'I can',
+        'read the trail map.',
+        'can',
+        'The map shows another way.',
+        'По карте ты находишь короткий путь.',
+      ],
+      [
+        'I am',
+        'follow the trail.',
+        'now',
+        'The trail leads to a small pond.',
+        'Вы дошли по тропе до пруда.',
+      ],
+    ],
+    rule: 'Use am + a verb ending in -ing.',
+  },
+  {
+    age: 68,
+    context: 'Айдар хочет узнать, что ты сделал с найденным ключом.',
+    line: 'What did you do with the key?',
+    verb: 'return',
+    hint: 'Returned is the past form of return.',
+    compare: 'I returned it. I have returned it. I will return it.',
+    help: 'Returned means you gave it back. Have kept means you still have it.',
+    choices: [
+      [
+        'I',
+        'returned the key.',
+        'past',
+        'The keeper has it now.',
+        'Ключ снова у смотрителя.',
+      ],
+      [
+        'I have',
+        'kept the key safe.',
+        'done',
+        'Good. It is safe with you.',
+        'Ключ пока у тебя.',
+      ],
+      [
+        'I',
+        'return the key yesterday.',
+        'past',
+        'The keeper has it now.',
+        'Ключ снова у смотрителя.',
+      ],
+    ],
+    rule: 'Use the past form for a finished action.',
+  },
+  // Новые сцены идут после старых, чтобы сохранённые подсказки сохранили индексы.
+  {
+    age: 12,
+    speaker: 'Организатор',
+    context:
+      'Ты помогаешь на районных мероприятиях за карманные деньги. Организатор спрашивает про выходные, чтобы понять, может ли предложить тебе лёгкую смену на ярмарке.',
+    line: 'What are your plans for the weekend?',
+    verb: 'watch',
+    hint: 'Will звучит уверенно, might оставляет возможность изменить план.',
+    compare:
+      '<b>I will watch a movie at the weekend.</b> — план уже есть.<br><b>I might watch a film on the weekend.</b> — планы ещё открыты. At the weekend чаще говорят в Великобритании, on the weekend — в США.',
+    help: 'Организатор реагирует на уверенность в планах. Обе фразы грамматически допустимы.',
+    choices: [
+      [
+        'I will',
+        'watch a movie at the weekend.',
+        'promise',
+        'Have a good time!',
+        'Организатор уважает твой план и предлагает смену другому помощнику.',
+      ],
+      [
+        'I might',
+        'watch a film on the weekend.',
+        'maybe',
+        'Would you like to help at the fair?',
+        'Поскольку твои планы ещё открыты, организатор предлагает тебе смену на ярмарке.',
+      ],
+    ],
+    rule: 'Both weekend expressions are valid. Will sounds more certain than might.',
+  },
+  {
+    age: 20,
+    speaker: 'Лейла',
+    context:
+      'На следующей неделе вы с Лейлой встречаетесь после работы. Ты должен передать ей, что встреча в понедельник.',
+    line: 'Which day should I write down?',
+    verb: 'meet',
+    hint: 'С названием дня недели употребляй on: on Monday.',
+    compare:
+      '<b>On Monday I will meet my friend.</b> — день встречи ясен.<br><b>At Monday I will meet my friend.</b> — перед названием дня нужен on.',
+    help: 'On — с днями недели, at — с часом, например at three.',
+    choices: [
+      [
+        'On Monday',
+        'I will meet my friend',
+        'promise',
+        'Monday. I’ve written it down.',
+        'Лейла записывает понедельник, и вы встречаетесь вовремя.',
+      ],
+      [
+        'At Monday',
+        'I will meet my friend',
+        'promise',
+        'Monday? I thought we were keeping Tuesday.',
+        'Лейла оставляет в календаре вторник. В понедельник она пропускает встречу, и вы отдаляетесь.',
+      ],
+    ],
+    rule: 'С днями недели ставь on: on Monday.',
+    errorChoice: 1,
+    effects: [null, (state) => changeRelationship(state, 'Лейла', -1)],
+  },
+  {
+    age: 26,
+    speaker: 'Коллега',
+    context:
+      'Коллега спрашивает про пиццу. Можно описать привычку встречаться по пятницам или рассказать о разовой договорённости на сегодня.',
+    line: 'Is pizza a Friday habit, or are you meeting friends tonight?',
+    verb: 'eat',
+    hint: 'Every Friday описывает привычку, tonight — конкретный план на вечер.',
+    compare:
+      '<b>I eat pizza with a friend every Friday.</b> — повторяющаяся привычка.<br><b>I’m eating pizza with friends tonight.</b> — договорённость только на сегодня.',
+    help: 'Present Simple — регулярные действия. Present Continuous может описывать уже согласованный план.',
+    choices: [
+      [
+        'I eat',
+        'pizza with a friend every Friday.',
+        'habit',
+        'Every week? Let’s plan something more active next Friday.',
+        'После нескольких месяцев регулярных ужинов с пиццей ты замечаешь, что у тебя меньше энергии. Здоровье −1.',
+      ],
+      [
+        'I’m eating',
+        'pizza with friends tonight.',
+        'arranged',
+        'Have fun tonight!',
+        'Вы встречаетесь сегодня. Один ужин не меняет здоровье.',
+      ],
+    ],
+    rule: 'Use Present Simple for habits and Present Continuous for arrangements.',
+    effects: [
+      (state) => {
+        state.hp = Math.max(1, state.hp - 1);
+      },
+    ],
+  },
+  {
+    age: 30,
+    speaker: 'Лейла',
+    context:
+      'В ожидаемый день зарплаты Лейла присылает видео о готовящейся поездке. Без перевода ты пока не можешь подтвердить покупку билета.',
+    line: 'Have you been paid yet? Shall I book your ticket?',
+    verb: 'wait',
+    hint: 'Usually sends — перевод обычно приходит. I’m waiting — ожидание продолжается сейчас.',
+    compare:
+      '<b>My boss usually sends me money around this time. I’m waiting for it now.</b> — обычный срок и ожидание сейчас.<br><b>My boss usually sends me money around this time. I waiting for it now.</b> — перед waiting пропущено am.',
+    help: 'В первой части sends описывает обычное действие, во второй am waiting — то, что происходит сейчас.',
+    choices: [
+      [
+        'My boss usually sends me money around this time.',
+        'I’m waiting for it now.',
+        'now',
+        'Got it. I’ll hold the ticket until the transfer arrives.',
+        'Лейла понимает, что деньги ещё в пути. Перевод приходит, и билет удаётся сохранить по прежней цене.',
+      ],
+      [
+        'My boss usually sends me money around this time.',
+        'I waiting for it now.',
+        'now',
+        'I heard the usual payment time, but I’m not sure about today. I’ll release the ticket.',
+        'Перевод всё равно приходит, но Лейла не разбирает вторую часть сообщения. Билет приходится купить за дополнительные 100 ◈.',
+      ],
+    ],
+    rule: 'Для действия сейчас используй I am + глагол с -ing: I’m waiting.',
+    errorChoice: 1,
+    effects: [
+      null,
+      (state) => {
+        state.money -= 100;
+      },
+    ],
+  },
+  {
+    age: 36,
+    speaker: 'Лейла',
+    context:
+      'Вы готовите ужин. В холодильнике есть только просроченное молоко, а Лейла ещё в магазине.',
+    line: 'Do you have milk?',
+    verb: 'have',
+    hint: 'Milk — неисчисляемое слово. С ним употребляют much, а с упаковками — many cartons.',
+    compare:
+      '<b>I have many milk in the fridge.</b> — звучит как «запас есть», но many с milk ошибочно.<br><b>I don’t have much milk. Please buy one carton.</b> — собеседник понимает, что нужна упаковка.',
+    help: 'Many относится к тому, что можно считать поштучно. Much относится к количеству молока.',
+    choices: [
+      [
+        'I don’t have',
+        'much milk. Please buy one carton.',
+        'quantity',
+        'Sure, I’ll buy a carton.',
+        'Лейла приносит упаковку свежего молока, и ужин получается.',
+      ],
+      [
+        'I have',
+        'many milk in the fridge.',
+        'quantity',
+        'Okay, I’ll skip the milk.',
+        'Лейла не покупает молоко. Дома вы находите просрочку, ужин срывается, и Лейла расстраивается.',
+      ],
+    ],
+    rule: 'С неисчисляемым milk употребляй much, а с carton во множественном числе можно употребить many.',
+    errorChoice: 1,
+    effects: [null, (state) => changeRelationship(state, 'Лейла', -1)],
+  },
+  {
+    age: 42,
+    speaker: 'Основатель стартапа',
+    context:
+      'Лейла стесняется спросить о работе. На встрече она просит тебя задать основателю вопрос от её имени.',
+    line: 'Hi! What would you like to ask about our startup?',
+    verb: 'need',
+    hint: 'Вопрос с you начинается с Do you. Does используют с he, she и it.',
+    compare:
+      '<b>Do you need more people for your startup right now?</b> — прямой понятный вопрос о вакансии.<br><b>Does you hire new candidates now?</b> — с you требуется do.',
+    help: 'Короткое Do you need more people? уже ясно обозначает цель разговора.',
+    choices: [
+      [
+        'Do you',
+        'need more people for your startup right now?',
+        'question',
+        'Yes. Ask your friend to email me about the opening.',
+        'Лейла получает контакт и отправляет отклик на вакансию.',
+      ],
+      [
+        'Does you',
+        'hire new candidates now?',
+        'question',
+        'Sorry, could you repeat that? I have to go now.',
+        'До конца встречи вы не успеваете переформулировать вопрос. Лейла не получает контакт для отклика.',
+      ],
+    ],
+    rule: 'В вопросе с you используй do: Do you need more people?',
+    errorChoice: 1,
+    effects: [(state) => changeRelationship(state, 'Лейла', 1)],
+  },
+  {
+    age: 48,
+    speaker: 'Руководитель',
+    context:
+      'Руководитель распределяет дополнительную работу на завтра. В три часа у тебя обязательная встреча, которую нельзя перенести.',
+    line: 'Can you take extra work tomorrow at three?',
+    verb: 'have',
+    hint: 'Have a meeting — у меня встреча. Have to be — я обязан там быть.',
+    compare:
+      '<b>I have a meeting at three.</b> — сообщаешь о встрече.<br><b>I have to be at a meeting at three.</b> — подчёркиваешь, что присутствие обязательно.',
+    help: 'Обе фразы грамматически допустимы. Have to проясняет, что встречу нельзя пропустить.',
+    choices: [
+      [
+        'I have',
+        'a meeting at three',
+        'arranged',
+        'Could you move it? I still need someone at three.',
+        'Руководитель слышит про встречу, но пока не знает, что перенести её нельзя. Он уточняет, доступен ли ты позже.',
+      ],
+      [
+        'I have to be',
+        'at a meeting at three',
+        'obligation',
+        'Understood. I’ll find someone else for three.',
+        'Руководитель понимает, что твоё присутствие обязательно, и поручает работу другому сотруднику.',
+      ],
+    ],
+    rule: 'Use have to to make an obligation explicit.',
+  },
+  {
+    age: 52,
+    speaker: 'Вера',
+    context:
+      'На фотовыставке вы впервые знакомитесь с Верой. Ты только что сделал снимок и хочешь предложить ей посмотреть.',
+    line: 'Hi, I’m Vera. Are you taking photos for the exhibition?',
+    verb: 'take',
+    hint: 'Would you like to see it? звучит вежливо при первом знакомстве. Want to see it? — разговорный вариант.',
+    compare:
+      '<b>I’ve taken a nice photo. Would you like to see it?</b> — вежливое приглашение.<br><b>I took a nice photo, want to see it?</b> — непринуждённое приглашение.',
+    help: 'Обе реплики допустимы в устном разговоре. Разница в том, насколько фамильярно звучит приглашение.',
+    choices: [
+      [
+        'I’ve taken',
+        'a nice photo. Would you like to see it?',
+        'done',
+        'Yes, thank you! Can you send it to me?',
+        'Вера охотно смотрит снимок, и вы обмениваетесь контактами.',
+      ],
+      [
+        'I took',
+        'a nice photo, want to see it?',
+        'past',
+        'Maybe later. I’m going to look around first.',
+        'Вере удобнее начать с короткого знакомства. Разговор заканчивается, и вы пока не обмениваетесь контактами.',
+      ],
+    ],
+    rule: 'Both invitations work. Choose the tone that fits the conversation.',
+    effects: [(state) => changeRelationship(state, 'Вера', 1)],
+  },
+];
+
+function joinVolunteers(state) {
+  state.boat = true;
+}
+
+function changeRelationship(state, name, delta) {
+  state.relationships[name] = (state.relationships[name] || 0) + delta;
+}
+
+
+// Панорама города
+function art(city = 0) {
+  let houses = '';
+  for (let i = 0; i < 20; i++) {
+    let x = i * 55 - 24,
+      y = 122 - ((i * 37) % 55) - city * 20;
+    houses +=
+      '<g transform="translate(' +
+      x +
+      ' ' +
+      y +
+      ')"><rect width="51" height="120" fill="' +
+      ['#f5c27b', '#fff5d5', '#e99169', '#ffe4ab'][i % 4] +
+      '"/><path d="M-4 0L25 -23L55 0Z" fill="' +
+      (i % 3 ? '#ae5844' : '#28665f') +
+      '"/>' +
+      [8, 29, 50, 71]
+        .map(
+          (n) =>
+            '<path stroke="#46746b" stroke-width="9" d="M13 ' +
+            n +
+            'v12M36 ' +
+            n +
+            'v12"/>',
+        )
+        .join('') +
+      '</g>';
+  }
+  return (
+    '<svg viewBox="0 0 990 200" aria-hidden="true"><circle cx="786" cy="67" r="63" fill="#ffb452"/><path fill="#8fc2aa" d="M0 75Q170 0 410 100T990 54V200H0"/>' +
+    houses +
+    '<path fill="#2a705d" d="M0 132Q200 95 450 146T990 104V200H0"/><path fill="#78b8b6" d="M0 173Q330 139 550 171T990 152V200H0"/><path fill="#fff4d4" d="M685 160h65l-10 10h-44zm30-48v44h-29zm5 11v33h22z"/><path fill="none" stroke="#246054" stroke-width="3" d="M512 30q10-2 15 7q4-10 16-11m30-13q8 0 12 6q6-8 12-8"/></svg>'
+  );
+}
+
+
+// Состояние партии, стартовые профили и сохранение звёзд
+const root = document.querySelector('#root'),
+  wallet = document.querySelector('#wallet'),
+  pick = (a) => a[Math.floor(Math.random() * a.length)],
+  escapeText = (x) =>
+    x
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+const origins = [
+  [
+    'Амир',
+    'У мамы небольшая пекарня. С детства ты помогаешь у прилавка.',
+    0,
+    550,
+  ],
+  ['Руслан', 'Родители играют в оркестре. Дома всегда звучит музыка.', 1, 850],
+  [
+    'Марат',
+    'Ты растёшь у бабушки рядом с портом. Семья живёт скромно.',
+    0,
+    320,
+  ],
+];
+const towns = ['Казань', 'Набережные Челны'],
+  tracks = [
+    [
+      'Продавец',
+      'Старший продавец',
+      'Управляющий',
+      'Директор сети',
+      'Владелец сети',
+    ],
+    [
+      'Стажёр студии',
+      'Звукотехник',
+      'Звукорежиссёр',
+      'Продюсер',
+      'Владелец студии',
+    ],
+  ];
+let meta = { coins: 10, keys: {} },
+  durable = true;
+try {
+  meta = JSON.parse(localStorage.getItem('languagochi2')) || meta;
+} catch {
+  durable = false;
+}
+function save() {
+  try {
+    localStorage.setItem('languagochi2', JSON.stringify(meta));
+  } catch {
+    durable = false;
+  }
+}
+let demoMode = false,
+  s,
+  mode,
+  o = pick(origins),
+  timer,
+  rev = 0,
+  scene,
+  first,
+  answer,
+  opened,
+  used,
+  actions = [],
+  expanded = false;
+
+
+// Значения английских реплик и подсказки внутри презентации
+const russianLesson = !!window.frameElement;
+const meanings = {
+  promise: ['Promise', '2', 'Will shows a decision or a promise.'],
+  maybe: ['Not sure', '2', 'Might means yes is possible, but not certain.'],
+  refusal: ['No', '2', 'Won’t means will not.'],
+  past: ['Finished', '0', 'It happened before now.'],
+  now: ['In progress', '1', 'It is happening now.'],
+  done: ['Result now', '01', 'It happened before. The result matters now.'],
+  can: ['Ability or offer', '1', 'Can shows what is possible.'],
+};
+const ruHints = {
+  'A vet is a doctor for animals.': 'Ветеринар — врач, который лечит животных.',
+  'Found is the past form of find.': 'Found — прошедшая форма глагола find.',
+  'Making is the -ing form of make.':
+    'Making — форма глагола make с окончанием -ing.',
+  'Might means maybe, not a promise.':
+    'Might означает возможность, а не обещание.',
+  'Have plus kept tells about a result now.':
+    'Have + kept показывает результат, важный сейчас.',
+  'Can shows that you are able to do something.':
+    'Can показывает, что вы можете что-то сделать.',
+  'Returning is happening now.':
+    'Returning показывает действие, которое происходит сейчас.',
+  'Shared is the past form of share.':
+    'Shared — прошедшая форма глагола share.',
+  'Hide means put something where it is hard to see.':
+    'Hide означает спрятать что-то так, чтобы это было трудно заметить.',
+  'Might shows that something is possible.':
+    'Might показывает, что что-то возможно.',
+  'Have saved means the letter is still here.':
+    'Have saved показывает, что письмо сохранилось и всё ещё у вас.',
+  'Bring means take something to a place.':
+    'Bring означает принести что-то в определённое место.',
+  'Send means make a letter go to someone.':
+    'Send означает отправить письмо кому-то.',
+  'Following means going after a path or person.':
+    'Following означает идти по маршруту или за человеком.',
+  'Returned is the past form of return.':
+    'Returned — прошедшая форма глагола return.',
+  'Still means something is true now and was true before.':
+    'Still означает, что состояние началось раньше и продолжается сейчас.',
+  'Set up means get something ready to use.':
+    'Set up означает подготовить что-то к использованию.',
+};
+const ruRules = {
+  'Use will + verb. No to or -s.':
+    'После will используйте глагол без to и окончания -s.',
+  'Use the past form for a finished action.':
+    'Для завершённого действия используйте прошедшую форму глагола.',
+  'Use am + a verb ending in -ing.':
+    'Для действия, которое происходит сейчас, используйте am + глагол с окончанием -ing.',
+  'Use might + verb without to.': 'После might используйте глагол без to.',
+  'Use have + the past participle.':
+    'После have используйте третью форму глагола.',
+  'Use can + verb without to.': 'После can используйте глагол без to.',
+  'Use returned for a finished action.':
+    'Для завершённого действия используйте returned.',
+  'Use am + a verb ending in -ing.':
+    'Для действия, которое происходит сейчас, используйте am + глагол с окончанием -ing.',
+};
+function localizedHint(value) {
+  return ruHints[value] || value;
+}
+function localizedRule(value) {
+  return ruRules[value] || value;
+}
+
+if (russianLesson) {
+  Object.assign(meanings, {
+    promise: ['Обещание', '2', 'Will показывает решение или обещание.'],
+    maybe: [
+      'Неуверенность',
+      '2',
+      'Might показывает, что это возможно, но вы пока не уверены.',
+    ],
+    refusal: ['Отказ', '2', 'Won’t означает, что вы этого не сделаете.'],
+    past: ['Завершённое действие', '0', 'Это произошло до настоящего момента.'],
+    now: ['Действие сейчас', '1', 'Это происходит сейчас.'],
+    done: [
+      'Результат сейчас',
+      '01',
+      'Действие произошло раньше, но важен его результат сейчас.',
+    ],
+    can: [
+      'Возможность или предложение',
+      '1',
+      'Can показывает, что это возможно.',
+    ],
+  });
+  Object.assign(events[0], {
+    context:
+      'На школьной ярмарке Айдар боится выступать один и зовёт тебя спеть с ним сегодня вечером.',
+    hint: 'Первый вариант звучит уверенно, а второй показывает, что ты ещё не решил.',
+    rule: 'После will используется глагол без to и окончания -s.',
+    compare:
+      '<div lang="en"><b>I will sing with you tonight, no problem.</b></div><div>Ты подтверждаешь, что выступишь с Айдаром.</div><div lang="en" style="margin-top:8px"><b>I might have some time tonight, but I’m not sure.</b></div><div>Ты пока не обещаешь выступить, и Айдар может позвать кого-то ещё.</div>',
+    help: 'Если ты соглашаешься, Айдар рассчитывает на тебя. Если ты ещё не решил, он может позвать Тимура.',
+    rule: 'После модального глагола ставь глагол в начальной форме без частицы <span lang="en">to</span>.',
+  });
+  events[0].choices[0][3] = 'Давай!';
+  events[0].choices[1][3] = 'Тогда спрошу ещё у Тимура.';
+  events[0].choices[2][3] = events[0].choices[0][3];
+  meanings.promise = [
+    'Решение или обещание',
+    '2',
+    'Ты говоришь, что выступишь вместе с Айдаром.',
+  ];
+  meanings.maybe = [
+    'Неуверенность',
+    '2',
+    'Ты допускаешь, что выступишь, но пока не обещаешь.',
+  ];
+}
+
+const tenseLabels = {
+  past: 'Прошедшее простое',
+  now: 'Настоящее длительное',
+  habit: 'Настоящее простое',
+  arranged: 'Договорённость на будущее',
+  done: 'Настоящее совершённое',
+};
+Object.assign(meanings, {
+  habit: ['Привычка', '1', 'Действие повторяется регулярно.'],
+  arranged: ['Договорённость', '2', 'План уже согласован.'],
+  quantity: ['Количество', '1', 'Milk — неисчисляемое слово.'],
+  question: ['Вопрос', '1', 'С you вопрос начинается с Do you.'],
+  obligation: [
+    'Обязанность',
+    '2',
+    'Have to означает, что присутствие обязательно.',
+  ],
+});
+
+
+// Общий интерфейс · кнопки, статус героя и лента событий
+function btn(text, code, cls = '', off = false) {
+  return (
+    '<button class="' +
+    cls +
+    '" ' +
+    (off ? 'disabled' : '') +
+    ' onclick="if(rev===' +
+    rev +
+    '){' +
+    code +
+    '}">' +
+    text +
+    '</button>'
+  );
+}
+function balance() {
+  wallet.innerHTML =
+    '<span class="pill" title="Звёзды для подсказок">★ ' +
+    meta.coins +
+    '</span>';
+}
+function person(n, t, c) {
+  return (
+    '<div class="person"><span class="avatar">' +
+    n[0] +
+    '</span><div><b>' +
+    n +
+    ' · ' +
+    t +
+    '</b><br><small>' +
+    c +
+    '</small></div></div>'
+  );
+}
+function resultCard(entry) {
+  return (
+    '<div class="choice-result"><small>' +
+    entry.age +
+    ' лет · ' +
+    entry.kind +
+    '</small><div class="quote" lang="en">' +
+    entry.title +
+    '</div>' +
+    entry.text +
+    '</div>'
+  );
+}
+function draw() {
+  rev++;
+  balance();
+  let left =
+    '<aside class="' +
+    (expanded ? 'open' : '') +
+    '"><div class="row"><h2>' +
+    s.name +
+    '</h2><b>' +
+    s.age +
+    ' лет</b></div>' +
+    art(s.city) +
+    '<div class="row"><b>' +
+    job() +
+    '</b><b>' +
+    s.money +
+    ' ◈</b>' +
+    btn('Статус', 'expanded=!expanded;draw()', 'mobile') +
+    '</div><div class="compact">' +
+    towns[s.city] +
+    ' · ' +
+    s.edu +
+    '<hr>Карьера　' +
+    s.rank +
+    ' / 5<div class="meter"><div style="width:' +
+    s.rank * 20 +
+    '%"></div></div>Здоровье　' +
+    ['', 'Слабое', 'Среднее', 'Хорошее'][s.hp] +
+    '<div class="meter"><div style="width:' +
+    s.hp * 33 +
+    '%"></div></div><div class="row">Доход в год <b>' +
+    (pay() ? '+' + pay() : '0') +
+    '</b></div><div class="row">Расходы <b>' +
+    (cost() ? '−' + cost() : '0') +
+    '</b></div><hr>' +
+    (s.age < 18
+      ? 'Живёт с родителями'
+      : s.home === s.city
+        ? 'Своя квартира'
+        : 'Платит ренту · ' + (s.city ? 300 : 150) + ' ◈ в год') +
+    (s.home >= 0 && s.home !== s.city
+      ? '<br>Квартира · ' + towns[s.home]
+      : '') +
+    (s.guitar ? '<br>Гитара' : '') +
+    '</div></aside>';
+  let right =
+    '<aside><small>ОКРУЖЕНИЕ</small>' +
+    (!s.lee
+      ? '<p>Семья · ' + towns[o[2]] + '</p>'
+      : person(
+          'Айдар',
+          s.age,
+          s.lee + ' · ' + (s.leeJob || (s.age < 18 ? 'Школа' : 'Музыкант')),
+        )) +
+    (s.neighbors ? '<p>Знакомые соседи · сад во дворе</p>' : '') +
+    Object.entries(s.relationships)
+      .map(([name, value]) =>
+        person(
+          name,
+          'Знакомая',
+          value > 0
+            ? 'Тёплые отношения'
+            : value < 0
+              ? 'Отношения напряжены'
+              : 'Обычные отношения',
+        ),
+      )
+      .join('') +
+    (s.partner || s.friend
+      ? person(
+          'Аня',
+          s.age + 1,
+          s.partner === 2 ? 'В браке' : s.partner ? 'Вместе' : 'Подруга',
+        )
+      : '') +
+    (s.child
+      ? person(
+          'Алия',
+          s.age - 32,
+          s.age < 38
+            ? 'Дочь'
+            : s.age < 50
+              ? 'Школьница'
+              : s.age < 56
+                ? 'Студентка'
+                : 'Режиссёр',
+        )
+      : '') +
+    '<div class="compact"><hr><small>◈ Деньги персонажа<br>★ Звёзды для подсказок<br>+1 за этап жизни и первое самостоятельное повторение после помощи</small></div></aside>';
+  let main =
+    mode === 'end'
+      ? summary()
+      : mode === 'result'
+        ? resultCard(s.log.at(-1))
+        : mode === 'scene'
+          ? exercise()
+          : mode === 'decision'
+            ? '<small>' +
+              s.age +
+              ' лет · Решение</small><h2>' +
+              scene.title +
+              '</h2><p>' +
+              scene.body +
+              '</p>' +
+              actions
+                .map(([en, ru, c], i) =>
+                  btn(
+                    en +
+                      '<small>' +
+                      ru +
+                      (c
+                        ? ' · ' +
+                          (c > 0 ? '−' : '+') +
+                          Math.abs(c) +
+                          ' ◈ → ' +
+                          (s.money - c) +
+                          ' ◈'
+                        : '') +
+                      (c > s.money ? ' · не хватает ' + (c - s.money) : '') +
+                      '</small>',
+                    'buy(' + i + ')',
+                    'choice',
+                    c > s.money,
+                  ),
+                )
+                .join('')
+            : '<div class="row"><b>●　Жизнь идёт</b>' +
+              (russianLesson
+                ? ''
+                : '<small>' + (2004 + s.age) + ' г.</small>') +
+              '</div>';
+  if (demoMode) {
+    root.innerHTML =
+      '<div class="layout"><article><div class="entry">' +
+      main +
+      '</div></article></div>';
+    return;
+  }
+  renderTimeline(left, main, right);
+}
+
+// Keep the same scroll container and history while the player builds an answer.
+function renderTimeline(left, main, right) {
+  let timeline = root.querySelector('.timeline');
+  if (!timeline) {
+    root.innerHTML =
+      '<div class="layout">' +
+      left +
+      '<article class="timeline" tabindex="0" aria-label="События жизни">' +
+      '<div class="feed"></div><div class="entry"></div></article>' +
+      right +
+      '</div>';
+    timeline = root.querySelector('.timeline');
+  } else if (
+    timeline.dataset.mode !== mode ||
+    timeline.dataset.age !== String(s.age)
+  ) {
+    timeline.previousElementSibling.outerHTML = left;
+    timeline.nextElementSibling.outerHTML = right;
+  }
+  timeline.dataset.age = s.age;
+
+  const history = timeline.querySelector('.feed');
+  const current = timeline.querySelector('.entry');
+  const count = s.log.length - Number(mode === 'result');
+  const changed =
+    timeline.dataset.mode !== mode || count !== history.childElementCount;
+  for (const item of s.log.slice(history.childElementCount, count)) {
+    history.insertAdjacentHTML(
+      'beforeend',
+      '<div class="note"><small>' +
+        item.age +
+        ' лет · ' +
+        item.kind +
+        '</small><b>' +
+        item.title +
+        '</b>' +
+        item.text +
+        '</div>',
+    );
+  }
+  timeline.dataset.mode = mode;
+  const previousHint = current.querySelector('.tip')?.innerHTML;
+  const previousHeight = current.offsetHeight;
+  current.innerHTML = main;
+  // A shorter result must not pull the whole history down on submit.
+  current.style.minHeight = mode === 'result' ? previousHeight + 'px' : '';
+  if (changed) {
+    current.animate?.(
+      [
+        { opacity: 0.4, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      {
+        duration: window.matchMedia?.('(prefers-reduced-motion: reduce)')
+          .matches
+          ? 0
+          : 240,
+      },
+    );
+  }
+  // Reveal just the new entry. Long entries start at the question.
+  const bottom = timeline.scrollHeight - timeline.clientHeight;
+  const hint = current.querySelector('.tip');
+  const revealHint =
+    mode === 'scene' && hint && previousHint !== hint.innerHTML;
+  const target = revealHint ? bottom : Math.min(bottom, current.offsetTop - 12);
+  if (changed || timeline.scrollTop < target) {
+    timeline.scrollTo?.({ top: Math.max(0, target), behavior: 'auto' });
+  }
+}
+
+
+// Стартовый экран · выбор героя и начало партии
+function start() {
+  clearTimeout(timer);
+  rev++;
+  mode = 'start';
+  balance();
+  root.innerHTML =
+    '<div class="hero"><section><small>LANGUAGOCHI　 /　 ENGLISH</small><h1>Одна жизнь. Твой выбор.</h1><p>От школьной сцены до собственного дела. Знакомься, строй карьеру и решай, что сказать близким на английском.</p></section>' +
+    art(o[2]) +
+    '</div><div class="start"><div class="box"><small>2004　·　' +
+    towns[o[2]] +
+    '</small><h2>Начало истории</h2><p>' +
+    o[1] +
+    '</p>Накопления семьи на твоё будущее · ' +
+    o[3] +
+    ' ◈</div><div class="box"><label>Имя героя<input id="name" maxlength="24" value="' +
+    o[0] +
+    '"></label><div class="actions">' +
+    btn('Начать жизнь →', 'begin()', 'primary') +
+    btn('Другая судьба', 'o=pick(origins.filter(x=>x!==o));start()') +
+    '</div><small>Лента идёт сама. На выбор времени сколько угодно. Звёзды ★ открывают сравнения' +
+    (durable ? ' навсегда в этом браузере.' : ' до закрытия страницы.') +
+    '</small></div></div>';
+  window.scrollTo(0, 0);
+}
+
+
+// Ход времени, жизненные события, бюджет, семья и карьера
+function begin() {
+  s = {
+    name: escapeText(document.querySelector('#name').value.trim() || o[0]),
+    age: 0,
+    level: 'A2–B1',
+    city: o[2],
+    money: o[3],
+    home: -1,
+    edu: 'До школы',
+    track: 0,
+    rank: 0,
+    hp: 3,
+    partner: 0,
+    child: 0,
+    lee: '',
+    log: [],
+    study: [],
+    seen: {},
+    relationships: {},
+    death:
+      Math.random() < 0.08
+        ? pick([39, 57, 69])
+        : 80 + Math.floor(Math.random() * 14),
+  };
+  expanded = false;
+  note('Рождение', o[1]);
+  run();
+}
+function note(title, text = '', kind = 'Жизнь') {
+  s.log.push({ age: s.age, title, text, kind });
+}
+function job() {
+  return s.age >= 65
+    ? 'На пенсии'
+    : s.rank
+      ? tracks[s.track][s.rank - 1]
+      : 'Ищет работу';
+}
+function pay() {
+  return s.age >= 65
+    ? 910
+    : s.rank
+      ? [0, 800, 1020, 1280, 1610, 2100][s.rank] + s.track * 60
+      : s.edu === 'Колледж'
+        ? 460
+        : 0;
+}
+function cost() {
+  return s.age < 18
+    ? 0
+    : 300 +
+        (s.home === s.city ? 60 : s.city ? 300 : 150) +
+        (s.home >= 0 && s.home !== s.city ? 60 : 0) +
+        (s.child && s.age - s.child < 18 ? 150 : 0);
+}
+function run() {
+  mode = 'flow';
+  draw();
+  clearTimeout(timer);
+  timer = setTimeout(tick, 2500);
+}
+function reward() {
+  meta.coins++;
+  save();
+}
+function tick() {
+  if (mode !== 'flow') return;
+  while (true) {
+    let delta = pay() - cost();
+    if (s.money + delta < 0)
+      return ask(
+        'Расходы на год',
+        'Не хватает ' + (-delta - s.money) + ' ◈. Как покрыть расходы?',
+        [
+          [
+            'I’ll work this weekend.',
+            'Разовая работа · +300 ◈',
+            -300,
+            () => {},
+          ],
+          ['I’ll ask for help.', 'Семейная помощь · +200 ◈', -200, () => {}],
+        ],
+      );
+    s.money += delta;
+    s.age++;
+    let y = s.age;
+    if (y >= s.death) {
+      note(
+        y < 80 ? 'Внезапная болезнь' : 'Жизнь завершилась',
+        '2004 — ' + (2004 + y),
+      );
+      mode = 'end';
+      draw();
+      return;
+    }
+    if ([18, 30, 45, 65].includes(y)) reward();
+    if (y === 6) {
+      s.edu = 'Школа';
+      note(
+        'Первый звонок',
+        pick([
+          'На стене объявление о наборе в хор.',
+          'В классе пахнет мелом. У окна сидит Айдар.',
+        ]),
+      );
+      break;
+    }
+    if (y === 18) {
+      s.edu = 'Закончил школу';
+      return ask(
+        'После школы',
+        'Колледж откроет карьеру в студии. Магазин даст доход уже сейчас.',
+        [
+          [
+            'I’ll work in a shop.',
+            'Продавец · 800 ◈ в год',
+            0,
+            () => {
+              s.rank = 1;
+            },
+          ],
+          [
+            'I’ll go to college.',
+            'Колледж · 3 года · стипендия 460 ◈ в год',
+            250,
+            () => {
+              s.track = 1;
+              s.edu = 'Колледж';
+            },
+          ],
+        ],
+      );
+    }
+    if (y === 21 && s.track) {
+      s.edu = 'Диплом техника';
+      s.rank = 1;
+      note(
+        'Выпуск из колледжа',
+        'Начинается стажировка в студии. Доход 860 ◈ в год.',
+        'Карьера',
+      );
+      break;
+    }
+    if (y === 32 && s.baby) {
+      s.child = 32;
+      note('В семье появилась Алия', 'Теперь вас трое.', 'Семья');
+    }
+    if (y === 50 && s.child) {
+      note(
+        'Алия поступила в колледж',
+        'Она переезжает в общежитие и получает стипендию.',
+        'Семья',
+      );
+    }
+    if ([24, 32, 41, 50, 58].includes(y) && s.rank > 0 && s.rank < 5) {
+      let next = tracks[s.track][s.rank],
+        tasks = s.track
+          ? [
+              'вести запись концерта',
+              s.boat
+                ? 'записать звуки воды для фильма о маршруте волонтёров'
+                : 'отвечать за звук фильма',
+              'собрать команду для альбома',
+              'выкупить студию',
+            ]
+          : [
+              'обучать новичков',
+              'возглавить магазин',
+              'открыть три филиала',
+              'выкупить сеть',
+            ];
+      return ask(
+        'Новая ступень',
+        (y === 32 && s.child
+          ? 'В семье появилась Алия. '
+          : y === 50 && s.child
+            ? 'Алия поступила в колледж. '
+            : '') +
+          'Тебе предлагают ' +
+          tasks[s.rank - 1] +
+          '. Следующая должность — ' +
+          next +
+          '.',
+        [
+          [
+            s.rank === 4 ? 'I’ll buy the business.' : 'I’ll take the job.',
+            next +
+              ' · ' +
+              ([0, 800, 1020, 1280, 1610, 2100][s.rank + 1] + 60 * s.track) +
+              ' ◈ в год',
+            s.rank === 4 ? 4500 : 0,
+            () => {
+              s.rank++;
+              s.peak = job();
+            },
+          ],
+          [
+            'I’ll keep my current job.',
+            'Больше времени на отдых · здоровье +1',
+            0,
+            () => (s.hp = Math.min(3, s.hp + 1)),
+          ],
+        ],
+      );
+    }
+    if (y === 15) {
+      note(
+        'Школьный вечер',
+        s.lee === 'Друг'
+          ? 'Айдар записал ваш дуэт в программу концерта. За выступление ты получаешь 150 ◈.'
+          : 'Айдар и Тимур выступают вместе. Ты фотографируешь концерт.',
+        'Близкие',
+      );
+      if (s.lee === 'Друг') s.money += 150;
+      break;
+    }
+    if (y === 25)
+      return ask(
+        'После прогулки',
+        'Аня предлагает встречаться. Вы разговорились на дне рождения Айдара.',
+        [
+          [
+            'I’d like to see you again.',
+            'Начать отношения',
+            0,
+            () => (s.partner = 1),
+          ],
+          [
+            'Let’s stay friends.',
+            'Остаться друзьями',
+            0,
+            () => (s.friend = true),
+          ],
+        ],
+      );
+    if (y === 28 && s.partner)
+      return ask(
+        'Предложение',
+        'Аня протягивает кольцо. На берегу собрались друзья.',
+        [
+          ['Yes, I’ll marry you.', 'Свадьба', 0, () => (s.partner = 2)],
+          ['I’m not ready yet.', 'Продолжить встречаться', 0, () => {}],
+        ],
+      );
+    if (y === 31 && s.partner)
+      return ask(
+        'Семья',
+        'Вы с Аней обсуждаете, готовы ли стать родителями.',
+        [
+          [
+            'Let’s have a child.',
+            'Через год в семье появится ребёнок · расходы +150 ◈ в год',
+            0,
+            () => (s.baby = true),
+          ],
+          ['I’m not ready for this', 'Оставить всё как есть', 0, () => {}],
+        ],
+      );
+    if (y === 38 && s.child) {
+      note(
+        'Алия идёт в школу',
+        'Аня бережно складывает фотографии в альбом.',
+        'Семья',
+      );
+      break;
+    }
+    if (y === 51 && s.child)
+      return ask(
+        'Первый проект Алии',
+        'Алия собирает короткометражный фильм. Чем помочь?',
+        [
+          [
+            'I can pay for a camera.',
+            'Камера для Алии',
+            500,
+            () => (s.camera = true),
+          ],
+          [
+            'I can help you write.',
+            'По вечерам вы вместе пишете сценарий',
+            0,
+            () => (s.writer = true),
+          ],
+        ],
+      );
+    if (y === 56 && s.child) {
+      note(
+        'Премьера фильма Алии',
+        s.camera
+          ? 'Алия сняла фильм на подаренную камеру.'
+          : 'В титрах твоё имя рядом с именем Алии.',
+        'Семья',
+      );
+      break;
+    }
+    if ([23, 35, 47, 60].includes(y)) return finance();
+    if (y === 65) {
+      note(
+        'Выход на пенсию',
+        'Последняя должность — ' +
+          (s.rank ? tracks[s.track][s.rank - 1] : 'без должности') +
+          '. Пенсия 910 ◈ в год.',
+        'Карьера',
+      );
+      break;
+    }
+    if (y === 33 || y === 62) {
+      s.leeJob = y === 33 ? 'Учитель музыки' : 'Руководитель хора';
+      note(
+        'Вести от Айдара',
+        y === 33
+          ? 'Айдар теперь преподаёт музыку в школе.'
+          : 'Айдар собирает городской хор и зовёт старых знакомых.',
+        'Близкие',
+      );
+      break;
+    }
+    if (y === 43 && s.art) {
+      s.money += 320;
+      note(
+        'Выставка',
+        'На выставке появилась именно та копия рисунка, которую ты передал кружку. Твоя доля от продажи копий — 320 ◈.',
+        'Близкие',
+      );
+      break;
+    }
+    if (y === 70) {
+      note(
+        'Встреча на ярмарке',
+        s.lee === 'Друг'
+          ? 'Айдар помнит ваш первый дуэт. Вы снова выходите на сцену.'
+          : 'Айдар показывает старую фотографию школьной ярмарки.',
+        'Близкие',
+      );
+      break;
+    }
+    if (s.boat && y === 39) {
+      note(
+        'Встреча у пристани',
+        'С волонтёрами, с которыми ты познакомился после поездки по ручью, вы выпускаете карту безопасных маршрутов.',
+      );
+      break;
+    }
+    let pool = events.filter((e) => e.age === y);
+    if (pool.length) {
+      scene = pick(pool);
+      first = null;
+      answer = -1;
+      opened = '';
+      used = false;
+      mode = 'scene';
+      draw();
+      return;
+    }
+    if ([10, 13, 19, 27, 34, 39, 46, 54, 59, 66, 73, 78, 84, 89].includes(y)) {
+      let e = pick(ambient.filter((a) => !s.seen[a[0]]));
+      s.seen[e[0]] = 1;
+      if (e[0] === 'Субботник') {
+        return ask(e[0], e[1] + ' Они зовут тебя помочь с поливом.', [
+          [
+            'I’ll help in the garden.',
+            'Познакомиться с соседями · здоровье +1',
+            0,
+            () => {
+              s.neighbors = true;
+              s.hp = Math.min(3, s.hp + 1);
+            },
+          ],
+          ['I can’t help today.', 'Пойти по своим делам', 0, () => {}],
+        ]);
+      }
+      s.money += e[2];
+      s.hp = Math.max(1, Math.min(3, s.hp + e[3]));
+      note(e[0], e[1] + (e[2] ? ' +' + e[2] + ' ◈' : ''));
+      if (s.hp === 1 && y > 35 && Math.random() < 0.18) s.death = y + 1;
+      break;
+    }
+  }
+  run();
+}
+const ambient = [
+  ['Субботник', 'Соседи разбили сад во дворе.', 0, 0],
+  ['Снимок недели', 'Газета купила твой снимок заката.', 120, 0],
+  ['Зимняя простуда', 'Несколько дней пришлось провести дома.', 0, -1],
+  ['Гости издалека', 'Бабушка прислала открытку с деньгами.', 80, 0],
+  ['Турнир', 'Твоя команда выиграла городской кубок.', 90, 1],
+  ['Уличный концерт', 'Вы с Айдаром танцевали под дождём.', 0, 0],
+  ['Долгая дорога', 'После ночного поезда трудно восстановить силы.', 0, -1],
+  ['Новая набережная', 'Теперь ты чаще гуляешь по утрам.', 0, 1],
+  ['Летняя жара', 'Несколько ночей почти без сна.', 0, -1],
+  [
+    'Объявление в газете',
+    'Нашлась пропавшая собака. Хозяин дал награду.',
+    140,
+    0,
+  ],
+  ['Фестиваль', 'Весь город запустил бумажные фонарики.', 0, 0],
+  ['Шахматы в парке', 'Победа в турнире принесла небольшой приз.', 100, 0],
+  ['Переутомление', 'Нужен отдых после насыщенного месяца.', 0, -1],
+  ['Прогулка по лесу', 'На знакомой тропе выросли сосны.', 0, 1],
+  ['Старый фотоаппарат', 'Внутри осталась плёнка со снимками моря.', 0, 0],
+  ['Почта', 'Из соседнего города пришла посылка с книгами.', 0, 0],
+  ['Городской праздник', 'Соседи устроили ужин на крыше.', 0, 0],
+  ['Плавание', 'Наконец получилось переплыть весь бассейн.', 0, 1],
+];
+function finance() {
+  let d = 1 - s.city,
+    list = [
+      [
+        'I’ll move to another town.',
+        towns[d] +
+          ' · ' +
+          (d === s.home
+            ? 'своя квартира'
+            : 'аренда ' + (d ? 300 : 150) + ' ◈ в год'),
+        450,
+        () => (s.city = d),
+      ],
+    ];
+  if (s.home < 0)
+    list.push([
+      'I’ll buy a flat.',
+      'Своё жильё · содержание 60 ◈ в год',
+      s.city ? 3300 : 2100,
+      () => (s.home = s.city),
+    ]);
+  else
+    list.push([
+      'I’ll sell my flat.',
+      'Продажа · ' + towns[s.home],
+      s.home ? -3000 : -1900,
+      () => (s.home = -1),
+    ]);
+  if (!s.guitar)
+    list.push([
+      'I’ll buy a guitar.',
+      'Гитара для домашних концертов',
+      200,
+      () => (s.guitar = true),
+    ]);
+  else
+    list.push([
+      'I’ll play a live show.',
+      'Выступление с гитарой',
+      -300,
+      () => (s.shows = (s.shows || 0) + 1),
+    ]);
+  list.push(
+    [
+      'I’ll take a holiday.',
+      'Отдохнуть у моря · здоровье +1',
+      350,
+      () => (s.hp = Math.min(3, s.hp + 1)),
+    ],
+    ['I’ll save my money.', 'Сохранить накопления', 0, () => {}],
+  );
+  ask(
+    'Личные планы',
+    'В накоплениях ' + s.money + ' ◈. Что для тебя сейчас важнее?',
+    list,
+  );
+}
+function ask(title, body, list) {
+  mode = 'decision';
+  actions = list;
+  scene = { title, body };
+  draw();
+}
+function buy(i) {
+  let a = actions[i];
+  if (mode !== 'decision' || !a || a[2] > s.money) return;
+  s.money -= a[2];
+  a[3]();
+  note(a[0], '<div>' + a[1] + ' · ' + s.money + ' ◈</div>', scene.title);
+  showResult();
+}
+
+function showResult() {
+  mode = 'result';
+  draw();
+  clearTimeout(timer);
+  if (demoMode) return;
+  timer = setTimeout(() => {
+    mode = 'flow';
+    tick();
+  }, 5000);
+}
+
+
+// Сбор ответа, покупка подсказок и последствия выбора
+function aid(i) {
+  let key = events.indexOf(scene) + '-' + i,
+    price = meta.keys[key] ? 0 : i;
+  if (price > meta.coins || mode !== 'scene') return;
+  meta.coins -= price;
+  meta.keys[key] = true;
+  save();
+  used = true;
+  opened = [
+    russianLesson ? localizedHint(scene.hint) : scene.hint,
+    scene.compare,
+    scene.help,
+  ][i];
+  draw();
+}
+function choose(i) {
+  first = scene.choices[i][0];
+  answer = -1;
+  draw();
+}
+function send() {
+  if (mode !== 'scene' || answer < 0) return;
+  let c = scene.choices[answer],
+    key = c[2],
+    str = c[0] + ' ' + c[1],
+    bad = answer === (scene.errorChoice ?? 2),
+    fixed = scene.choices[0].slice(0, 2).join(' ');
+  let repeat =
+    !used &&
+    !bad &&
+    s.study.some((a) => a.key === key && a.used) &&
+    !s.seen['repeat' + key];
+  if (repeat) {
+    reward();
+    s.seen['repeat' + key] = true;
+  }
+  if (s.age === 29) s.art = key === 'past';
+  scene.effects?.[answer]?.(s);
+  if (s.age === 8) s.lee = key === 'promise' ? 'Друг' : 'Знакомый';
+  s.study.push({ key, str, used, bad, age: s.age, fixed });
+  note(
+    str,
+    '<div class="response"><b>' +
+      (scene.speaker || 'Айдар') +
+      ' · </b>' +
+      c[3] +
+      '</div><div class="consequence">' +
+      c[4] +
+      '</div>' +
+      (bad
+        ? '<div class="tip">' +
+          (russianLesson ? 'Попробуй так' : 'Try this instead') +
+          '<b>' +
+          fixed +
+          '</b>' +
+          (russianLesson ? localizedRule(scene.rule) : scene.rule) +
+          '</div>'
+        : '') +
+      (repeat
+        ? '<div class="pill">Самостоятельное повторение · +1 ★</div>'
+        : ''),
+    'Диалог',
+  );
+  showResult();
+}
+
+
+// Карточка языковой сцены · реплика, блоки ответа и подсказки
+function exercise() {
+  let cs = scene.choices,
+    keys = [...new Set(cs.map((a) => a[0]))],
+    piece = cs[answer],
+    key = piece ? piece[2] : first && cs.find((a) => a[0] === first)[2],
+    m = meanings[key];
+  let suffix = cs.map((a, i) =>
+    a[0] === first
+      ? btn(a[1], 'answer=' + i + ';draw()', answer === i ? 'sel' : '')
+      : '',
+  );
+  if (s.age % 3 === 0) suffix.reverse();
+  return (
+    '<small>' +
+    s.age +
+    ' лет · ' +
+    (scene.speaker || 'Айдар') +
+    '</small><p>' +
+    scene.context +
+    '</p><div class="quote">' +
+    scene.line +
+    '</div><small>Собери ответ · меняй блоки до отправки</small><div class="actions">' +
+    keys
+      .map((k) =>
+        btn(
+          k,
+          'choose(' + cs.findIndex((a) => a[0] === k) + ')',
+          first === k ? 'sel' : '',
+        ),
+      )
+      .join('') +
+    '</div><div class="actions">' +
+    suffix.join('') +
+    '</div><div class="draft"><b>' +
+    (first || '…') +
+    ' ' +
+    (piece ? piece[1] : '…') +
+    '</b><div class="axis' +
+    (key === 'done' ? ' axis-perfect' : '') +
+    '">' +
+    (russianLesson || s.level === 'A1'
+      ? ['Прошлое', 'Настоящее', 'Будущее']
+      : ['Past', 'Now', 'Future']
+    )
+      .map(
+        (a, i) =>
+          '<span class="' +
+          (key !== 'done' && m && m[1].includes(i) ? 'on' : '') +
+          '">' +
+          a +
+          '</span>',
+      )
+      .join('') +
+    (key === 'done'
+      ? '<span class="perfect-range">Present Perfect</span>'
+      : '') +
+    '</div>' +
+    (m
+      ? '<b>' +
+        (s.level === 'A1' && tenseLabels[key] ? tenseLabels[key] + ' · ' : '') +
+        m[0] +
+        '</b> · ' +
+        m[2]
+      : russianLesson
+        ? 'Выбери начало фразы.'
+        : 'Pick a starting block.') +
+    '</div><div class="row">' +
+    btn('Ответить →', 'send()', 'primary', !piece) +
+    '</div><div class="actions help">' +
+    (russianLesson ? ['Подсказка', 'Сравнить'] : ['Clue', 'Compare'])
+      .map((x, i) =>
+        btn(
+          x +
+            (i && !meta.keys[events.indexOf(scene) + '-' + i]
+              ? ' · ' + i + ' ★'
+              : ''),
+          'aid(' + i + ')',
+          '',
+          i > meta.coins && !meta.keys[events.indexOf(scene) + '-' + i],
+        ),
+      )
+      .join('') +
+    '</div>' +
+    (opened ? '<div class="tip">' + opened + '</div>' : '')
+  );
+}
+
+
+// Итоги партии · сводка жизни героя
+function summary() {
+  let peak = tracks[s.track][s.rank - 1] || 'Школа',
+    counts = {};
+  return (
+    '<h2>' +
+    s.name +
+    ' · ' +
+    s.age +
+    ' лет</h2><p>' +
+    o[1] +
+    ' Высшая должность — ' +
+    peak +
+    '. ' +
+    (s.partner === 2 ? 'Вы с Аней в браке ' + (s.age - 28) + ' лет. ' : '') +
+    (s.child ? 'Алии сейчас ' + (s.age - 32) + '. ' : '') +
+    (s.home >= 0
+      ? 'В собственности квартира в городе ' + towns[s.home] + '. '
+      : '') +
+    'На счету ' +
+    s.money +
+    ' ◈.</p><p>' +
+    (s.lee === 'Друг'
+      ? 'Дружба с Айдаром началась с обещания спеть вместе.'
+      : 'На первой ярмарке Айдар пришлось искать ещё одного певца.') +
+    ' «' +
+    s.study[0].str +
+    '»</p>' +
+    btn(
+      'Прожить другую жизнь',
+      'o=pick(origins.filter(a=>a!==o));start()',
+      'primary',
+    ) +
+    '<hr><h3>Практика английского</h3><small>Результаты этой жизни · подсказки сохраняются</small>' +
+    s.study
+      .map((a) => {
+        let k = a.key;
+        counts[k] = a.bad ? 0 : (counts[k] || 0) + Number(!a.used);
+        return (
+          '<p><small>' +
+          a.age +
+          ' · ' +
+          meanings[k][0] +
+          ' · ' +
+          (a.bad
+            ? 'повторить'
+            : a.used
+              ? 'с подсказкой'
+              : counts[k] > 1
+                ? 'в разных ситуациях'
+                : 'самостоятельно') +
+          '</small><br>' +
+          a.str +
+          (a.bad ? ' → ' + a.fixed : '') +
+          '</p>'
+        );
+      })
+      .join('')
+  );
+}
+
+
+start();
+
+</script>
+</html>
+
