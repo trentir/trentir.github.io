@@ -1,0 +1,149 @@
+{
+  "bank_id": "learning_examples.seed",
+  "version": "0.2",
+  "examples": [
+    {
+      "id": "example.music.lesson_availability",
+      "kind": "meaning_choice",
+      "domain": "education",
+      "language_targets": ["modal_availability", "negation"],
+      "contrast_ru": "Can come означает, что герой готов найти время для субботнего урока. Can't come означает, что суббота недоступна.",
+      "context_ru": "Мама записала тебя в музыкальную школу. Учитель скрипки спрашивает, сможешь ли ты прийти в субботу. В то же время друзья зовут играть в футбол. Ты можешь освободить субботу или сохранить свою договорённость с друзьями. Учитель может предложить ещё и воскресенье.",
+      "facts_ru": ["Есть два возможных дня для урока.", "Футбол совпадает по времени только с субботним уроком.", "Расписание ещё не подтверждено."],
+      "prompt": {"a1_a2": "Can you come on Saturday?", "b1_b2": "Would you be able to come on Saturday? We also have a Sunday slot."},
+      "choices": [
+        {
+          "choice_id": "offer_saturday",
+          "intent_ru": "Сообщить, что можешь прийти в субботу.",
+          "utterances": {"a1_a2": "I can come on Saturday.", "b1_b2": "I can make time for a lesson on Saturday."},
+          "outcome": {"id": "saturday_proposed", "listener_ru": "Учитель предлагает конкретное время на субботу.", "effect_ru": "В плане учёбы появился предложенный субботний урок. Для занятия и футбола понадобится выбрать разные часы."}
+        },
+        {
+          "choice_id": "rule_out_saturday",
+          "intent_ru": "Сообщить, что суббота занята.",
+          "utterances": {"a1_a2": "I can't come on Saturday.", "b1_b2": "I won't be able to come on Saturday."},
+          "outcome": {"id": "sunday_proposed", "listener_ru": "Учитель предлагает воскресенье.", "effect_ru": "В плане учёбы появился предложенный воскресный урок. Субботний футбол остаётся доступен."}
+        }
+      ],
+      "answer_cases": [
+        {"level": "a1_a2", "text": "I can to come on Saturday.", "resolution": "form_error", "choice_id": "offer_saturday", "correction": "I can come on Saturday."},
+        {"level": "a1_a2", "text": "I can't to come on Saturday.", "resolution": "form_error", "choice_id": "rule_out_saturday", "correction": "I can't come on Saturday."},
+        {"level": "a1_a2", "text": "Saturday.", "resolution": "clarify"}
+      ]
+    },
+    {
+      "id": "example.kindergarten.apple_owner",
+      "kind": "form_practice",
+      "domain": "kindergarten",
+      "language_targets": ["singular_agreement", "possessive_reference"],
+      "contrast_ru": "This is согласуется с одним предметом. Her указывает на Леру в этой сцене. Замена is на are не меняет того, чьё яблоко имеет в виду ребёнок.",
+      "context_ru": "В садике Гриша показывает на одно яблоко. Ты видел, как Лера положила его на свою тарелку.",
+      "facts_ru": ["Яблоко принадлежит Лере.", "Лера уже упомянута и однозначно понятна из разговора.", "Твоя цель — помочь Грише вернуть яблоко Лере."],
+      "prompt": {"a1_a2": "Whose apple is this? Is it Lera's?", "b1_b2": "Do you know if this is Lera's apple?"},
+      "choices": [
+        {
+          "choice_id": "identify_lera",
+          "intent_ru": "Сказать, что яблоко Леры.",
+          "utterances": {"a1_a2": "This is her apple.", "b1_b2": "Yes, that's her apple. I saw her put it there."},
+          "outcome": {"id": "apple_returned", "listener_ru": "Гриша относит яблоко Лере.", "effect_ru": "Яблоко возвращено установленному владельцу."}
+        }
+      ],
+      "answer_cases": [
+        {"level": "a1_a2", "text": "This are her apple.", "resolution": "form_error", "choice_id": "identify_lera", "correction": "This is her apple."},
+        {"level": "a1_a2", "text": "This is Lera's apple.", "resolution": "correct", "choice_id": "identify_lera"}
+      ]
+    },
+    {
+      "id": "example.kindergarten.play_groups",
+      "kind": "meaning_choice",
+      "domain": "relationships",
+      "language_targets": ["group_scope", "object_pronouns"],
+      "contrast_ru": "With us включает героя, Гришу и нового участника. With me предлагает игру с героем вдвоём.",
+      "context_ru": "В садике вы с Гришей собираете пазл. Рядом стоит новый мальчик. Гриша согласен и продолжить с тобой в общей группе, и ненадолго остаться за своим пазлом. На соседнем столе есть другой пазл для двоих.",
+      "facts_ru": ["Собеседник — новый мальчик.", "Us в этой сцене означает тебя и Гришу.", "У всех остаётся возможность отказаться.", "Новый мальчик хочет поиграть и в этой версии соглашается на любое из двух приглашений."],
+      "prompt": {"a1_a2": "Can I play too?", "b1_b2": "Is there room for me to join in?"},
+      "choices": [
+        {
+          "choice_id": "invite_to_group",
+          "intent_ru": "Пригласить его к тебе и Грише.",
+          "utterances": {"a1_a2": "Come and play with us.", "b1_b2": "Why don't you join both of us at this table?"},
+          "outcome": {"id": "play_as_three", "listener_ru": "Мальчик присоединяется к общему пазлу.", "effect_ru": "В совместной игре участвовали герой, Гриша и новый мальчик. Это может открыть дальнейшее общение."}
+        },
+        {
+          "choice_id": "invite_one_to_one",
+          "intent_ru": "Предложить поиграть вдвоём за соседним столом.",
+          "utterances": {"a1_a2": "Come and play with me over there.", "b1_b2": "Let's try the other puzzle, just you and me."},
+          "outcome": {"id": "play_as_pair", "listener_ru": "Мальчик идёт с тобой к другому пазлу. Гриша остаётся за своим.", "effect_ru": "В совместной игре участвовали герой и новый мальчик. Гриша сохраняет прежнюю связь с обоими."}
+        }
+      ],
+      "answer_cases": [
+        {"level": "a1_a2", "text": "Play with us.", "resolution": "correct", "choice_id": "invite_to_group"},
+        {"level": "a1_a2", "text": "Let's play over there.", "resolution": "clarify"}
+      ]
+    },
+    {
+      "id": "example.work.conditional_shift",
+      "kind": "meaning_choice",
+      "domain": "work",
+      "language_targets": ["conditional_commitment"],
+      "contrast_ru": "Безусловное согласие разрешает поставить смену. Условное согласие разрешает её только при подтверждённом обмене.",
+      "context_ru": "Руководитель просит выйти в пятницу. У тебя уже есть субботняя смена. Для тебя может быть важно сохранить субботу для семейной поездки. Руководитель вправе снять субботнюю смену, если найдёт замену.",
+      "facts_ru": ["Герой может взять обе смены.", "Субботнюю смену пока никто не отменил.", "Отказ и уточнение допустимы в полной игровой сцене."],
+      "prompt": {"a1_a2": "Can you work on Friday too?", "b1_b2": "Could you cover Friday as well as your usual Saturday shift?"},
+      "choices": [
+        {
+          "choice_id": "accept_friday",
+          "intent_ru": "Согласиться на пятницу, сохранив субботнюю смену.",
+          "utterances": {"a1_a2": "Yes, I can work on Friday too.", "b1_b2": "I can cover Friday as well as Saturday."},
+          "outcome": {"id": "both_shifts_confirmed", "listener_ru": "Руководитель подтверждает обе смены.", "effect_ru": "Обязательства по пятнице и субботе активны."}
+        },
+        {
+          "choice_id": "offer_swap_only",
+          "intent_ru": "Предложить пятницу только вместо субботы.",
+          "utterances": {"a1_a2": "I can work on Friday if I have Saturday off.", "b1_b2": "I can cover Friday, provided I have Saturday off."},
+          "outcome": {"id": "swap_pending", "listener_ru": "Руководитель начинает искать замену на субботу.", "effect_ru": "Пятничная смена не создана. Субботнее обязательство остаётся активным до подтверждения обмена."}
+        }
+      ],
+      "answer_cases": [
+        {"level": "b1_b2", "text": "I can cover Friday if I get Saturday off.", "resolution": "correct", "choice_id": "offer_swap_only"},
+        {"level": "b1_b2", "text": "Friday might work.", "resolution": "clarify"}
+      ]
+    },
+    {
+      "id": "example.anti.unrelated_music_answers",
+      "kind": "anti_pattern",
+      "domain": "education",
+      "language_targets": ["availability", "preference"],
+      "anti_pattern": {
+        "input": "What is your time for classes? → I have some time for it / I don't have any time for it / Football is interesting to me / I tell my mum and stop classes.",
+        "problem_ru": "Вопрос о расписании сформулирован неестественно. Варианты смешивают доступность, интерес и прекращение занятий. Противоположный смысл первых двух реплик создаёт отрицание, а some и any здесь сопровождают его.",
+        "repair_ru": "Выбрать одну цель для эпизода. Расписание обсуждать с учителем. Желание бросить скрипку обсуждать с мамой в отдельной сцене, если игра делает предметом выбора продолжение занятий.",
+        "related_example_id": "example.music.lesson_availability"
+      }
+    },
+    {
+      "id": "example.anti.apple_ownership_changes",
+      "kind": "anti_pattern",
+      "domain": "kindergarten",
+      "language_targets": ["possessive_reference"],
+      "anti_pattern": {
+        "input": "Whose apple is this? → This is my apple / This is his apple / This is her apple.",
+        "problem_ru": "Местоимения могут выражать разные утверждения, а у конкретного яблока уже есть владелец. Реплика сама по себе не передаёт право собственности. Без контекста игроку может быть неясно, о ком his или her.",
+        "repair_ru": "При фиксированном владельце использовать короткую практику. Если цель — дать выбор получателя, предложить раздать одно из свободных яблок и использовать фразы вроде This one is for me и This one is for Lera. Если предусмотрено ложное утверждение, явно описать, как собеседник проверяет его и какие последствия вызывает сама ложь.",
+        "related_example_id": "example.kindergarten.apple_owner"
+      }
+    },
+    {
+      "id": "example.anti.friendship_created_by_possessive",
+      "kind": "anti_pattern",
+      "domain": "relationships",
+      "language_targets": ["possessive_reference", "singular_agreement"],
+      "anti_pattern": {
+        "input": "This is your new friend → трое подружились. This is my new friend → один человек исключён.",
+        "problem_ru": "My описывает связь говорящего с мальчиком и не исключает собеседника. Your в этом контексте само по себе не создаёт общую дружбу. This is и This are представляют отдельную задачу на форму.",
+        "repair_ru": "Если задача — познакомить, использовать правдивое представление. Если выбор о составе игры, дать явно пригласить человека к группе или предложить игру вдвоём. В исходе зафиксировать приглашение и совместное занятие при согласии.",
+        "related_example_id": "example.kindergarten.play_groups"
+      }
+    }
+  ]
+}

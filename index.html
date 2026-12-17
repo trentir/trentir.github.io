@@ -1,820 +1,29 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Languagochi · Берег</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Languagochi · История жизни</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#173c36;background:#f4f3eb;font:16px/1.48 system-ui,sans-serif}main,header{width:min(1150px,94%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{height:74px}strong{font-size:22px;letter-spacing:-1px}strong:before{content:'';display:inline-block;width:22px;height:22px;border-radius:50% 50% 50% 0;background:#f59a51;transform:rotate(-25deg);margin-right:9px;vertical-align:-3px}h1,h2,h3,p{margin:0 0 12px}h1,h2{font: bold 32px/1.08 Georgia,serif;letter-spacing:-1px}h1{font-size:clamp(39px,5vw,68px)}small,.tiny{font-size:13px;font-weight:600;color:#506960}button,input{font:inherit;padding:11px 15px;border-radius:13px;border:1px solid #cad6cc;background:#fffefa;color:inherit;max-width:100%;cursor:pointer;font-weight:600}button:hover:enabled{border-color:#155f50;box-shadow:0 2px #155f50}button:disabled{opacity:.55;cursor:default}.primary,.sel{background:#145747;color:white;border-color:#145747}.hero{background:#cee8de;border-radius:28px;overflow:hidden}.hero section{padding:42px 5% 0;max-width:790px}.hero svg,aside svg{display:block;width:100%}.start,.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}.box,.entry,aside{border-radius:22px;background:#fffefa;border:1px solid #e1e3d8;padding:22px;min-width:0;overflow-wrap:anywhere}input{width:100%;margin:6px 0 15px;cursor:text}.layout{grid-template-columns:245px minmax(0,1fr) 235px;align-items:start}aside{position:sticky;top:10px;padding:17px;font-size:14px}aside:first-child{background:#dcece1}aside svg{width:calc(100% + 34px);margin:8px -17px}aside h2{font-size:26px}hr{border:none;border-top:1px solid #cfdcd2;margin:14px 0}.meter{height:7px;border-radius:6px;background:#c4d9cd;margin:7px 0 12px}.meter div{height:100%;border-radius:inherit;background:#26775c}.pill{display:inline-block;border-radius:18px;padding:6px 11px;background:#ffe5af;font-size:14px;font-weight:650}.person{display:flex;align-items:center;gap:10px;margin:14px 0}.avatar{flex:none;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;font-weight:750;background:#ffd6b2}.person:nth-child(odd) .avatar{background:#d4e4f8}.feed{border-left:2px solid #cddcd1;margin:20px 11px;padding-left:22px}.note{position:relative;margin:0 0 22px;overflow-wrap:anywhere}.note:before{content:'';position:absolute;left:-29px;top:6px;border-radius:50%;width:12px;height:12px;background:#4b8974;border:1px solid ivory}.note b,.choice small{display:block}.note:first-child{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(-5px);opacity:.2}}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}.choice{width:100%;text-align:left;margin:5px 0}.quote{font:bold 24px/1.25 Georgia,serif;margin:13px 0}.draft,.tip{background:#edf3ed;padding:13px;border-radius:13px;margin:12px 0}.tip{background:#fff0d6}.axis{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0}.axis span{border-top:5px solid #c5d3ca;padding-top:4px;text-align:center;font-size:13px}.axis .on{border-color:#da7837;color:#854111;font-weight:bold}.help button{font-size:14px;padding:8px}.progress{font-size:14px;color:#527168}.entry{margin-bottom:16px}article{min-width:0}summary{cursor:pointer}details{margin-top:12px}footer{height:60px}
-@media(max-width:950px){.layout{grid-template-columns:215px minmax(0,1fr)}aside:last-child{grid-column:1;grid-row:2;position:static}article{grid-column:2;grid-row:1/3}aside{position:static}}
-@media(max-width:700px){header{height:59px}strong{font-size:19px}.start,.layout{display:flex;flex-direction:column;gap:10px;margin:8px 0}.layout>*{width:100%}aside svg{display:none}aside{padding:12px}aside h2{font-size:22px;margin:0}.box,.entry{padding:15px}.hero section{padding:22px}.hero svg{width:155%;margin-left:-30%}.quote{font-size:21px}button{padding:10px 12px}.compact{display:none}aside.open .compact{display:block}aside:last-child{order:-1}aside:first-child{order:-2}aside:last-child .person{display:inline-flex;margin:5px 10px 0 0;font-size:12px}.avatar{width:25px;height:25px}aside:last-child small{font-size:11px}.row button{padding:6px 10px}.entry p{margin-bottom:6px}}
-@media(min-width:701px){.mobile{display:none}}
-.start select{display:block;margin:.25rem 0 .6rem;padding:.35rem;color:inherit;font:inherit}
-.axis.axis-perfect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem .5rem}
-.axis .perfect-range{grid-column:1 / 3;grid-row:2;border:0;border-top:3px solid #28665f;border-radius:0;color:#173c36;opacity:1;text-align:center;padding:.2rem 0 0}
-.choice-result .response,.choice-result .consequence{margin:.35rem 0}
-
+*{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#173e38;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:22px 0 70px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:20px}strong{font-size:22px;letter-spacing:-.7px}small,.muted{color:#536e69;font-size:14px}
+button,select{font:inherit;font-weight:600;background:white;color:inherit;padding:11px 16px;border:1px solid #d2dfd8;border-radius:13px;cursor:pointer}
+button:hover,select:hover{border-color:#168473;background:#effaf4}button:disabled{opacity:.55;cursor:default}
+.primary,.primary:hover{background:#12634f;color:white}.gold,.gold:hover{background:#ffcf63;color:#263727;border-color:transparent}
+.grid{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(305px,1fr);gap:18px;align-items:start}
+section,aside{background:white;border:1px solid #e1e4da;padding:24px;border-radius:24px;margin-bottom:16px}
+.event-panel{height:clamp(340px,65vh,560px);overflow-y:auto;scrollbar-gutter:stable}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-2px;line-height:1.04}h2{font-size:27px;line-height:1.16;letter-spacing:-.7px}
+.hero{background:#dceee6;overflow:hidden;padding:0}.hero div{padding:30px 30px 0}.hero svg{display:block;width:100%}
+.start{max-width:780px;margin:6vh auto}.start label{display:grid;gap:5px;flex:1}
+.stack{display:grid;gap:10px;margin:15px 0}.stack button{text-align:left}.stack small{display:block;font-weight:400}
+.tag{display:inline-block;background:#f0f3ec;padding:4px 10px;border-radius:10px;font-size:14px;margin:2px}
+.reply{font-size:19px;padding:16px;background:#edf6f1;border-radius:14px;margin:12px 0}
+.tip{padding:14px;background:#fff2cd;border-radius:13px;margin:12px 0}
+progress{width:100%;height:9px;accent-color:#248577;display:block;margin:4px 0 12px}
+article{border-top:1px solid #e4e9e3;padding:13px 0}article p{margin:5px 0}details{margin-top:12px}summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){.grid{display:flex;flex-direction:column}.grid>div{width:100%}section,aside{padding:18px}.start{margin:0}.hero div{padding:22px 20px 0}.row select{max-width:100%}}
 </style>
-<header><strong>Languagochi</strong><span id="wallet"></span></header><main id="root"></main><footer></footer>
-<script>
-// Языковые сцены · возраст, реплики, подсказки, варианты ответа и последствия
-// choices: [начало реплики, продолжение, ключ смысла, ответ собеседника, последствие].
-const events = [
-  {
-    age: 8,
-    context: 'На школьной ярмарке Айдар боится выйти на сцену.',
-    line: 'Will you sing with me?',
-    verb: 'sing',
-    hint: 'Here, “I will” means yes. “I might” means you are not sure.',
-    compare: "I will sing. I might sing. I won't sing.",
-    help: 'Will gives Aidar a clear yes. With might, Aidar may need another singer.',
-    choices: [
-      [
-        'I will',
-        'sing with you.',
-        'promise',
-        "Let's do it!",
-        'Вы спели дуэтом и подружились.',
-      ],
-      [
-        'I might',
-        'sing with you.',
-        'maybe',
-        "I'll ask Timur too.",
-        'Айдар позвал ещё и Тимура.',
-      ],
-      [
-        'I will',
-        'to sing with you.',
-        'promise',
-        "Let's do it!",
-        'Вы спели дуэтом и подружились.',
-      ],
-    ],
-    rule: 'Use will + verb. No to or -s.',
-  },
-  {
-    age: 11,
-    context: 'Айдар нашёл раненую птицу у школьного сада.',
-    line: 'What will you do with the bird?',
-    verb: 'help',
-    hint: 'A vet is a doctor for animals.',
-    compare: 'I will help. I might help. I can help.',
-    help: 'You can help the bird yourself or call an animal doctor.',
-    choices: [
-      [
-        'I will',
-        'help the bird.',
-        'promise',
-        'Good. Let us find help.',
-        'Вы вместе позвали смотрителя.',
-      ],
-      [
-        'I can',
-        'call a vet.',
-        'can',
-        'A vet can help.',
-        'По твоему звонку приехал ветеринар.',
-      ],
-      [
-        'I will',
-        'to help the bird.',
-        'promise',
-        'Good. Let us find help.',
-        'Вы вместе позвали смотрителя.',
-      ],
-    ],
-    rule: 'Use will + verb. No to or -s.',
-  },
-  {
-    age: 14,
-    context: 'Айдар потерял важную записку перед школьным спектаклем.',
-    line: 'What did you do with the note?',
-    verb: 'find',
-    hint: 'Found is the past form of find.',
-    compare: 'I found it. I have found it. I might find it.',
-    help: 'I found it tells a past story. I have found it means we can use it now.',
-    choices: [
-      [
-        'I',
-        'found the note.',
-        'past',
-        'You found it in time!',
-        'Записка нашлась в твоём рюкзаке.',
-      ],
-      [
-        'I have',
-        'found the note.',
-        'done',
-        'So it is safe now.',
-        'Ты показываешь Айдар найденную записку.',
-      ],
-      [
-        'I',
-        'finded the note.',
-        'past',
-        'You found it in time!',
-        'Записка нашлась в твоём рюкзаке.',
-      ],
-    ],
-    rule: 'Use the past form for a finished action.',
-  },
-  {
-    age: 16,
-    context: 'Айдар хочет записать смешной ролик с бумажным журавлём.',
-    line: 'What are you doing now?',
-    verb: 'make',
-    hint: 'Making is the -ing form of make.',
-    compare: 'I am making a bird. I will make a bird. I can make a bird.',
-    help: 'Am making means you started. Will make means you can start later.',
-    choices: [
-      [
-        'I am',
-        'making a paper bird.',
-        'now',
-        'Great! It can dance too.',
-        'Вы сняли смешной ролик вместе.',
-      ],
-      [
-        'I will',
-        'make a paper bird.',
-        'promise',
-        'I will bring bright paper.',
-        'Айдар принёс цветную бумагу позже.',
-      ],
-      [
-        'I am',
-        'make a paper bird.',
-        'now',
-        'Great! It can dance too.',
-        'Вы сняли смешной ролик вместе.',
-      ],
-    ],
-    rule: 'Use am + a verb ending in -ing.',
-  },
-  {
-    age: 22,
-    context: 'Айдар зовёт тебя в длинный поход. Дорога мокрая, но безопасная.',
-    line: 'What might you do on the trip?',
-    verb: 'hike',
-    hint: 'Might means maybe, not a promise.',
-    compare: 'I might hike. I will hike. I can hike.',
-    help: 'A hike is a long walk. You can walk or stay near the water.',
-    choices: [
-      [
-        'I might',
-        'hike with you.',
-        'maybe',
-        'No rush. Think about it.',
-        'Айдар подождал с решением.',
-      ],
-      [
-        'I will',
-        'stay by the lake.',
-        'promise',
-        'I will take the lake path.',
-        'Айдар пошёл по короткой тропе у озера.',
-      ],
-      [
-        'I might',
-        'to hike with you.',
-        'maybe',
-        'No rush. Think about it.',
-        'Айдар подождал с решением.',
-      ],
-    ],
-    rule: 'Use might + verb without to.',
-  },
-  {
-    age: 29,
-    context:
-      'Айдар показывает старый рисунок. Он хочет знать, что ты сделал с копией.',
-    line: 'What have you done with my copy?',
-    verb: 'keep',
-    hint: 'Have plus kept tells about a result now.',
-    compare: 'I have kept it. I kept it. I might keep it.',
-    help: 'If you kept the copy, you still have it. If you gave it away, the club has it.',
-    choices: [
-      [
-        'I have',
-        'kept your copy.',
-        'done',
-        'I am glad you kept it.',
-        'Копия осталась у тебя, и Айдар её увидел.',
-      ],
-      [
-        'I',
-        'gave it to the art club.',
-        'past',
-        'The club can have it.',
-        'Теперь копия хранится в художественном кружке.',
-      ],
-      [
-        'I have',
-        'keeped your copy.',
-        'done',
-        'I am glad you kept it.',
-        'Копия осталась у тебя, и Айдар её увидел.',
-      ],
-    ],
-    rule: 'Use have + the past participle.',
-  },
-  {
-    age: 37,
-    context:
-      'Вы с Айдаром сверяете старую карту. Вдоль ручья тянется тропа, а у пристани скоро начнётся встреча волонтёров.',
-    line: 'What will you do about the trail?',
-    verb: 'follow',
-    hint: 'Can — могу пойти. Will — решил пойти.',
-    compare:
-      '<b>I can follow the stream.</b> — предлагаешь маршрут.<br><b>I will follow the stream.</b> — говоришь, что уже выбрал маршрут.',
-    help: 'В обоих случаях речь о той же тропе вдоль ручья.',
-    choices: [
-      [
-        'I can',
-        'follow the stream.',
-        'can',
-        'Good idea. Let’s take that path.',
-        'Вы находите у ручья лодку, возвращаетесь по воде и успеваете к встрече волонтёров на пристани.',
-      ],
-      [
-        'I will',
-        'follow the stream.',
-        'promise',
-        'I’ll come with you.',
-        'Вы находите у ручья лодку, возвращаетесь по воде и успеваете к встрече волонтёров на пристани.',
-      ],
-      [
-        'I can',
-        'to follow the stream.',
-        'can',
-        'Good idea. Let’s take that path.',
-        'Вы находите у ручья лодку, возвращаетесь по воде и успеваете к встрече волонтёров на пристани.',
-      ],
-    ],
-    rule: 'Use can + verb without to.',
-    effects: [joinVolunteers, joinVolunteers, joinVolunteers],
-  },
-  {
-    age: 44,
-    context: 'Айдар предлагает помочь вернуть потерянный шарф его владельцу.',
-    line: 'What are you doing with it?',
-    verb: 'return',
-    hint: 'Returning is happening now.',
-    compare: 'I am returning it. I will return it. I can return it.',
-    help: 'Return means give it back. Keep it safe means look after it.',
-    choices: [
-      [
-        'I am',
-        'returning the scarf.',
-        'now',
-        'Thank you. The owner is here.',
-        'Вы вернули шарф его владельцу.',
-      ],
-      [
-        'I will',
-        'keep it safe here.',
-        'promise',
-        'I can watch it.',
-        'Шарф остался у тебя до прихода хозяина.',
-      ],
-      [
-        'I am',
-        'return the scarf.',
-        'now',
-        'Thank you. The owner is here.',
-        'Вы вернули шарф его владельцу.',
-      ],
-    ],
-    rule: 'Use am + a verb ending in -ing.',
-  },
-  {
-    age: 53,
-    context: 'Айдар спрашивает, что ты сделал с коробкой старых игрушек.',
-    line: 'What did you do with the toys?',
-    verb: 'share',
-    hint: 'Shared is the past form of share.',
-    compare: 'I shared them. I have shared them. I will share them.',
-    help: 'Shared means the children already played. Save means keep the toys for later.',
-    choices: [
-      [
-        'I',
-        'shared them with the play group.',
-        'past',
-        'They had a happy game.',
-        'Дети поиграли с игрушками.',
-      ],
-      [
-        'I will',
-        'save them for later.',
-        'promise',
-        'That is fine. Keep them safe.',
-        'Коробка пока остаётся у тебя.',
-      ],
-      [
-        'I',
-        'share them yesterday.',
-        'past',
-        'They had a happy game.',
-        'Дети поиграли с игрушками.',
-      ],
-    ],
-    rule: 'Use the past form for a finished action.',
-  },
-  {
-    age: 61,
-    context:
-      'Айдар предлагает загадку: спрятать смешную шляпу в коробке с надписью «сыр».',
-    line: 'What will you do with the hat?',
-    verb: 'hide',
-    hint: 'Hide means put something where it is hard to see.',
-    compare: 'I will hide it. I might hide it. I can hide it.',
-    help: 'Hide means put it out of sight. Wear means put it on your head.',
-    choices: [
-      [
-        'I will',
-        'hide the hat.',
-        'promise',
-        'The box says cheese!',
-        'Вы спрятали шляпу, и Айдар рассмеялся.',
-      ],
-      [
-        'I might',
-        'wear the hat now.',
-        'maybe',
-        'Maybe it is a good hat.',
-        'Ты примеряешь шляпу, и Айдар объявляет показ мод.',
-      ],
-      [
-        'I will',
-        'hides the hat.',
-        'promise',
-        'The box says cheese!',
-        'Вы спрятали шляпу, и Айдар рассмеялся.',
-      ],
-    ],
-    rule: 'Use will + verb. No to or -s.',
-  },
-  {
-    age: 68,
-    context:
-      'Айдар и друзья собираются на открытое наблюдение лунного затмения. Группа зовёт тебя присоединиться. Облака могут закрыть небо.',
-    line: 'What might you do tonight?',
-    verb: 'watch',
-    hint: 'Might shows that something is possible.',
-    compare: 'I might watch. I will watch. I can watch.',
-    help: 'Might leaves time to check the clouds. Will gives Aidar a clear plan.',
-    choices: [
-      [
-        'I might',
-        'watch the eclipse with the group.',
-        'maybe',
-        'Let us check the clouds first.',
-        'Друзья договорились проверить небо позже.',
-      ],
-      [
-        'I will',
-        'read the sky map aloud.',
-        'promise',
-        'I will bring the map.',
-        'Ты читаешь карту звёзд всей группе.',
-      ],
-      [
-        'I might',
-        'to watch the eclipse with the group.',
-        'maybe',
-        'Let us check the clouds first.',
-        'Друзья договорились проверить небо позже.',
-      ],
-    ],
-    rule: 'Use might + verb without to.',
-  },
-  {
-    age: 76,
-    context: 'Айдар нашёл коробку со старыми письмами.',
-    line: 'Do you remember my letter?',
-    verb: 'save',
-    hint: 'Have saved means the letter is still here.',
-    compare: 'I have saved it. I saved it. I might save it.',
-    help: 'Have saved means you still have the letter. Last spring tells us when you read it.',
-    choices: [
-      [
-        'I have',
-        'saved your letter.',
-        'done',
-        'I still have yours too.',
-        'Вы обменялись письмами и перечитали их.',
-      ],
-      [
-        'I',
-        'read it last spring.',
-        'past',
-        'That was a lovely day.',
-        'Вы вспоминаете прошлую весну.',
-      ],
-      [
-        'I have',
-        'save your letter.',
-        'done',
-        'I still have yours too.',
-        'Вы обменялись письмами и перечитали их.',
-      ],
-    ],
-    rule: 'Use have + the past participle.',
-  },
-  {
-    age: 11,
-    context:
-      'Айдар приглашает тебя на школьный пикник. Во время пикника может пойти дождь.',
-    line: 'What will you do at the picnic?',
-    verb: 'bring',
-    hint: 'Bring means take something to a place.',
-    compare: 'I will bring a game. I might bring a game. I can bring a game.',
-    help: 'You can play a board game inside. A kite needs wind outside.',
-    choices: [
-      [
-        'I will',
-        'bring a board game.',
-        'promise',
-        'Great, we can play inside.',
-        'Вы сыграли в настольную игру в помещении.',
-      ],
-      [
-        'I might',
-        'bring a kite.',
-        'maybe',
-        'A kite could be fun too.',
-        'Айдар приготовил место для воздушного змея.',
-      ],
-      [
-        'I will',
-        'brings a board game.',
-        'promise',
-        'Great, we can play inside.',
-        'Вы сыграли в настольную игру в помещении.',
-      ],
-    ],
-    rule: 'Use will + verb. No to or -s.',
-  },
-  {
-    age: 22,
-    context:
-      'Айдар просит решить, куда отправить открытку с найденным рисунком.',
-    line: 'What will you do with it?',
-    verb: 'send',
-    hint: 'Send means make a letter go to someone.',
-    compare: 'I will send it. I might send it. I will keep it.',
-    help: 'Send means it goes to the class. Keep means it stays with you.',
-    choices: [
-      [
-        'I will',
-        'send it to the art room.',
-        'promise',
-        'They can show it there.',
-        'Айдар отнёс открытку в художественный класс.',
-      ],
-      [
-        'I might',
-        'keep it in the box.',
-        'maybe',
-        'It can stay safe here.',
-        'Айдар оставил открытку в коробке.',
-      ],
-      [
-        'I will',
-        'to send it to the art room.',
-        'promise',
-        'They can show it there.',
-        'Айдар отнёс открытку в художественный класс.',
-      ],
-    ],
-    rule: 'Use will + verb. No to or -s.',
-  },
-  {
-    age: 44,
-    context:
-      'Айдар показывает старую тропу и спрашивает, что ты делаешь сейчас.',
-    line: 'What are you doing now?',
-    verb: 'follow',
-    hint: 'Following means going after a path or person.',
-    compare: 'I am following the trail. I will follow it. I can follow it.',
-    help: 'Following means you are on the path now. Can read means you know how to use the map.',
-    choices: [
-      [
-        'I am',
-        'following the trail.',
-        'now',
-        'The trail leads to a small pond.',
-        'Вы дошли по тропе до пруда.',
-      ],
-      [
-        'I can',
-        'read the trail map.',
-        'can',
-        'The map shows another way.',
-        'По карте ты находишь короткий путь.',
-      ],
-      [
-        'I am',
-        'follow the trail.',
-        'now',
-        'The trail leads to a small pond.',
-        'Вы дошли по тропе до пруда.',
-      ],
-    ],
-    rule: 'Use am + a verb ending in -ing.',
-  },
-  {
-    age: 68,
-    context: 'Айдар хочет узнать, что ты сделал с найденным ключом.',
-    line: 'What did you do with the key?',
-    verb: 'return',
-    hint: 'Returned is the past form of return.',
-    compare: 'I returned it. I have returned it. I will return it.',
-    help: 'Returned means you gave it back. Have kept means you still have it.',
-    choices: [
-      [
-        'I',
-        'returned the key.',
-        'past',
-        'The keeper has it now.',
-        'Ключ снова у смотрителя.',
-      ],
-      [
-        'I have',
-        'kept the key safe.',
-        'done',
-        'Good. It is safe with you.',
-        'Ключ пока у тебя.',
-      ],
-      [
-        'I',
-        'return the key yesterday.',
-        'past',
-        'The keeper has it now.',
-        'Ключ снова у смотрителя.',
-      ],
-    ],
-    rule: 'Use the past form for a finished action.',
-  },
-  // Новые сцены идут после старых, чтобы сохранённые подсказки сохранили индексы.
-  {
-    age: 12,
-    speaker: 'Организатор',
-    context:
-      'Ты помогаешь на районных мероприятиях за карманные деньги. Организатор спрашивает про выходные, чтобы понять, может ли предложить тебе лёгкую смену на ярмарке.',
-    line: 'What are your plans for the weekend?',
-    verb: 'watch',
-    hint: 'Will звучит уверенно, might оставляет возможность изменить план.',
-    compare:
-      '<b>I will watch a movie at the weekend.</b> — план уже есть.<br><b>I might watch a film on the weekend.</b> — планы ещё открыты. At the weekend чаще говорят в Великобритании, on the weekend — в США.',
-    help: 'Организатор реагирует на уверенность в планах. Обе фразы грамматически допустимы.',
-    choices: [
-      [
-        'I will',
-        'watch a movie at the weekend.',
-        'promise',
-        'Have a good time!',
-        'Организатор уважает твой план и предлагает смену другому помощнику.',
-      ],
-      [
-        'I might',
-        'watch a film on the weekend.',
-        'maybe',
-        'Would you like to help at the fair?',
-        'Поскольку твои планы ещё открыты, организатор предлагает тебе смену на ярмарке.',
-      ],
-    ],
-    rule: 'Both weekend expressions are valid. Will sounds more certain than might.',
-  },
-  {
-    age: 20,
-    speaker: 'Лейла',
-    context:
-      'На следующей неделе вы с Лейлой встречаетесь после работы. Ты должен передать ей, что встреча в понедельник.',
-    line: 'Which day should I write down?',
-    verb: 'meet',
-    hint: 'С названием дня недели употребляй on: on Monday.',
-    compare:
-      '<b>On Monday I will meet my friend.</b> — день встречи ясен.<br><b>At Monday I will meet my friend.</b> — перед названием дня нужен on.',
-    help: 'On — с днями недели, at — с часом, например at three.',
-    choices: [
-      [
-        'On Monday',
-        'I will meet my friend',
-        'promise',
-        'Monday. I’ve written it down.',
-        'Лейла записывает понедельник, и вы встречаетесь вовремя.',
-      ],
-      [
-        'At Monday',
-        'I will meet my friend',
-        'promise',
-        'Monday? I thought we were keeping Tuesday.',
-        'Лейла оставляет в календаре вторник. В понедельник она пропускает встречу, и вы отдаляетесь.',
-      ],
-    ],
-    rule: 'С днями недели ставь on: on Monday.',
-    errorChoice: 1,
-    effects: [null, (state) => changeRelationship(state, 'Лейла', -1)],
-  },
-  {
-    age: 26,
-    speaker: 'Коллега',
-    context:
-      'Коллега спрашивает про пиццу. Можно описать привычку встречаться по пятницам или рассказать о разовой договорённости на сегодня.',
-    line: 'Is pizza a Friday habit, or are you meeting friends tonight?',
-    verb: 'eat',
-    hint: 'Every Friday описывает привычку, tonight — конкретный план на вечер.',
-    compare:
-      '<b>I eat pizza with a friend every Friday.</b> — повторяющаяся привычка.<br><b>I’m eating pizza with friends tonight.</b> — договорённость только на сегодня.',
-    help: 'Present Simple — регулярные действия. Present Continuous может описывать уже согласованный план.',
-    choices: [
-      [
-        'I eat',
-        'pizza with a friend every Friday.',
-        'habit',
-        'Every week? Let’s plan something more active next Friday.',
-        'После нескольких месяцев регулярных ужинов с пиццей ты замечаешь, что у тебя меньше энергии. Здоровье −1.',
-      ],
-      [
-        'I’m eating',
-        'pizza with friends tonight.',
-        'arranged',
-        'Have fun tonight!',
-        'Вы встречаетесь сегодня. Один ужин не меняет здоровье.',
-      ],
-    ],
-    rule: 'Use Present Simple for habits and Present Continuous for arrangements.',
-    effects: [
-      (state) => {
-        state.hp = Math.max(1, state.hp - 1);
-      },
-    ],
-  },
-  {
-    age: 30,
-    speaker: 'Лейла',
-    context:
-      'В ожидаемый день зарплаты Лейла присылает видео о готовящейся поездке. Без перевода ты пока не можешь подтвердить покупку билета.',
-    line: 'Have you been paid yet? Shall I book your ticket?',
-    verb: 'wait',
-    hint: 'Usually sends — перевод обычно приходит. I’m waiting — ожидание продолжается сейчас.',
-    compare:
-      '<b>My boss usually sends me money around this time. I’m waiting for it now.</b> — обычный срок и ожидание сейчас.<br><b>My boss usually sends me money around this time. I waiting for it now.</b> — перед waiting пропущено am.',
-    help: 'В первой части sends описывает обычное действие, во второй am waiting — то, что происходит сейчас.',
-    choices: [
-      [
-        'My boss usually sends me money around this time.',
-        'I’m waiting for it now.',
-        'now',
-        'Got it. I’ll hold the ticket until the transfer arrives.',
-        'Лейла понимает, что деньги ещё в пути. Перевод приходит, и билет удаётся сохранить по прежней цене.',
-      ],
-      [
-        'My boss usually sends me money around this time.',
-        'I waiting for it now.',
-        'now',
-        'I heard the usual payment time, but I’m not sure about today. I’ll release the ticket.',
-        'Перевод всё равно приходит, но Лейла не разбирает вторую часть сообщения. Билет приходится купить за дополнительные 100 ◈.',
-      ],
-    ],
-    rule: 'Для действия сейчас используй I am + глагол с -ing: I’m waiting.',
-    errorChoice: 1,
-    effects: [
-      null,
-      (state) => {
-        state.money -= 100;
-      },
-    ],
-  },
-  {
-    age: 36,
-    speaker: 'Лейла',
-    context:
-      'Вы готовите ужин. В холодильнике есть только просроченное молоко, а Лейла ещё в магазине.',
-    line: 'Do you have milk?',
-    verb: 'have',
-    hint: 'Milk — неисчисляемое слово. С ним употребляют much, а с упаковками — many cartons.',
-    compare:
-      '<b>I have many milk in the fridge.</b> — звучит как «запас есть», но many с milk ошибочно.<br><b>I don’t have much milk. Please buy one carton.</b> — собеседник понимает, что нужна упаковка.',
-    help: 'Many относится к тому, что можно считать поштучно. Much относится к количеству молока.',
-    choices: [
-      [
-        'I don’t have',
-        'much milk. Please buy one carton.',
-        'quantity',
-        'Sure, I’ll buy a carton.',
-        'Лейла приносит упаковку свежего молока, и ужин получается.',
-      ],
-      [
-        'I have',
-        'many milk in the fridge.',
-        'quantity',
-        'Okay, I’ll skip the milk.',
-        'Лейла не покупает молоко. Дома вы находите просрочку, ужин срывается, и Лейла расстраивается.',
-      ],
-    ],
-    rule: 'С неисчисляемым milk употребляй much, а с carton во множественном числе можно употребить many.',
-    errorChoice: 1,
-    effects: [null, (state) => changeRelationship(state, 'Лейла', -1)],
-  },
-  {
-    age: 42,
-    speaker: 'Основатель стартапа',
-    context:
-      'Лейла стесняется спросить о работе. На встрече она просит тебя задать основателю вопрос от её имени.',
-    line: 'Hi! What would you like to ask about our startup?',
-    verb: 'need',
-    hint: 'Вопрос с you начинается с Do you. Does используют с he, she и it.',
-    compare:
-      '<b>Do you need more people for your startup right now?</b> — прямой понятный вопрос о вакансии.<br><b>Does you hire new candidates now?</b> — с you требуется do.',
-    help: 'Короткое Do you need more people? уже ясно обозначает цель разговора.',
-    choices: [
-      [
-        'Do you',
-        'need more people for your startup right now?',
-        'question',
-        'Yes. Ask your friend to email me about the opening.',
-        'Лейла получает контакт и отправляет отклик на вакансию.',
-      ],
-      [
-        'Does you',
-        'hire new candidates now?',
-        'question',
-        'Sorry, could you repeat that? I have to go now.',
-        'До конца встречи вы не успеваете переформулировать вопрос. Лейла не получает контакт для отклика.',
-      ],
-    ],
-    rule: 'В вопросе с you используй do: Do you need more people?',
-    errorChoice: 1,
-    effects: [(state) => changeRelationship(state, 'Лейла', 1)],
-  },
-  {
-    age: 48,
-    speaker: 'Руководитель',
-    context:
-      'Руководитель распределяет дополнительную работу на завтра. В три часа у тебя обязательная встреча, которую нельзя перенести.',
-    line: 'Can you take extra work tomorrow at three?',
-    verb: 'have',
-    hint: 'Have a meeting — у меня встреча. Have to be — я обязан там быть.',
-    compare:
-      '<b>I have a meeting at three.</b> — сообщаешь о встрече.<br><b>I have to be at a meeting at three.</b> — подчёркиваешь, что присутствие обязательно.',
-    help: 'Обе фразы грамматически допустимы. Have to проясняет, что встречу нельзя пропустить.',
-    choices: [
-      [
-        'I have',
-        'a meeting at three',
-        'arranged',
-        'Could you move it? I still need someone at three.',
-        'Руководитель слышит про встречу, но пока не знает, что перенести её нельзя. Он уточняет, доступен ли ты позже.',
-      ],
-      [
-        'I have to be',
-        'at a meeting at three',
-        'obligation',
-        'Understood. I’ll find someone else for three.',
-        'Руководитель понимает, что твоё присутствие обязательно, и поручает работу другому сотруднику.',
-      ],
-    ],
-    rule: 'Use have to to make an obligation explicit.',
-  },
-  {
-    age: 52,
-    speaker: 'Вера',
-    context:
-      'На фотовыставке вы впервые знакомитесь с Верой. Ты только что сделал снимок и хочешь предложить ей посмотреть.',
-    line: 'Hi, I’m Vera. Are you taking photos for the exhibition?',
-    verb: 'take',
-    hint: 'Would you like to see it? звучит вежливо при первом знакомстве. Want to see it? — разговорный вариант.',
-    compare:
-      '<b>I’ve taken a nice photo. Would you like to see it?</b> — вежливое приглашение.<br><b>I took a nice photo, want to see it?</b> — непринуждённое приглашение.',
-    help: 'Обе реплики допустимы в устном разговоре. Разница в том, насколько фамильярно звучит приглашение.',
-    choices: [
-      [
-        'I’ve taken',
-        'a nice photo. Would you like to see it?',
-        'done',
-        'Yes, thank you! Can you send it to me?',
-        'Вера охотно смотрит снимок, и вы обмениваетесь контактами.',
-      ],
-      [
-        'I took',
-        'a nice photo, want to see it?',
-        'past',
-        'Maybe later. I’m going to look around first.',
-        'Вере удобнее начать с короткого знакомства. Разговор заканчивается, и вы пока не обмениваетесь контактами.',
-      ],
-    ],
-    rule: 'Both invitations work. Choose the tone that fits the conversation.',
-    effects: [(state) => changeRelationship(state, 'Вера', 1)],
-  },
-];
-
-function joinVolunteers(state) {
-  state.boat = true;
-}
-
-function changeRelationship(state, name, delta) {
-  state.relationships[name] = (state.relationships[name] || 0) + delta;
-}
-
-
+<main id="root"></main>
+<script>const events = [{"id": "carer1", "age": [18, 23], "title": "Первая стажировка", "story": "На собеседовании в мастерской руководитель спрашивает, готов ли ты учиться на реальных заказах. Ты можешь сразу предложить помощь или попросить сначала наблюдать.", "topic": "work", "requires": [], "choices": [{"id": "offer", "a": "I can help with small tasks.", "b": "I can take on small tasks while I learn your process.", "result": "Руководитель поручает тебе подготовить материалы и показывает рабочий порядок.", "effect": {"knowledge": 2, "skill": 1, "happiness": 1}, "add": ["job"], "schedule": "carer17", "error": "I can to help with small tasks."}, {"id": "observe", "a": "I want to watch first.", "b": "I would prefer to observe a full task before taking responsibility.", "result": "Руководитель разрешает провести день рядом с опытным сотрудником.", "effect": {"knowledge": 3, "skill": 0, "happiness": 0}}], "rule": "После can следующий глагол употребляется без to.", "target": "modal_verb_form", "hint": "После can скажи help, без to."}, {"id": "carer2", "age": [19, 26], "title": "Смена в пятницу", "story": "Начальница просит выйти в пятницу сверх обычного графика. Ты можешь подтвердить смену или предложить её только при свободной субботе.", "topic": "work", "requires": ["job"], "choices": [{"id": "yes", "a": "Yes, I can work Friday too.", "b": "I can cover Friday as well as my usual Saturday shift.", "result": "Начальница ставит тебя в график на оба дня.", "effect": {"money": 1, "load": 1, "skill": 1}}, {"id": "condition", "a": "I can work Friday if I have Saturday off.", "b": "I can cover Friday provided I have Saturday off.", "result": "Начальница начинает искать замену на субботу и пока не подтверждает пятницу.", "effect": {"support": 1, "load": 0}, "error": "I can work Friday if I has Saturday off."}], "rule": "Too добавляет пятницу к субботе. If ставит условие обмена. После I нужно have.", "target": "conditional_commitment", "hint": "I has? Проверь форму have."}, {"id": "carer3", "age": [20, 30], "title": "Новая команда", "story": "Коллега приглашает тебя работать вместе над сложным заказом. Можно сказать, что ты готов помочь, или что пока не можешь взять задачу.", "topic": "work", "requires": ["job"], "choices": [{"id": "join", "a": "I can work with you.", "b": "I can join you on this project and share the workload.", "result": "Коллега делится планом и включает тебя в рабочую пару.", "effect": {"support": 2, "skill": 1, "load": 1}, "add": ["carer_team"], "error": "I can works with you."}, {"id": "decline", "a": "I can't work with you today.", "b": "I can't take this on today, but I can review it tomorrow.", "result": "Коллега переносит обсуждение на завтра и благодарит за ясный ответ.", "effect": {"support": 1, "load": -1}}], "rule": "После can глагол не получает окончание -s.", "target": "modal_verb_form", "hint": "После can: work, не works."}, {"id": "carer4", "age": [21, 34], "title": "Попросить повышение", "story": "Ты подготовил результаты за год. Руководитель готов обсудить рост зарплаты или расширение обязанностей с пересмотром позже.", "topic": "work", "requires": ["job"], "choices": [{"id": "pay", "a": "I want a higher salary.", "b": "I would like to discuss a salary increase based on these results.", "result": "Руководитель назначает встречу с HR для обсуждения новой ставки.", "effect": {"money": 2, "support": 1}, "error": "I wants a higher salary."}, {"id": "role", "a": "I want more responsibility.", "b": "I would be interested in leading the next project, with a review in three months.", "result": "Руководитель предлагает тебе координировать следующий проект и вернуться к зарплате через квартал.", "effect": {"skill": 1, "knowledge": 1, "load": 1}}], "rule": "После would like нужен инфинитив с to.", "target": "infinitive", "hint": "would like + to + глагол."}, {"id": "carer5", "age": [22, 36], "title": "Идея для продукта", "story": "Команда выбирает, как улучшить приложение. Ты можешь предложить быстрый тест или сначала исследование пользователей.", "topic": "work", "requires": ["job"], "choices": [{"id": "pilot", "a": "Let's test a small version.", "b": "Let's run a small pilot with ten users before we commit the budget.", "result": "Команда выделяет небольшой бюджет и запускает пилот.", "effect": {"skill": 1, "knowledge": 2, "money": 1}, "add": ["project"], "error": "Let's to test a small version."}, {"id": "research", "a": "Let's talk to users first.", "b": "Let's interview users first so we can compare their needs before choosing a design.", "result": "Команда поручает тебе подготовить интервью и откладывает разработку.", "effect": {"knowledge": 3, "skill": 1}}], "rule": "После let's используется глагол без to.", "target": "bare_infinitive", "hint": "Let's test, без to."}, {"id": "carer6", "age": [23, 40], "title": "Курс для работы", "story": "Компания оплатит один курс. Ты выбираешь прикладной тренинг сейчас или длинную программу с сертификатом.", "topic": "work", "requires": ["job"], "choices": [{"id": "short", "a": "I want to learn data skills.", "b": "I want to take a short data course that I can apply to this month's report.", "result": "Руководитель оплачивает практический курс и ждёт отчёт после обучения.", "effect": {"knowledge": 2, "skill": 1, "money": 1}, "error": "I want learn data skills."}, {"id": "certificate", "a": "I want a professional certificate.", "b": "I would rather pursue a recognized certificate, even if it takes longer to complete.", "result": "Компания утверждает длительную сертификацию и согласует учебные часы.", "effect": {"knowledge": 3, "skill": 1, "load": 1}}], "rule": "После want нужен инфинитив с to.", "target": "infinitive", "hint": "want to learn."}, {"id": "carer7", "age": [24, 42], "title": "Проект на стороне", "story": "Знакомая предлагает тебе создать небольшой сервис по выходным. Можно согласиться вести его вместе или ограничить свою роль консультацией.", "topic": "work", "requires": ["project"], "choices": [{"id": "cofound", "a": "I will build it with you.", "b": "I will build it with you if we agree on the time and ownership first.", "result": "Знакомая назначает встречу, чтобы распределить роли и доли.", "effect": {"skill": 1, "support": 2, "load": 1}, "add": ["carer_venture"], "error": "I will builds it with you."}, {"id": "advise", "a": "I can give you advice.", "b": "I can advise you occasionally, but I can't commit to weekly development.", "result": "Знакомая принимает консультационную помощь и ищет разработчика.", "effect": {"support": 1, "load": -1}}], "rule": "После will используется начальная форма глагола.", "target": "future_form", "hint": "will build, не builds."}, {"id": "carer8", "age": [25, 45], "title": "Выступление на конференции", "story": "Тебе предлагают рассказать о своей работе. Ты можешь представить командный результат или сосредоточиться на собственном исследовании.", "topic": "work", "requires": ["job"], "choices": [{"id": "team", "a": "We made this project together.", "b": "We developed this project together, and each person brought a different strength.", "result": "Коллеги поддерживают командный доклад и вместе готовят презентацию.", "effect": {"support": 2, "knowledge": 1}, "error": "We maked this project together."}, {"id": "own", "a": "I led the research.", "b": "I led the research, and I can explain how the findings changed our approach.", "result": "Организаторы ставят тебя в программу с личным докладом.", "effect": {"skill": 1, "happiness": 1}}], "rule": "We сочетается с формой were в прошедшем времени.", "target": "past_be", "hint": "We was или we were?"}, {"id": "carer9", "age": [26, 48], "title": "Запустить своё дело", "story": "У тебя есть первые клиенты и ограниченные сбережения. Можно открыть маленькую студию сейчас или проверить спрос ещё месяц.", "topic": "work", "requires": ["carer_venture"], "choices": [{"id": "launch", "a": "I am ready to open now.", "b": "I am ready to open a small studio now, using the clients who have already committed.", "result": "Партнёры арендуют рабочее место на месяц и запускают студию.", "effect": {"money": -1, "skill": 2, "happiness": 2}, "add": ["carer_launch"], "schedule": "carer18", "error": "I am ready open now."}, {"id": "wait", "a": "I want to test demand first.", "b": "I want to test demand for one more month before I take on fixed costs.", "result": "Партнёры откладывают аренду и проводят пробные продажи.", "effect": {"knowledge": 2, "money": 1, "load": -1}}], "rule": "Ready требует инфинитив с to.", "target": "infinitive", "hint": "ready to open."}, {"id": "carer10", "age": [28, 52], "title": "План развития", "story": "Наставник спрашивает, чего ты хочешь добиться за ближайший год. Можно попросить руководство командой или углубиться в экспертную работу.", "topic": "work", "requires": ["job"], "choices": [{"id": "manager", "a": "I want to lead a team.", "b": "I want to lead a small team and take responsibility for its delivery.", "result": "Наставник помогает подать заявку на руководящую роль.", "effect": {"skill": 2, "load": 1}}, {"id": "expert", "a": "I want to become an expert.", "b": "I want to deepen my technical expertise and mentor colleagues without managing them.", "result": "Наставник предлагает сложную экспертную задачу и план наставничества.", "effect": {"knowledge": 2, "skill": 1, "support": 1}, "error": "I want become an expert."}], "rule": "После want нужен to перед глаголом.", "target": "infinitive", "hint": "want to become."}, {"id": "carer11", "age": [30, 58], "title": "Поддержка сотрудника", "story": "Новый коллега допустил ошибку и просит помощи. Ты можешь разобрать решение вместе или сразу передать исправление руководителю.", "topic": "work", "requires": ["job"], "choices": [{"id": "coach", "a": "I will help you fix it.", "b": "I will review it with you so we can find the cause and prevent a repeat.", "result": "Коллега спокойно разбирает ошибку и исправляет её до сдачи.", "effect": {"support": 2, "skill": 1}, "error": "I will helps you fix it."}, {"id": "escalate", "a": "I will tell our manager now.", "b": "I will alert our manager now because the deadline is at risk.", "result": "Руководитель перераспределяет работу, а коллега получает чёткие указания.", "effect": {"support": -1, "knowledge": 1, "load": -1}}], "rule": "После will глагол остаётся в начальной форме.", "target": "future_form", "hint": "will help, без окончания."}, {"id": "carer12", "age": [32, 65], "title": "Выйти на новый рынок", "story": "Твой проект готов к расширению. Партнёры предлагают запуск в одном городе или несколько рынков сразу.", "topic": "work", "requires": ["carer_launch"], "choices": [{"id": "one", "a": "Let's start in one city.", "b": "Let's launch in one city, learn from the first customers, and expand after the review.", "result": "Партнёры согласуют ограниченный запуск и дату оценки результатов.", "effect": {"knowledge": 2, "money": 1, "skill": 1}, "error": "Let's launches in one city."}, {"id": "many", "a": "Let's launch in three cities.", "b": "Let's launch in three cities at once so we can capture the seasonal demand.", "result": "Партнёры выделяют бюджет на широкий запуск и нанимают временную команду.", "effect": {"money": -2, "skill": 2, "load": 2}}], "rule": "После let's глагол в начальной форме.", "target": "bare_infinitive", "hint": "Let's launch."}, {"id": "carer13", "age": [18, 65], "title": "Портфолио готово", "story": "Ты закончил первую заметную работу и собрал примеры результата.", "topic": "work", "requires": ["job"], "result": "Портфолио обновлено; на следующей неделе рекрутер пишет тебе о вакансии.", "effect": {"knowledge": 1, "happiness": 1, "support": 1}, "add": ["carer_portfolio"]}, {"id": "carer14", "age": [20, 65], "title": "Премия за квартал", "story": "Компания выплачивает квартальную премию за выполненный план.", "topic": "work", "requires": ["job"], "result": "Премия поступает на твой счёт, и команда отмечает завершение сложного квартала.", "effect": {"money": 2, "happiness": 1, "load": -1}}, {"id": "carer15", "age": [22, 65], "title": "Перерыв после дедлайна", "story": "После нескольких напряжённых недель руководитель предлагает взять отгул.", "topic": "health", "requires": ["job"], "result": "Ты берёшь день отдыха; коллеги закрывают срочные вопросы по расписанию.", "effect": {"health": 2, "happiness": 2, "load": -2}}, {"id": "carer16", "age": [25, 65], "title": "Проект завершён", "story": "Команда выпускает продукт, который ты помогал создавать.", "topic": "work", "requires": ["project"], "result": "Клиенты начинают пользоваться продуктом, а команда получает отзывы для следующего обновления.", "effect": {"knowledge": 2, "skill": 1, "happiness": 2}, "add": ["carer_done"]}, {"id": "carer17", "age": [18, 65], "title": "Письмо от рекрутера", "scheduled": true, "topic": "work", "story": "После года работы с заказами мастерской рекрутер приглашает тебя обсудить вакансию.", "result": "Вы договариваетесь о собеседовании на следующей неделе.", "effect": {"support": 1, "happiness": 1}, "add": ["carer_interview"], "choices": [{"id": "office", "label": "Прийти в офис на встречу", "result": "Ты выбираешь личную встречу и знакомишься с командой.", "effect": {"support": 1, "skill": 1}}, {"id": "video", "label": "Попросить видеозвонок", "result": "Рекрутер назначает видеозвонок и присылает описание роли.", "effect": {"knowledge": 1, "happiness": 1}}]}, {"id": "carer18", "age": [18, 65], "title": "Отклик рынка", "scheduled": true, "topic": "work", "story": "Первые клиенты присылают отзывы о твоём новом сервисе.", "result": "Отзывы подтверждают спрос и дают команде список улучшений.", "effect": {"knowledge": 2, "happiness": 1}, "choices": [{"id": "fix", "label": "Сначала исправить главную проблему", "result": "Команда ставит исправление в ближайший релиз.", "effect": {"knowledge": 1, "support": 1}}, {"id": "feature", "label": "Добавить новую функцию", "result": "Команда планирует функцию для следующего обновления.", "effect": {"skill": 1, "happiness": 1}}]}, {"id": "carer19", "age": [18, 65], "title": "Собеседование назначено", "story": "Рекрутер пишет, что команда готова встретиться и спрашивает о формате.", "topic": "work", "result": "Ты проходишь собеседование; руководитель команды предлагает следующий этап отбора.", "effect": {"skill": 1, "support": 1}}, {"id": "carer20", "age": [18, 65], "title": "Первый отклик", "story": "Клиент прислал отзыв о сервисе, и команда собирается решить, что улучшать первым.", "topic": "work", "result": "Команда выпускает улучшение, а клиент подтверждает, что новая версия стала удобнее.", "effect": {"knowledge": 1, "happiness": 2}, "requires": ["project"]}, {"id": "fam1", "age": [20, 70], "title": "Соседи по лестнице", "story": "Соседка предлагает познакомиться с жильцами дома за чаем. Ты можешь позвать её к себе или присоединиться к общей встрече.", "topic": "people", "requires": [], "choices": [{"id": "invite_home", "a": "Come to my place for tea.", "b": "Would you like to come over to my place for tea?", "result": "Соседка принимает приглашение и приносит печенье; вы договариваетесь общаться чаще.", "effect": {"happiness": 2, "support": 1}, "add": ["fam_neighbor"], "error": "Comes to my place for tea."}, {"id": "join_meet", "a": "I can come to the tea with everyone.", "b": "I'd be glad to join the residents' tea and meet everyone.", "result": "Соседка сообщает время общей встречи и знакомит тебя с жильцами.", "effect": {"happiness": 1, "support": 2}, "add": ["fam_neighbors"]}], "rule": "My place приглашает в личное пространство, а the tea with everyone — на общую встречу.", "target": "group_scope", "hint": "Кого ты приглашаешь?"}, {"id": "fam2", "age": [22, 70], "title": "Комната для мамы", "story": "Мама собирается приехать на несколько дней, а в квартире пока нет свободной комнаты. Родственник предлагает помочь переставить мебель.", "topic": "people", "requires": [], "choices": [{"id": "ask_help", "a": "Can you help me make room for Mum?", "b": "Could you help me rearrange the spare room before Mum arrives?", "result": "Родственник выделяет вечер и помогает переставить мебель; мама сможет остановиться у тебя.", "effect": {"happiness": 2, "support": 2}, "add": ["fam_room"], "error": "Can you helps me make room for Mum?"}, {"id": "decline", "a": "Don't come to help; I can do it alone.", "b": "Thanks, but please don't come over. I can prepare the room myself.", "result": "Родственник уважает твою просьбу и не приезжает; ты планируешь подготовить комнату сам.", "effect": {"happiness": 0, "load": 1}, "add": []}], "rule": "Can you help просит о помощи, а don't come прямо просит человека не приезжать.", "target": "negation", "hint": "Отрицание меняет просьбу"}, {"id": "fam3", "age": [25, 70], "title": "Семейный ужин", "story": "Сестра зовёт на ужин в воскресенье. Ты свободен, но хочешь уточнить, можно ли взять партнёра.", "topic": "people", "requires": ["partner"], "choices": [{"id": "bring_partner", "a": "Can my partner come with me?", "b": "Would it be all right if I brought my partner along?", "result": "Сестра говорит, что места хватит, и добавляет ещё одну тарелку.", "effect": {"happiness": 2, "support": 1}, "add": ["fam_dinner"], "error": "Can my partner comes with me?"}, {"id": "come_alone", "a": "I will come alone.", "b": "I'll come by myself this time, so you can plan for one guest.", "result": "Сестра подтверждает одно место и выбирает спокойный семейный разговор.", "effect": {"happiness": 1, "support": 1}, "add": []}], "rule": "With me или my partner включает спутника, а alone/by myself ясно означает одного гостя.", "target": "group_scope", "hint": "Сколько человек придёт?"}, {"id": "fam4", "age": [20, 70], "title": "Соседская полка", "story": "В подъезде хотят поставить полку для обмена книгами. Сосед спрашивает, готов ли ты участвовать.", "topic": "people", "requires": [], "choices": [{"id": "offer_books", "a": "I can bring some books.", "b": "I can bring a few books to get the shared shelf started.", "result": "Сосед резервирует для тебя место на полке и собирает книги остальных жильцов.", "effect": {"happiness": 1, "support": 2}, "add": ["fam_shelf"], "error": "I can brings some books."}, {"id": "no_books", "a": "I can't bring any books now.", "b": "I don't have any books to contribute at the moment.", "result": "Сосед не ждёт от тебя книг и приглашает помочь подписать полки.", "effect": {"support": 1, "load": -1}, "add": []}], "rule": "Some books сообщает о наличии книг для вклада; отрицание с any сообщает, что сейчас их нет.", "target": "some_any", "hint": "Есть ли книги для обмена?"}, {"id": "fam5", "age": [28, 70], "title": "Переезд тёти", "story": "Тётя переезжает в квартиру поменьше и просит помочь в субботу. У тебя уже запланирована поездка.", "topic": "people", "requires": [], "choices": [{"id": "help_sat", "a": "I can help you on Saturday.", "b": "I can make time to help with the move on Saturday.", "result": "Тётя рассчитывает на тебя и бронирует грузовую машину на субботу.", "effect": {"happiness": 1, "support": 2, "load": 1}, "add": ["fam_aunt_move"], "error": "I can helps you on Saturday."}, {"id": "cant_sat", "a": "I can't help on Saturday.", "b": "I'm not available on Saturday, but I can ask whether another day works.", "result": "Тётя ищет другого помощника и предлагает обсудить воскресенье.", "effect": {"happiness": 0, "support": 0, "load": -1}, "add": []}], "rule": "Can и can't сообщают противоположную доступность; уточнение сохраняет возможность другого дня.", "target": "negation", "hint": "Можешь ли ты в субботу?"}, {"id": "fam6", "age": [22, 70], "title": "Запасной ключ", "story": "Сосед по квартире просит оставить ему запасной ключ на время его командировки, чтобы он мог забрать почту.", "topic": "people", "requires": [], "choices": [{"id": "lend_key", "a": "You can use my key while I am away.", "b": "You can borrow my spare key while I'm away; please return it when you get back.", "result": "Сосед берёт ключ и подтверждает, что вернёт его после поездки.", "effect": {"support": 2, "happiness": 1}, "add": ["fam_key"], "error": "You can to use my key while I am away."}, {"id": "no_key", "a": "You can't take my key.", "b": "Please don't take my spare key; I'll bring your mail inside instead.", "result": "Сосед оставляет ключ у тебя, а ты соглашаешься заносить почту.", "effect": {"support": 1, "load": 1}, "add": []}], "rule": "Разрешение borrow даёт ключ во временное пользование, а please don't take запрещает его брать.", "target": "negation", "hint": "Разрешить или попросить не брать?"}, {"id": "fam7", "age": [25, 70], "title": "Знакомство в парке", "story": "Друг зовёт тебя на прогулку и хочет познакомить с коллегой, который недавно переехал в район.", "topic": "people", "requires": [], "choices": [{"id": "invite_both", "a": "Let's walk together in the park.", "b": "Let's all take a walk in the park and get to know each other.", "result": "Друг приглашает коллегу; вы втроём гуляете и обмениваетесь контактами.", "effect": {"happiness": 2, "support": 2}, "add": ["fam_park"], "error": "Let's walks together in the park."}, {"id": "meet_friend", "a": "I want to meet you in the park, just us.", "b": "I'd rather catch up with you one-to-one this time.", "result": "Друг приходит один, и вы спокойно обсуждаете последние новости.", "effect": {"happiness": 2, "support": 1}, "add": []}], "rule": "All включает коллегу в общий план, а one-to-one задаёт встречу вдвоём.", "target": "group_scope", "hint": "Кого включить в прогулку?"}, {"id": "fam8", "age": [20, 70], "title": "Звонок брату", "story": "Брат звонит после долгой паузы. Ты рад услышать его, но не хочешь обсуждать семейный конфликт прямо сейчас.", "topic": "people", "requires": [], "choices": [{"id": "talk_later", "a": "I don't want to talk about the argument now.", "b": "I'd rather not discuss the argument tonight, but I'm glad you called.", "result": "Брат соглашается отложить тему и рассказывает о своей новой работе.", "effect": {"happiness": 2, "support": 2}, "add": ["fam_brother"], "error": "I don't wants to talk about the argument now."}, {"id": "talk_now", "a": "I want to talk about the argument now.", "b": "I think we should talk about what happened while we're both on the phone.", "result": "Брат остаётся на линии и объясняет, как понял тот спор; вы договариваетесь продолжить разговор.", "effect": {"happiness": 0, "support": 1}, "add": ["fam_brother"]}], "rule": "Don't want / rather not откладывает тему, а want / should предлагает обсудить её сейчас.", "target": "negation", "hint": "Обсуждать спор сейчас?"}, {"id": "fam9", "age": [25, 70], "title": "Ключи от квартиры", "story": "Соседка уезжает на неделю и спрашивает, сможет ли оставить у тебя ключи для полива цветов.", "topic": "people", "requires": [], "choices": [{"id": "keep_key", "a": "I can keep your key and water the plants.", "b": "I can look after your key and water the plants while you're away.", "result": "Соседка передаёт ключи и оставляет записку с графиком полива.", "effect": {"support": 2, "happiness": 1}, "add": ["fam_keys"], "error": "I can keeps your key and water the plants."}, {"id": "no_key", "a": "I can't keep your key.", "b": "I can't take responsibility for the key this week, but I can ask another neighbor.", "result": "Соседка благодарит за ясный ответ и договаривается с другим жильцом.", "effect": {"support": 1, "load": -1}, "add": []}], "rule": "Can подтверждает готовность взять ответственность; can't ясно отказывается, сохраняя предложение найти помощь.", "target": "modal_availability", "hint": "Согласиться взять ответственность?"}, {"id": "fam10", "age": [30, 70], "title": "Праздник у друзей", "story": "Друзья устраивают небольшой праздник и спрашивают, кого из семьи пригласить вместе с тобой.", "topic": "people", "requires": [], "choices": [{"id": "invite_family", "result": "Хозяин добавляет сестру в список гостей и отправляет ей адрес.", "effect": {"happiness": 2, "support": 1}, "add": ["fam_party"], "label": "Invite family"}, {"id": "solo", "result": "Хозяин оставляет одно место и подтверждает время начала.", "effect": {"happiness": 1, "support": 1}, "add": [], "label": "Solo"}]}, {"id": "fam11", "age": [20, 70], "title": "Новая соседка", "story": "В доме появилась новая соседка. Ты хочешь оставить у двери записку, предложив помощь с покупками.", "topic": "people", "requires": [], "choices": [{"id": "offer_help", "result": "Ты оставляешь записку с предложением помочь.", "effect": {"support": 2, "happiness": 1}, "add": ["fam_neighbor_help"], "label": "Offer help", "schedule": "fam19"}, {"id": "just_hello", "result": "Соседка улыбается и называет своё имя; вы узнаёте друг друга.", "effect": {"happiness": 1, "support": 1}, "add": [], "label": "Just hello"}]}, {"id": "fam12", "age": [25, 70], "title": "Семейный альбом", "story": "Двоюродный брат собирает фотографии для семейного альбома и спрашивает, можешь ли ты прислать снимки.", "topic": "people", "requires": [], "choices": [{"id": "send_photos", "result": "Брат получает фотографии и включает их в альбом с подписями.", "effect": {"happiness": 2, "support": 1}, "add": ["fam_album"], "label": "Send photos", "schedule": "fam20"}, {"id": "no_photos", "result": "Брат отмечает, что снимки могут прийти позже, и продолжает собирать альбом.", "effect": {"support": 1, "load": 0}, "add": [], "label": "No photos"}]}, {"id": "fam13", "age": [20, 70], "title": "Идея дворового праздника", "story": "После знакомства с соседями ты предлагаешь устроить во дворе небольшой праздник. Соседка готова помочь собрать желающих.", "topic": "people", "requires": [], "choices": [{"id": "start_plan", "a": "Let's plan a small courtyard party together.", "b": "Let's start planning a small courtyard gathering and ask the neighbors what they'd enjoy.", "result": "Соседка создаёт общий чат и собирает первые идеи жильцов.", "effect": {"support": 2, "happiness": 1}, "add": ["fam_chain1"], "error": "Let's plans a small courtyard party together."}, {"id": "keep_simple", "a": "Let's just have tea at my place.", "b": "I'd rather keep it small and invite a few people for tea at my place.", "result": "Соседка соглашается на тихую встречу у тебя дома.", "effect": {"happiness": 2, "support": 1}, "add": []}], "rule": "Let's plan вместе открывает подготовку общего события; tea at my place задаёт отдельную камерную встречу.", "target": "group_scope", "hint": "Большой общий план или маленькая встреча?"}, {"id": "fam14", "age": [20, 70], "title": "Собираем соседей", "story": "В общем чате жильцы предлагают идеи для праздника. Тебя спрашивают, можешь ли ты помочь с организацией.", "topic": "people", "requires": ["fam_chain1"], "choices": [{"id": "organize", "a": "I can help organize it.", "b": "I can coordinate the invitations and find out who can bring food.", "result": "Соседи распределяют задачи: ты собираешь ответы, а соседка ищет столы.", "effect": {"support": 2, "load": 1}, "add": ["fam_chain2"], "error": "I can helps organize it."}, {"id": "attend_only", "a": "I can come, but I can't organize it.", "b": "I can join the party, though I can't take on the organizing this week.", "result": "Соседка отмечает тебя как гостя и поручает координацию другому жильцу.", "effect": {"happiness": 1, "load": -1}, "add": ["fam_chain_guest"]}], "rule": "Can organize берёт задачу, а can come but can't organize подтверждает участие без обязанности.", "target": "negation", "hint": "Взять задачу или прийти гостем?"}, {"id": "fam15", "age": [20, 70], "title": "Дворовой праздник", "story": "Наступил день праздника. Соседи готовы начать, а соседка спрашивает, хочешь ли ты обратиться ко всем или помочь за столом.", "topic": "people", "requires": ["fam_chain2"], "choices": [{"id": "welcome", "a": "Welcome, everyone. Let's start together.", "b": "I'm glad we're all here. Let's begin together, and then everyone can share their ideas.", "result": "Соседи аплодируют, праздник начинается, и участники благодарят тебя за организацию.", "effect": {"happiness": 3, "support": 3}, "add": ["fam_chain_done"], "error": "Let's starts together."}, {"id": "serve", "a": "I will help with the food.", "b": "I'll make sure the food is ready while our neighbor welcomes everyone.", "result": "Ты накрываешь стол, соседка произносит приветствие; праздник проходит дружно.", "effect": {"happiness": 2, "support": 2}, "add": ["fam_chain_done"]}], "rule": "Let's begin даёт тебе роль ведущего, а I'll make sure распределяет приветствие соседке и оставляет тебе стол.", "target": "future_simple", "hint": "Кто приветствует гостей?"}, {"id": "fam16", "age": [20, 70], "title": "План на выходные", "story": "Сосед по квартире спрашивает, можно ли занять гостиную в субботу вечером. Ты можешь согласиться или предложить другое время.", "topic": "people", "requires": [], "choices": [{"id": "agree", "label": "Разрешить в субботу вечером", "result": "Сосед бронирует гостиную и предупреждает остальных жильцов.", "effect": {"support": 1, "happiness": 1}, "add": []}, {"id": "reschedule", "label": "Предложить воскресенье", "result": "Сосед переносит встречу на воскресенье, и субботний вечер остаётся свободен.", "effect": {"happiness": 1, "load": -1}, "add": []}]}, {"id": "fam17", "age": [20, 70], "title": "Кто покупает продукты", "story": "Вы с соседкой готовите общий ужин и распределяете покупки. В магазине осталось мало времени до закрытия.", "topic": "people", "requires": ["fam_neighbor"], "result": "Ты сам покупаешь продукты по списку и накрываешь стол; соседка начинает готовить.", "effect": {"support": 1, "load": 1}, "add": ["fam_dinner_ready"]}, {"id": "fam18", "age": [20, 70], "title": "Семейный альбом", "story": "Ты находишь коробку старых снимков и отправляешь несколько фотографий брату для семейного альбома.", "topic": "people", "requires": ["fam_album"], "result": "Брат получает фотографии и пишет, что добавит их к снимкам родителей.", "effect": {"happiness": 2, "support": 1}, "add": ["fam_album_shared"]}, {"id": "fam19", "age": [20, 70], "title": "Ответ соседки", "story": "Соседка сохранила твою записку. Через год она обращается за помощью с покупками.", "topic": "people", "requires": [], "scheduled": true, "result": "Вы договариваетесь обменяться телефонами на случай бытовой помощи.", "effect": {"support": 1, "happiness": 1}, "add": ["fam_neighbor_contact"]}, {"id": "fam20", "age": [20, 70], "title": "Фото для альбома", "story": "Через год брат находит ещё один семейный альбом и пишет тебе.", "topic": "people", "requires": [], "scheduled": true, "result": "Ты находишь пару фотографий и пересылаешь их брату; в альбоме появляется общая семейная история.", "effect": {"happiness": 2, "support": 1}, "add": ["fam_album_shared"]}, {"id": "late1", "age": [42, 85], "title": "Новая смена", "story": "В библиотеке ищут человека на спокойные утренние смены. Координатор уточняет, что для тебя важнее.", "topic": "work", "requires": [], "choices": [{"id": "steady", "a": "I want a steady schedule.", "b": "I would prefer predictable hours, even if the role is smaller.", "result": "Координатор предлагает тебе постоянные утренние часы.", "effect": {"happiness": 2, "money": 1}, "add": ["late_steady"], "schedule": "late15", "error": "I wants a steady schedule."}, {"id": "flex", "a": "I want flexible hours.", "b": "I would rather cover occasional shifts when the team needs help.", "result": "Координатор добавляет тебя в список подмен.", "effect": {"support": 2, "money": 1}, "add": ["late_flex"]}], "rule": "После I используем want, без окончания -s.", "target": "subject_verb_agreement", "hint": "I + want"}, {"id": "late2", "age": [43, 85], "title": "Соседский сад", "story": "Соседи собираются выращивать овощи на пустом участке. Тебя зовут присоединиться.", "topic": "hobby", "requires": [], "choices": [{"id": "join", "a": "I can help on Saturdays.", "b": "I can help on Saturdays if you still need volunteers.", "result": "Соседка записывает тебя на субботу и показывает грядку.", "effect": {"happiness": 2, "support": 2}, "schedule": "late18", "error": "I can helps on Saturdays."}, {"id": "maybe", "a": "I can't help every week.", "b": "I can't promise every week, but I can come once a month.", "result": "Соседка оставляет тебе место для редких визитов.", "effect": {"happiness": 1, "support": 1}}], "rule": "После can глагол стоит без окончания.", "target": "modal_base_verb", "hint": "can + verb"}, {"id": "late3", "age": [44, 85], "title": "Встреча выпускников", "story": "Однокурсники собираются в кафе и спрашивают, придёшь ли ты с партнёром.", "topic": "people", "requires": [], "choices": [{"id": "both", "a": "We are coming together.", "b": "We are both coming, so please save two seats.", "result": "Организатор бронирует два места рядом.", "effect": {"happiness": 2, "support": 1}, "error": "We is coming together."}, {"id": "solo", "a": "I am coming alone.", "b": "I will come by myself; my partner has other plans.", "result": "Для тебя оставляют одно место, и бывший однокурсник садится рядом.", "effect": {"happiness": 1, "support": 1}}], "rule": "С we используем are.", "target": "be_agreement", "hint": "we + are"}, {"id": "late4", "age": [45, 85], "title": "Проверка давления", "story": "Медсестра измерила давление и предлагает выбрать следующий шаг.", "topic": "health", "requires": [], "choices": [{"id": "check", "a": "I will check it again next month.", "b": "I will make another appointment next month to track the change.", "result": "Медсестра записывает повторный приём и выдаёт дневник измерений.", "effect": {"health": 2, "load": 1}, "error": "I will checks it again next month."}, {"id": "home", "a": "I will check it at home.", "b": "I will monitor it at home and call if the readings rise.", "result": "Медсестра объясняет, какие показатели записывать.", "effect": {"health": 1, "knowledge": 1}}], "rule": "После will используем начальную форму глагола.", "target": "future_will", "hint": "will + verb"}, {"id": "late5", "age": [46, 85], "title": "Клуб чтения", "story": "В районном клубе выбирают книгу для следующей встречи.", "topic": "hobby", "requires": [], "choices": [{"id": "suggest", "a": "I have read this book.", "b": "I have read this book, and I can lead the discussion.", "result": "Участники просят тебя подготовить вопросы к встрече.", "effect": {"knowledge": 2, "support": 1}, "error": "I has read this book."}, {"id": "new", "a": "I haven't read it yet.", "b": "I haven't read it yet, so I would like to hear your recommendations.", "result": "Участница предлагает тебе свой экземпляр и список похожих книг.", "effect": {"knowledge": 1, "support": 2}}], "rule": "С I в Present Perfect используем have.", "target": "present_perfect", "hint": "I have"}, {"id": "late6", "age": [47, 85], "title": "Соседу нужна помощь", "story": "Сосед просит помочь донести покупки. Ты не уверен, успеешь ли до дождя.", "topic": "people", "requires": [], "choices": [{"id": "offer", "a": "I can carry the bags now.", "b": "I can carry the bags now, before the rain starts.", "result": "Сосед передаёт тебе лёгкие сумки и благодарит у подъезда.", "effect": {"support": 2, "happiness": 1}, "error": "I can carries the bags now."}, {"id": "later", "a": "I can help later today.", "b": "I can help later today, after my appointment.", "result": "Сосед договаривается встретиться после твоего приёма.", "effect": {"support": 1, "health": 1}}], "rule": "После can используем carry, а не carries.", "target": "modal_base_verb", "hint": "can + carry"}, {"id": "late7", "age": [48, 85], "title": "Волонтёрская смена", "story": "В центре района выбирают задачу на благотворительной ярмарке.", "topic": "people", "requires": [], "choices": [{"id": "organize", "a": "I will organize the tables.", "b": "I will organize the tables so visitors can move easily.", "result": "Координатор доверяет тебе планировку и помогает расставить столы.", "effect": {"support": 2, "skill": 1}, "error": "I will organizes the tables."}, {"id": "welcome", "a": "I will welcome visitors.", "b": "I will welcome visitors and show them where to go.", "result": "Посетители получают понятные подсказки у входа.", "effect": {"support": 2, "happiness": 1}}], "rule": "После will глагол не получает -s.", "target": "future_will", "hint": "will organize"}, {"id": "late8", "age": [49, 85], "title": "Разговор о лекарствах", "story": "Врач хочет знать, принимаешь ли ты новое лекарство регулярно.", "topic": "health", "requires": [], "choices": [{"id": "daily", "a": "I take it every day.", "b": "I take it every day, as the label says.", "result": "Врач отмечает регулярный приём и продолжает наблюдение.", "effect": {"health": 2}}, {"id": "sometimes", "a": "I don't take it every day.", "b": "I don't take it every day because I sometimes forget.", "result": "Врач предлагает поставить напоминание и обсудить режим.", "effect": {"health": 1, "knowledge": 1}, "error": "I doesn't take it daily."}], "rule": "С I отрицание строится через don't.", "target": "present_simple_negation", "hint": "I don't"}, {"id": "late9", "age": [50, 85], "title": "Новая роль", "story": "В местном музее нужен наставник для молодых экскурсоводов. Руководитель обсуждает, что ты готов делать.", "topic": "work", "requires": [], "choices": [{"id": "coach", "a": "I can teach new guides.", "b": "I can mentor new guides and give them feedback after tours.", "result": "Руководитель знакомит тебя с двумя новичками.", "effect": {"skill": 1, "support": 2}, "error": "I can teaches new guides."}, {"id": "prepare", "a": "I can prepare tour notes.", "b": "I can prepare clear notes, though I prefer not to lead the training.", "result": "Новички получают от тебя полезные заметки.", "effect": {"knowledge": 2, "support": 1}}], "rule": "После can используем teach без -es.", "target": "modal_base_verb", "hint": "can teach"}, {"id": "late10", "age": [51, 85], "title": "Вечерний маршрут", "story": "Друзья предлагают прогуляться после ужина. На улице прохладно.", "topic": "health", "requires": [], "choices": [{"id": "short", "a": "Let's walk for twenty minutes.", "b": "Let's take a short walk and turn back if I feel tired.", "result": "Друг выбирает ровный короткий маршрут и идёт рядом.", "effect": {"health": 2, "happiness": 1}, "error": "Let's walks for twenty minutes."}, {"id": "long", "a": "Let's walk to the park.", "b": "Let's walk to the park; I feel well enough for a longer route.", "result": "Компания проходит до парка и возвращается спокойным темпом.", "effect": {"health": 2, "happiness": 2}}], "rule": "После let's используем начальную форму.", "target": "imperative", "hint": "Let's walk"}, {"id": "late11", "age": [52, 81], "title": "Первый разговор", "story": "В центре района просят помочь новичку освоиться с волонтёрством.", "topic": "people", "requires": [], "choices": [{"id": "welcome", "label": "Познакомиться и показать новичку помещение.", "result": "Новичок запоминает твоё имя и просит прийти снова.", "effect": {"support": 2, "happiness": 1}, "add": ["late_mentor_intro"]}, {"id": "task", "label": "Передать ему список дел на сегодня.", "result": "Новичок получает понятный список задач.", "effect": {"support": 1, "knowledge": 1}, "add": ["late_mentor_intro"]}]}, {"id": "late12", "age": [52, 85], "title": "Первый совет", "story": "Новичок уже пришёл на смену и спрашивает, как общаться с посетителями.", "topic": "people", "requires": ["late_mentor_intro"], "choices": [{"id": "listen", "label": "Посоветовать сначала выслушать посетителя.", "result": "Новичок пробует совет и благодарит тебя за поддержку.", "effect": {"support": 2, "skill": 1}, "add": ["late_mentor_listen"]}, {"id": "script", "label": "Дать ему готовую приветственную фразу.", "result": "Новичок увереннее встречает первых гостей.", "effect": {"knowledge": 1, "support": 1}, "add": ["late_mentor_listen"]}]}, {"id": "late13", "age": [52, 85], "title": "Самостоятельная смена", "story": "Через неделю новичок ведёт смену самостоятельно и зовёт тебя посмотреть.", "topic": "people", "requires": ["late_mentor_listen"], "choices": [{"id": "praise", "label": "Отметить, что он уже справляется сам.", "result": "Новичок улыбается и берёт следующую смену без сопровождения.", "effect": {"support": 2, "happiness": 2}}, {"id": "offer", "label": "Предложить быть рядом, если понадобится помощь.", "result": "Новичок соглашается и спокойно продолжает работу.", "effect": {"support": 1, "happiness": 1}}]}, {"id": "late14", "age": [53, 85], "title": "Праздник двора", "story": "Соседи планируют летний праздник и распределяют обязанности.", "topic": "people", "requires": [], "choices": [{"id": "music", "label": "Взять на себя музыку и расписание выступлений.", "result": "Соседка вешает подготовленное тобой расписание у входа.", "effect": {"happiness": 2, "support": 2}}, {"id": "food", "label": "Помочь разложить еду и напитки.", "result": "Гости находят угощение, а сосед благодарит тебя за помощь.", "effect": {"support": 2, "health": 1}}]}, {"id": "late15", "age": [54, 85], "title": "Утро в библиотеке", "story": "За год постоянных утренних смен ты хорошо узнал читателей.", "topic": "health", "requires": [], "scheduled": true, "result": "Теперь тебе доверяют вести утренний читательский клуб.", "effect": {"health": 2, "happiness": 1}, "add": ["late_reader_club"]}, {"id": "late16", "age": [55, 85], "title": "Слуховой контроль", "story": "На плановом осмотре специалист проверяет слух и объясняет результаты.", "topic": "health", "requires": [], "result": "Специалист советует беречь слух и назначает контрольный осмотр.", "effect": {"health": 1, "knowledge": 1}}, {"id": "late17", "age": [56, 85], "title": "Семейный архив", "story": "Ты собираешь семейные фотографии и записываешь истории к ним.", "topic": "hobby", "requires": [], "result": "Родные читают подписи и делятся своими воспоминаниями.", "effect": {"happiness": 2, "support": 2}, "add": ["late_family_archive"]}, {"id": "late18", "age": [57, 85], "title": "Общий урожай", "story": "Через год соседи снова встречаются на участке.", "topic": "hobby", "requires": [], "scheduled": true, "result": "Тебя благодарят за помощь по субботам и зовут выбрать новые сорта.", "effect": {"happiness": 2, "support": 2, "skill": 1}}, {"id": "late19", "age": [58, 85], "title": "Планы на отпуск", "story": "Подруга предлагает поездку, но жильё нужно бронировать сегодня.", "topic": "people", "requires": [], "choices": [{"id": "confirm", "a": "I will book my room today.", "b": "I will book my room today, so you can reserve the train seats.", "result": "Подруга бронирует места рядом, получив твоё подтверждение.", "effect": {"happiness": 2, "money": -1}, "error": "I will books my room today."}, {"id": "wait", "a": "I won't book it today.", "b": "I won't book today; I need to check my budget first.", "result": "Подруга пока не покупает билеты и ждёт твоего ответа.", "effect": {"money": 1, "knowledge": 1}}], "rule": "После will используем начальную форму глагола.", "target": "future_will", "hint": "will book"}, {"id": "late20", "age": [59, 85], "title": "Общий обед", "story": "Знакомые зовут тебя на обед, каждый приносит одно блюдо.", "topic": "people", "requires": [], "choices": [{"id": "bring", "a": "I will bring a salad.", "b": "I will bring a salad that everyone can share.", "result": "Хозяйка ставит салат в центр стола, и гости угощаются.", "effect": {"support": 2, "happiness": 1}, "error": "I will brings a salad."}, {"id": "ask", "a": "What can I bring?", "b": "What can I bring that would be useful for the group?", "result": "Хозяин просит тебя принести хлеб к общему столу.", "effect": {"support": 1, "knowledge": 1}}], "rule": "После will глагол не получает окончания -s.", "target": "future_will", "hint": "will bring"}, {"id": "sch1", "age": [5, 7], "title": "Место у окна", "story": "В новой группе детского сада ты видишь свободный стул рядом с Соней. Она спрашивает, хочешь ли ты рисовать вместе.", "topic": "people", "requires": [], "choices": [{"id": "sit_together", "a": "I want to sit with you.", "b": "I'd like to sit beside you while we draw.", "result": "Соня улыбается и придвигает коробку карандашей, оставляя тебе место рядом.", "effect": {"happiness": 2, "support": 1}, "add": ["sch_sonya", "friend"]}, {"id": "sit_alone", "a": "I want to sit alone.", "b": "I'd rather draw by myself today.", "result": "Соня кивает и оставляет тебе спокойный столик у окна.", "effect": {"happiness": 1, "load": -1}, "error": "I wants to sit alone."}], "rule": "После I глагол want не получает окончание -s; wants подходит к he или she.", "target": "subject_verb_agreement", "hint": "Кто хочет: I или he?", "blocks": true}, {"id": "sch2", "age": [6, 9], "title": "Потерянная варежка", "story": "В раздевалке осталась синяя варежка. У тебя и у Сони одинаковые варежки. Воспитательница предлагает проверить, кому она принадлежит.", "topic": "people", "requires": [], "choices": [{"id": "claim_mitten", "a": "It is my mitten.", "b": "I think that blue mitten is mine.", "result": "Воспитательница проверяет пару и возвращает тебе варежку.", "effect": {"happiness": 1}, "error": "It are my mitten."}, {"id": "ask_owner", "a": "Whose mitten is this?", "b": "Does anyone know whose mitten this is?", "result": "Вы вместе сверяете метки на варежках. Соня находит свою пару, а ты забираешь свою.", "effect": {"support": 1}}], "rule": "It is называет предмет и владельца; whose спрашивает, кому он принадлежит.", "target": "possessive_reference", "hint": "Сообщить своё или спросить владельца?"}, {"id": "sch3", "age": [7, 10], "title": "Команда для эстафеты", "story": "Вы с Дашей бежите эстафету вдвоём. Нужно решить, кто стартует, а кто финиширует.", "topic": "people", "requires": [], "choices": [{"id": "hero_first", "a": "I will run first.", "b": "I'll start the relay and hand over to you.", "result": "Даша ждёт на втором этапе. Тебе предстоит стартовать.", "effect": {"happiness": 2, "support": 1}, "add": ["sch_team"]}, {"id": "dasha_first", "a": "You will run first.", "b": "You can start the relay and I'll take the second leg.", "result": "Даша выбирает первый этап, а ты записываешься на следующий.", "effect": {"knowledge": 1}, "error": "You will to run first."}], "rule": "I — стартуешь ты. You — стартует Даша. После will ставим run без to.", "target": "subject_reference", "hint": "Who starts the race?", "blocks": true}, {"id": "sch4", "age": [8, 12], "title": "Контрольная и тренировка", "story": "Тренер назначил тренировку в день контрольной. Ты можешь объяснить, что не успеваешь, или попросить перенести тренировку.", "topic": "study", "requires": [], "choices": [{"id": "cant_train", "a": "I can't come to training today.", "b": "I won't be able to make training today because I have a test.", "result": "Тренер отмечает отсутствие и присылает расписание следующей тренировки.", "effect": {"load": -1, "knowledge": 1}, "error": "I don't can come today."}, {"id": "move_training", "a": "Can we train tomorrow?", "b": "Could we move my session to tomorrow after the test?", "result": "Тренер предлагает свободное время на завтра.", "effect": {"support": 1, "load": 1}}], "rule": "После can используется начальная форма глагола без do.", "target": "modal_can", "hint": "Can уже помогает глаголу."}, {"id": "sch5", "age": [9, 13], "title": "Экскурсия по району", "story": "Класс выбирает маршрут по району. Ты знаешь безопасную дорогу через сквер и можешь предложить её или попросить идти по главной улице.", "topic": "people", "requires": [], "choices": [{"id": "park_route", "a": "Let's go through the park.", "b": "We could take the path through the park; it's shorter and busy with families.", "result": "Учитель проверяет путь и ведёт класс через сквер.", "effect": {"happiness": 1, "knowledge": 1}, "error": "Let's to go through the park."}, {"id": "main_street", "a": "Let's use the main street.", "b": "I'd feel safer if we stayed on the main street with the crossing lights.", "result": "Класс идёт по главной улице и переходит дорогу на светофоре.", "effect": {"support": 1}}], "rule": "После let's ставится глагол без to.", "target": "infinitive", "hint": "Let's + действие."}, {"id": "sch6", "age": [10, 14], "title": "Кружок робототехники", "story": "В школьном чате набирают команду на кружок робототехники. Ты можешь сказать, что умеешь собирать простые модели, или попросить сначала попробовать.", "topic": "hobby", "requires": [], "choices": [{"id": "share_skill", "a": "I can build a small robot.", "b": "I've built simple models, so I can help with the frame.", "result": "Одноклассник предлагает тебе собирать корпус первой модели.", "effect": {"skill": 1, "knowledge": 1}, "add": ["sch_robot"]}, {"id": "try_first", "a": "Can I try before I join?", "b": "Could I come to one session before deciding whether to join?", "result": "Руководитель кружка приглашает тебя на пробное занятие.", "effect": {"support": 1, "happiness": 1}, "error": "Can I tries before I join?"}], "rule": "После can глагол остаётся в начальной форме.", "target": "modal_can", "hint": "После can не добавляй -s."}, {"id": "sch7", "age": [11, 15], "title": "Общий проект", "story": "Для школьного проекта нужны фотографии двора и короткий текст. Ты можешь предложить свою помощь с фотографиями или попросить распределить задачи.", "topic": "study", "requires": [], "choices": [{"id": "offer_photos", "a": "I can take the photos.", "b": "I can photograph the courtyard, if that helps the project.", "result": "Одноклассники отдают тебе камеру и записывают фотографии за тобой.", "effect": {"skill": 1, "support": 1}, "add": ["sch_project"]}, {"id": "divide_work", "a": "Let's divide the work.", "b": "Could we split the tasks before we start?", "result": "Команда распределяет фотографии, текст и оформление между всеми.", "effect": {"knowledge": 1, "load": -1}, "error": "Let's divided the work."}], "rule": "После let's нужен глагол в начальной форме.", "target": "infinitive", "hint": "Предложение совместного действия."}, {"id": "sch8", "age": [12, 16], "title": "Соседский щенок", "story": "Соседка попросила помочь найти щенка, который выбежал во двор. Ты можешь спросить, где его видели, или сообщить, что заметил его у подъезда.", "topic": "people", "requires": [], "choices": [{"id": "ask_seen", "a": "Where did you see him?", "b": "Where was the last place you saw the puppy?", "result": "Соседка указывает на дорожку к подъезду, и вы вместе идут туда.", "effect": {"support": 1, "knowledge": 1}, "error": "Where you saw him?"}, {"id": "report_puppy", "a": "I saw him by the entrance.", "b": "I spotted him near the entrance a few minutes ago.", "result": "Соседка зовёт щенка, и он выбегает из-за лавки.", "effect": {"happiness": 2}}], "rule": "В вопросе о прошлом did ставится перед подлежащим, а основной глагол возвращается к начальной форме.", "target": "past_questions", "hint": "Вспомни порядок слов с did."}, {"id": "sch9", "age": [13, 17], "title": "Подготовка к экзамену", "story": "Вы с одноклассником готовитесь к экзамену в библиотеке. Он предлагает заниматься до закрытия, а ты можешь согласиться или попросить сделать перерыв.", "topic": "study", "requires": [], "choices": [{"id": "study_long", "a": "I can study until six.", "b": "I can stay until six, as long as we take a short break first.", "result": "Одноклассник ставит таймер на перерыв и готовит материалы до шести.", "effect": {"knowledge": 2, "load": 1}, "error": "I can to study until six."}, {"id": "short_break", "a": "Let's take a break now.", "b": "Could we pause for ten minutes and then go over the last chapter?", "result": "Одноклассник соглашается на перерыв, после которого вы продолжаете повторение.", "effect": {"happiness": 1, "load": -1}}], "rule": "После can глагол идёт без to.", "target": "modal_can", "hint": "Can уже образует конструкцию."}, {"id": "sch10", "age": [14, 18], "title": "Справка для секции", "story": "Тренер просит принести справку перед соревнованиями. Ты можешь сказать, что уже записался к врачу, или спросить, можно ли принести справку позже.", "topic": "health", "requires": [], "choices": [{"id": "appointment", "a": "I have a doctor's appointment on Friday.", "b": "I've booked a doctor's appointment for Friday, so I'll bring the note afterward.", "result": "Тренер записывает, что справка будет после пятницы.", "effect": {"support": 1, "load": -1}, "error": "I has a doctor's appointment on Friday."}, {"id": "ask_later", "a": "Can I bring it next week?", "b": "Would it be all right if I brought the note next week?", "result": "Тренер разрешает принести документ на следующей неделе.", "effect": {"support": 1}}], "rule": "С I используется have, а has — с he или she.", "target": "subject_verb_agreement", "hint": "Сверь подлежащее: I."}, {"id": "sch11", "age": [5, 8], "title": "Хлеб для уток", "story": "По дороге домой мама предлагает покормить уток в пруду. У тебя есть немного зерна, и ты можешь предложить поделиться или попросить сначала посмотреть на уток.", "topic": "family", "label": "RU", "requires": [], "choices": [{"id": "share_grain", "label": "Дать маме часть зерна и кормить уток вместе.", "result": "Мама улыбается, и вы по очереди бросаете зёрна у берега.", "effect": {"happiness": 2, "support": 1}}, {"id": "watch_first", "label": "Понаблюдать за утками, прежде чем подойти.", "result": "Вы тихо садитесь на скамейку и замечаете утят у камышей.", "effect": {"knowledge": 1, "load": -1}}]}, {"id": "sch12", "age": [7, 11], "title": "Пирог у бабушки", "story": "Бабушка достала яблочный пирог и предлагает тебе кусок. Ты можешь попросить небольшой кусок или отказаться, потому что уже сыт.", "topic": "family", "label": "RU", "requires": [], "choices": [{"id": "small_piece", "label": "Попросить маленький кусочек пирога.", "result": "Бабушка отрезает тонкий кусок и оставляет остальное на потом.", "effect": {"happiness": 1}}, {"id": "already_full", "label": "Сказать, что ты уже сыт, и поблагодарить.", "result": "Бабушка убирает пирог, а ты помогаешь ей налить чай.", "effect": {"support": 1, "health": 1}}]}, {"id": "sch13", "age": [9, 13], "title": "Дорога до школы", "story": "Соседский мальчик предлагает идти до школы вместе. Ты можешь согласиться встретиться у подъезда или сообщить, что сегодня идёшь с семьёй.", "topic": "neighborhood", "label": "RU", "requires": [], "choices": [{"id": "meet_neighbor", "label": "Договориться встретиться у подъезда утром.", "result": "На следующее утро сосед ждёт тебя у входа, и вы идёте вместе.", "effect": {"happiness": 1, "support": 1}, "add": ["sch_neighbor"]}, {"id": "family_walk", "label": "Сказать, что сегодня ты идёшь с семьёй.", "result": "Сосед машет тебе рукой, а семья провожает тебя до школы.", "effect": {"support": 1}}]}, {"id": "sch14", "age": [10, 16], "title": "Дворовая площадка", "story": "Во дворе дети делятся на команды для игры в мяч. Ты можешь предложить включить младшего соседа в свою команду или уступить ему первый удар.", "topic": "neighborhood", "label": "RU", "requires": [], "choices": [{"id": "include_child", "label": "Позвать младшего соседа в свою команду.", "result": "Ребята освобождают ему место, и игра начинается с полными командами.", "effect": {"happiness": 2, "support": 1}}, {"id": "first_kick", "label": "Дать ему первым ударить по мячу.", "result": "Мальчик делает первый удар, а остальные подбадривают его.", "effect": {"support": 2}}]}, {"id": "sch15", "age": [7, 7], "title": "Первый день в школе", "story": "Утром ты приходишь в класс с новым рюкзаком. Учительница показывает, где повесить куртку, а одноклассник предлагает выбрать парту.", "topic": "study", "requires": [], "result": "Ты находишь свою парту, раскладываешь тетради, а одноклассник показывает, где лежат карандаши.", "effect": {"happiness": 1, "knowledge": 1}, "add": ["sch_firstday"]}, {"id": "sch16", "age": [7, 12], "title": "Снег во дворе", "story": "После снегопада сосед зовёт тебя лепить снеговика. Ты можешь позвать ещё ребят или предложить сделать его вдвоём у свободной площадки.", "topic": "neighborhood", "requires": [], "choices": [{"id": "snow_group", "a": "Let's make a snowman together.", "b": "Why don't we invite the other kids and build one together?", "result": "Соседи присоединяются, а дворник благодарит вас за свободный проход к двери.", "effect": {"happiness": 2, "support": 1}, "error": "Let's making a snowman."}, {"id": "snow_pair", "a": "Let's make it here, just us.", "b": "We could use the open corner and build it just the two of us.", "result": "Вы лепите снеговика вдвоём на свободной площадке и не перекрываете дорожку.", "effect": {"happiness": 1, "support": 1}}], "rule": "После let’s нужен глагол без окончания -ing.", "target": "infinitive", "hint": "Let’s + начальная форма."}, {"id": "sch17", "age": [11, 16], "title": "Подготовка команды", "story": "После школьного турнира команда договаривается о тренировке. Ты предлагаешь приносить воду и отмечать результаты каждого упражнения.", "topic": "hobby", "requires": ["sch_robot"], "result": "Ребята назначают следующую встречу; твой список помогает команде отследить, какие детали уже собраны.", "effect": {"skill": 1, "support": 1}, "add": ["sch_plan"]}, {"id": "sch18", "age": [12, 18], "title": "Показ проекта", "story": "На школьной выставке команда показывает готового робота. Ты рассказываешь гостям, как фотографии и список деталей помогли собрать корпус.", "topic": "study", "requires": ["sch_plan"], "result": "Учитель задаёт вопрос о растениях, и команда вместе объясняет свой выбор.", "effect": {"knowledge": 2, "happiness": 1}, "add": ["sch_presented"]}, {"id": "sch19", "age": [8, 16], "title": "Повторение перед контрольной", "story": "Одноклассник предлагает готовиться к контрольным вместе с нового учебного года. Ты можешь предложить начать прямо сейчас.", "topic": "study", "requires": [], "choices": [{"id": "schedule_study", "a": "Let's start next school year.", "b": "Let's begin studying together next school year.", "result": "Одноклассник отвечает, что принесёт конспект и встретит тебя у библиотеки.", "effect": {"knowledge": 1, "support": 1}, "schedule": "sch20", "error": "Let's starts next school year."}, {"id": "study_now", "a": "Can we study now?", "b": "Could we go over one chapter together before we leave today?", "result": "Вы садитесь за соседнюю парту и повторяете одну главу.", "effect": {"knowledge": 1}}], "rule": "Next school year переносит начало занятий на следующий учебный год. Now означает сейчас. После let’s ставим глагол без -s.", "target": "modal_can", "hint": "When do you want to start?"}, {"id": "sch20", "age": [15, 18], "title": "Учебная встреча", "story": "На следующий год одноклассник приходит в библиотеку с конспектом, как и обещал. Вы разбираете трудную тему перед занятиями.", "topic": "study", "scheduled": true, "result": "Вы решаете несколько задач и договариваетесь обменяться заметками после урока.", "effect": {"knowledge": 2, "support": 1}}, {"id": "stu1", "age": [14, 16], "title": "Новый кружок", "story": "В школе открыли бесплатный кружок робототехники. Учитель спрашивает, хочешь ли ты прийти после уроков.", "topic": "study", "requires": [], "choices": [{"id": "try", "a": "I want to try the robotics club.", "b": "I'd like to give the robotics club a try before I decide whether to commit.", "result": "Учитель записывает тебя на пробное занятие и показывает, где собирается группа.", "effect": {"knowledge": 2, "happiness": 2, "skill": 1}, "add": ["stu_club"], "error": "I want try the robotics club."}, {"id": "ask_time", "a": "I want to know the club time first.", "b": "Could you tell me the schedule before I decide? I need to check my other classes.", "result": "Учитель пишет расписание; ты пока не записан и можешь сверить его дома.", "effect": {"knowledge": 1, "happiness": 1}}], "rule": "Try означает готовность попробовать. Ask about the schedule позволяет узнать расписание до решения.", "target": "infinitive_of_purpose", "hint": "Try it, or ask first."}, {"id": "stu2", "age": [16, 20], "title": "Задание в паре", "story": "Учитель предлагает выполнить презентацию вдвоём. Тебе важно либо распределить работу, либо сначала узнать, кто будет отвечать за выступление.", "topic": "study", "requires": ["stu_project"], "choices": [{"id": "share", "a": "Let's share the work equally.", "b": "Let's split the research and slides evenly, then review them together.", "result": "Одноклассник соглашается поделить задачи и назначает время совместной проверки.", "effect": {"knowledge": 2, "support": 1, "skill": 1}, "error": "Let's shares the work equally."}, {"id": "present", "a": "I can make the slides if you present.", "b": "I can prepare the slides, provided you are comfortable presenting them.", "result": "Одноклассник берёт выступление, а ты отвечаешь за слайды.", "effect": {"knowledge": 1, "support": 2, "load": -1}}], "rule": "Let's split предлагает общий план; I can… if… ставит условие и распределяет конкретные роли.", "target": "conditional", "hint": "Offer a plan or set a condition."}, {"id": "stu3", "age": [15, 18], "title": "Экзамен по математике", "story": "После пробного экзамена учитель предлагает дополнительные занятия. Ты можешь признать, что не решил несколько задач, или сказать, что решил их, но хочешь проверить ход решения.", "topic": "study", "requires": [], "choices": [{"id": "unsolved", "a": "I didn't solve these problems.", "b": "I wasn't able to solve these problems under the time limit.", "result": "Учитель разбирает основы и выдаёт похожие задачи для практики.", "effect": {"knowledge": 3, "happiness": 1, "skill": 1}, "error": "I didn't solved these problems."}, {"id": "check", "a": "I solved them, but I want to check my answers.", "b": "I reached an answer for each one, but I'd like to review my reasoning.", "result": "Учитель сверяет твои решения и показывает, где можно сократить вычисления.", "effect": {"knowledge": 2, "happiness": 2}}], "rule": "Didn't solve сообщает, что решения нет; solved but want to check сообщает о готовом решении и просьбе проверить его.", "target": "negation", "hint": "No solution, or review a solution?"}, {"id": "stu4", "age": [15, 19], "title": "Языковой обмен", "story": "В библиотеке ищут участника для разговорного клуба. Организатор спрашивает, сможешь ли ты прийти по четвергам.", "topic": "study", "requires": [], "choices": [{"id": "weekly", "a": "I can come every Thursday.", "b": "I can make the Thursday meetings regularly, starting this week.", "result": "Организатор вносит тебя в постоянный список и знакомит с партнёром по обмену.", "effect": {"knowledge": 2, "support": 2, "happiness": 1}, "add": ["stu_exchange"], "error": "I can comes every Thursday."}, {"id": "sometimes", "a": "I can come sometimes, not every week.", "b": "I can join occasionally, but I can't promise to attend every Thursday.", "result": "Организатор оставляет тебя в списке гостей и присылает разовые встречи.", "effect": {"knowledge": 1, "support": 1, "load": -1}}], "rule": "Every Thursday означает каждый четверг. Sometimes оставляет возможность приходить время от времени.", "target": "frequency", "hint": "Weekly or occasional?"}, {"id": "stu5", "age": [16, 20], "title": "Практика летом", "story": "Местная мастерская предлагает летнюю практику. Руководитель спрашивает, готов ли ты выйти на полный день.", "topic": "study", "requires": [], "choices": [{"id": "full", "a": "I can work full days this summer.", "b": "I can commit to full days throughout the summer period.", "result": "Руководитель закрепляет за тобой полный график и опытную наставницу.", "effect": {"knowledge": 2, "money": 2, "skill": 1}, "add": ["stu_practice"], "schedule": "stu20", "error": "I can works full days this summer."}, {"id": "short", "a": "I can work half days because of my classes.", "b": "I can take half-day shifts, as I need to keep my afternoon classes.", "result": "Руководитель подбирает короткие смены, совместимые с занятиями.", "effect": {"knowledge": 1, "money": 1, "load": -1}}], "rule": "Full days соглашается на весь день; because/as объясняет ограничение и просит подходящий график.", "target": "reason_clause", "hint": "State your availability and reason."}, {"id": "stu6", "age": [16, 21], "title": "Заявка на курс", "story": "Для бесплатного курса программирования осталось одно место. Координатор просит рассказать, что ты уже умеешь.", "topic": "study", "requires": [], "choices": [{"id": "beginner", "a": "I have never written code before.", "b": "I haven't had any coding experience yet, so I would be starting from the basics.", "result": "Координатор направляет тебя в группу для начинающих и объясняет, как подготовиться.", "effect": {"knowledge": 2, "happiness": 1, "skill": 1}, "error": "I have never wrote code before."}, {"id": "basic", "a": "I have written a few simple programs.", "b": "I've made a few small programs and would like to build on that foundation.", "result": "Координатор предлагает вводный тест и подходящую группу следующего уровня.", "effect": {"knowledge": 2, "skill": 1}}], "rule": "Never/haven't сообщает об отсутствии опыта до сих пор; have written сообщает о нескольких завершённых проектах.", "target": "present_perfect", "hint": "Say whether you have experience so far."}, {"id": "stu7", "age": [17, 22], "title": "Первый проездной", "story": "Ты поступил в колледж в соседнем районе. В кассе можно купить месячный проездной или сначала разовые билеты, пока не привыкнешь к маршруту.", "topic": "study", "requires": [], "choices": [{"id": "monthly", "a": "I'll take a monthly pass.", "b": "I'll get the monthly pass; it should be cheaper if I commute most days.", "result": "Кассир оформляет проездной и показывает пересадку до колледжа.", "effect": {"money": -1, "knowledge": 1, "happiness": 1}, "add": ["stu_commute"], "error": "I'll takes a monthly pass."}, {"id": "single", "a": "I'll buy one ticket for today.", "b": "I'll start with a single ticket today and decide about a pass after I learn the route.", "result": "Кассир продаёт билет на сегодня и отмечает остановку пересадки на карте.", "effect": {"money": 0, "knowledge": 1, "happiness": 1}}], "rule": "A monthly pass — проездной на месяц. A single ticket — билет на одну поездку.", "target": "future_decision", "hint": "Choose a regular pass or one trip."}, {"id": "stu8", "age": [17, 23], "title": "Общежитие или дорога", "story": "Тебе предлагают место в общежитии при колледже. Родители готовы помочь с переездом, но можно и ездить из дома.", "topic": "study", "requires": [], "choices": [{"id": "dorm", "a": "I want to live in the dorm and learn to manage things myself.", "b": "I'd like to take the dorm place so I can manage my routine more independently.", "result": "Куратор подтверждает место и присылает список вещей для заселения.", "effect": {"knowledge": 1, "happiness": 2, "load": 1}, "add": ["stu_dorm"], "error": "I want live in the dorm and learn to manage things myself."}, {"id": "commute", "a": "I'll stay at home and travel to college.", "b": "I'll commute from home for now; that keeps my costs lower while I settle into college.", "result": "Семья помогает составить маршрут, а колледж сохраняет место в группе.", "effect": {"money": 1, "support": 2, "load": -1}}], "rule": "Live in the dorm означает жить в общежитии. Commute означает регулярно ездить на занятия из дома.", "target": "infinitive_of_purpose", "hint": "Choose where to live and why."}, {"id": "stu9", "age": [18, 24], "title": "Стипендия", "story": "В деканате можно подать заявление на стипендию. Сотрудница спрашивает, приложишь ли ты все документы сегодня или донесёшь справку позже.", "topic": "study", "requires": [], "choices": [{"id": "complete", "a": "I have all the documents, so I can apply today.", "b": "I've gathered the required documents and can submit the application today.", "result": "Сотрудница принимает полный пакет и подтверждает дату рассмотрения.", "effect": {"money": 2, "knowledge": 1, "happiness": 2}, "add": ["stu_grant"], "schedule": "stu19", "error": "I has all the documents, so I can apply today."}, {"id": "later", "a": "I don't have the last paper yet. Can I bring it next week?", "b": "I'm still waiting for the final certificate; may I submit it next week instead?", "result": "Сотрудница ставит срок на следующую неделю и объясняет, куда донести справку.", "effect": {"knowledge": 1, "load": -1}}], "rule": "Complete documents позволяют подать сейчас; still waiting обозначает недостающий документ и просит отсрочку.", "target": "present_perfect", "hint": "Ready now or waiting for one paper?"}, {"id": "stu10", "age": [18, 25], "title": "Поездка на конференцию", "story": "Колледж выбирает одного студента на конференцию в другом городе. Организатор предлагает ехать поездом ночью или автобусом утром.", "topic": "travel", "requires": [], "choices": [{"id": "train", "a": "I'd rather take the night train and arrive early.", "b": "I'd prefer the night train, since arriving early gives me time to prepare.", "result": "Организатор бронирует ночной поезд и место в общей комнате для подготовки.", "effect": {"knowledge": 2, "happiness": 1, "money": -1}, "error": "I'd rather takes the night train and arrive early."}, {"id": "bus", "a": "I'd rather take the morning bus. I want to sleep at home.", "b": "I'd prefer the morning bus so I can sleep at home and travel in daylight.", "result": "Организатор меняет бронь на утренний автобус; ты приезжаешь перед открытием.", "effect": {"knowledge": 1, "happiness": 2, "money": 1}}], "rule": "Rather/prefer выбирает разные способы поездки; since/so связывает выбор с причиной.", "target": "preference", "hint": "Pick one route and give a reason."}, {"id": "stu11", "age": [18, 26], "title": "Первая отдельная комната", "story": "После колледжа ты получил работу в другом районе. Хозяин квартиры уточняет, можешь ли ты внести залог сразу или нужна неделя.", "topic": "study", "requires": [], "choices": [{"id": "deposit", "a": "I can pay the deposit today.", "b": "I can transfer the deposit today, once you send me the written agreement.", "result": "Хозяин присылает договор; после его получения ты переводишь залог и фиксируешь дату въезда.", "effect": {"money": -2, "happiness": 2, "knowledge": 1}, "add": ["stu_rent"], "error": "I can pays the deposit today."}, {"id": "week", "a": "I need one week to save the deposit.", "b": "I would need a week to put the deposit together; could you hold the room until then?", "result": "Хозяин соглашается подождать неделю и ставит дату повторного звонка.", "effect": {"money": -1, "support": 1, "load": 1}}], "rule": "Can today обещает оплату после отправки договора; would need a week просит конкретную отсрочку.", "target": "modal_commitment", "hint": "Offer payment now or request a week."}, {"id": "stu12", "age": [19, 27], "title": "Стажировка в другом городе", "story": "Компания предлагает оплачиваемую стажировку в Казани. Ты можешь принять её или попросить время обсудить переезд с близкими.", "topic": "study", "requires": [], "choices": [{"id": "accept", "a": "I accept the internship and can move in June.", "b": "I'm happy to accept, provided we confirm the start date and relocation support in writing.", "result": "Координатор готовит договор и подтверждает дату переезда после согласования условий.", "effect": {"money": 2, "skill": 2, "knowledge": 1}, "add": ["stu_internship"], "error": "I accept the internship and can moves in June."}, {"id": "discuss", "a": "I need a few days to discuss the move with my family.", "b": "I'm interested, but I'd like a few days to discuss the move with my family before I commit.", "result": "Координатор сохраняет предложение на несколько дней и отправляет детали проживания.", "effect": {"support": 2, "knowledge": 1, "load": -1}}], "rule": "Accept при подтверждённых условиях начинает оформление; before I commit ясно просит паузу до решения.", "target": "conditional", "hint": "Commit with a condition or ask for time."}, {"id": "stu13", "age": [19, 28], "title": "Первый самостоятельный бюджет", "story": "Ты переехал в съёмную комнату и составляешь месячный бюджет. Друг предлагает помочь с расчётами.", "topic": "study", "requires": [], "choices": [{"id": "plan", "label": "Давайте сначала запишем аренду и счета.", "result": "Друг помогает записать аренду и счета; у тебя появляется понятный недельный лимит.", "effect": {"knowledge": 2, "happiness": 1, "skill": 1}}, {"id": "save", "label": "Хочу каждый месяц откладывать немного на непредвиденные расходы.", "result": "Друг предлагает начать с небольшой регулярной суммы и не трогать её без необходимости.", "effect": {"knowledge": 1, "happiness": 2, "money": 1}}]}, {"id": "stu14", "age": [20, 30], "title": "Новый город", "story": "Ты собираешься впервые один в короткую поездку на выходные. На вокзале сотрудник спрашивает, нужна ли помощь с маршрутом.", "topic": "travel", "requires": [], "choices": [{"id": "route", "label": "Покажите, пожалуйста, где пересадка на автобус до центра.", "result": "Сотрудник отмечает пересадку и платформу на твоей карте.", "effect": {"knowledge": 2, "happiness": 1}}, {"id": "ticket", "label": "Мне нужен билет до центра и обратно в воскресенье вечером.", "result": "Кассир подбирает билет туда и обратно с подходящим временем возвращения.", "effect": {"knowledge": 1, "money": -1, "happiness": 1}}]}, {"id": "stu15", "age": [20, 32], "title": "Первый договор", "story": "Работодатель прислал договор на первую постоянную работу. Перед подписью можно попросить объяснить график или уточнить отпуск.", "topic": "study", "requires": [], "choices": [{"id": "schedule", "label": "Объясните, пожалуйста, как распределяются смены и выходные.", "result": "Кадровик показывает график на месяц и отмечает выходные.", "effect": {"knowledge": 2, "happiness": 1}}, {"id": "leave", "label": "Сколько дней отпуска предусмотрено и как его согласовать?", "result": "Кадровик указывает отпуск в договоре и объясняет порядок заявки.", "effect": {"knowledge": 2, "support": 1}}]}, {"id": "stu16", "age": [21, 35], "title": "Ключи от квартиры", "story": "Ты впервые снимаешь жильё самостоятельно. После осмотра хозяин передаёт ключи и просит проверить счётчики.", "topic": "study", "requires": [], "choices": [{"id": "check", "label": "Давайте вместе запишем показания счётчиков и состояние комнаты.", "result": "Хозяин фиксирует показания и подписывает акт осмотра.", "effect": {"knowledge": 1, "happiness": 2}}, {"id": "settle", "label": "Спасибо, я сначала занесу вещи, а показания запишу вечером.", "result": "Хозяин оставляет акт на столе; ты спокойно заносишь вещи и заполняешь его вечером.", "effect": {"happiness": 2, "load": -1}}]}, {"id": "stu17", "age": [16, 22], "title": "Первый проект", "story": "Ты пришёл на пробное занятие робототехники. Команда делает небольшого робота для школьной выставки.", "topic": "study", "requires": ["stu_club"], "result": "Ты собираешь первый прототип вместе с командой; наставник показывает, как проверить мотор.", "effect": {"knowledge": 2, "happiness": 2, "skill": 1}, "add": ["stu_project"]}, {"id": "stu18", "age": [17, 24], "title": "Дорога знакома", "story": "После нескольких поездок в колледж ты уже знаешь маршрут. Утром автобус задерживается, но ты спокойно находишь запасной путь.", "topic": "travel", "requires": ["stu_commute"], "result": "Ты пересаживаешься на трамвай и вовремя добираешься до занятий.", "effect": {"knowledge": 1, "happiness": 1, "skill": 1}}, {"id": "stu19", "age": [18, 27], "title": "Ответ по заявке", "story": "После подачи документов на стипендию приходит письмо с решением.", "topic": "study", "requires": [], "scheduled": true, "result": "Деканат подтверждает выплату стипендии на семестр; ты планируешь расходы увереннее.", "effect": {"money": 2, "happiness": 2}, "add": ["stu_grant_paid"]}, {"id": "stu20", "age": [18, 30], "title": "Первый день на практике", "story": "Наступило лето, и мастерская ждёт тебя в первый рабочий день.", "topic": "study", "requires": [], "scheduled": true, "result": "Наставница показывает рабочее место и поручает тебе первую простую задачу.", "effect": {"knowledge": 2, "skill": 1, "happiness": 1}}];
 // Панорама города
 function art(city = 0) {
   let houses = '';
@@ -850,1212 +59,235 @@ function art(city = 0) {
   );
 }
 
-
-// Состояние партии, стартовые профили и сохранение звёзд
-const root = document.querySelector('#root'),
-  wallet = document.querySelector('#wallet'),
-  pick = (a) => a[Math.floor(Math.random() * a.length)],
-  escapeText = (x) =>
-    x
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;');
-const origins = [
-  [
-    'Амир',
-    'У мамы небольшая пекарня. С детства ты помогаешь у прилавка.',
-    0,
-    550,
-  ],
-  ['Руслан', 'Родители играют в оркестре. Дома всегда звучит музыка.', 1, 850],
-  [
-    'Марат',
-    'Ты растёшь у бабушки рядом с портом. Семья живёт скромно.',
-    0,
-    320,
-  ],
-];
-const towns = ['Казань', 'Набережные Челны'],
-  tracks = [
-    [
-      'Продавец',
-      'Старший продавец',
-      'Управляющий',
-      'Директор сети',
-      'Владелец сети',
-    ],
-    [
-      'Стажёр студии',
-      'Звукотехник',
-      'Звукорежиссёр',
-      'Продюсер',
-      'Владелец студии',
-    ],
+const cities = {
+  Казань: ['study', 'Учёба и стажировки'],
+  'Набережные Челны': ['work', 'Производство и работа'],
+  Владивосток: ['hobby', 'Путешествия и увлечения'],
+  Екатеринбург: ['work', 'Промышленность и проекты'],
+  Томск: ['study', 'Университетская среда'],
+  Калининград: ['people', 'Общественные инициативы']
+};
+const labels = {health:'Здоровье', happiness:'Счастье', knowledge:'Знания', support:'Поддержка', load:'Нагрузка', skill:'Опыт', money:'Запас'};
+const focuses = {
+  balance:['Баланс','Отдых и привычные дела',{load:-1,happiness:1}],
+  study:['Учёба','Знания растут, нагрузка выше',{knowledge:3,load:1}],
+  work:['Работа','Опыт и запас за счёт свободного времени',{skill:1,money:1,load:1,support:-1}],
+  people:['Близкие','Поддержка и совместные дела',{support:3,happiness:1}],
+  health:['Здоровье','Восстановление и снижение нагрузки',{health:3,load:-2}],
+  hobby:['Увлечения','Больше радости и практики',{happiness:3,skill:1}]
+};
+const flagsRU = {friend:'Дружба',partner:'Партнёрство',child:'Родительство',car:'Машина',degree:'Диплом',job:'Работа',home:'Своё жильё',project:'Проект',lead:'Руководство',network:'Сеть мастерских'};
+const byId = Object.fromEntries(events.map(e=>[e.id,e]));
+const has = flag=>s.flags.includes(flag);
+function fresh(city,level,seed) {
+  return {city,level,seed,age:5,focus:'balance',flags:[],seen:[],queue:[],history:[],study:[],
+    stats:{health:85,happiness:70,knowledge:8,support:56,load:1,skill:0,money:3},plan:null,phase:'flow'};
+}
+function random(){
+  s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;
+  return s.seed/4294967296;
+}
+function note(title,text,changes=''){
+  s.history.unshift({age:s.age,title,text,changes});
+}
+function apply(action){
+  const changes=[];
+  for(const [key,value] of Object.entries(action.effect||{})){
+    const before=s.stats[key];
+    const max=key==='load'?10:key==='money'?Infinity:100;
+    s.stats[key]=Math.max(0,Math.min(max,before+value));
+    const delta=s.stats[key]-before;
+    if(delta) changes.push(labels[key]+' '+(delta>0?'+':'')+delta);
+  }
+  for(const flag of action.remove||[]){
+    if(has(flag)&&flagsRU[flag]) changes.push('− '+flagsRU[flag]);
+    s.flags=s.flags.filter(f=>f!==flag);
+  }
+  for(const flag of action.add||[]){
+    if(!has(flag)){
+      s.flags.push(flag);
+      if(flagsRU[flag]) changes.push('+ '+flagsRU[flag]);
+    }
+  }
+  if(action.schedule&&!s.seen.includes(action.schedule)&&!s.queue.some(x=>x.id===action.schedule)){
+    s.queue.push({id:action.schedule,due:s.age+1});
+    changes.push('Продолжение через год');
+  }
+  return changes.join(' · ');
+}
+function plans(){
+  const p=s.stats;
+  const ready=(condition,why)=>condition?'':why;
+  const list=[
+    ['club','Вступить в кружок',1,'Опыт и новые друзья',ready(!has('friend'),'Уже есть друг'),{add:['friend'],effect:{skill:2,support:5}}],
+    ['degree','Получить образование',4,'Диплом и знания',ready(s.age>=16&&p.knowledge>=20&&!has('degree'),'С 16 лет · знания 20 · без диплома'),{add:['degree'],effect:{knowledge:12}}],
+    ['job','Найти работу',1,'Стаж и запас каждый год',ready(s.age>=16&&!has('job'),'С 16 лет · без работы'),{add:['job'],effect:{skill:2}}],
+    ['project','Открыть мастерскую',2,'Можно развивать своё дело',ready(s.age>=18&&!has('project')&&p.skill>=5&&p.money>=3,'С 18 лет · опыт 5 · запас 3 · без проекта'),{add:['project'],effect:{money:-3,load:2}}],
+    ['lead','Возглавить команду',2,'Руководство и профессиональный опыт',ready(has('job')&&!has('lead')&&p.skill>=12&&(has('degree')||has('project')),'Работа · опыт 12 · диплом или проект · без руководящей роли'),{add:['lead'],effect:{skill:4,load:2}}],
+    ['network','Открыть сеть мастерских',3,'Расширить дело на другие регионы',ready(!has('network')&&has('lead')&&has('project')&&p.support>=60&&p.money>=8,'Руководство · проект · поддержка 60 · запас 8 · первая сеть'),{add:['network'],effect:{money:-8,happiness:10}}],
+    ['home','Купить жильё',2,'Собственный дом',ready(s.age>=18&&!has('home')&&p.money>=8,'С 18 лет · запас 8 · без жилья'),{add:['home'],effect:{money:-8,happiness:6}}],
+    ['car','Приобрести машину',1,'Личный транспорт',ready(s.age>=18&&!has('car')&&p.money>=4,'С 18 лет · запас 4 · без машины'),{add:['car'],effect:{money:-4}}],
+    ['meet','Знакомиться и встречаться',1,'По взаимному согласию начать отношения',ready(s.age>=18&&!has('partner')&&p.support>=40,'С 18 лет · поддержка 40 · без пары'),{add:['partner'],effect:{happiness:4}}],
+    ['child','Обсудить пополнение в семье',2,'При согласии обоих стать родителями',ready(s.age>=20&&has('partner')&&!has('child')&&p.load<=6,'С 20 лет · партнёр · нагрузка до 6 · первый ребёнок'),{add:['child'],effect:{load:2,support:4}}]
   ];
-let meta = { coins: 10, keys: {} },
-  durable = true;
-try {
-  meta = JSON.parse(localStorage.getItem('languagochi2')) || meta;
-} catch {
-  durable = false;
+  for(const city of Object.keys(cities)) if(city!==s.city) list.push(['move'+city,'Переехать · '+city,1,cities[city][1],ready(s.age>=18&&p.money>=2,'С 18 лет · запас 2'),{city,effect:{money:-2}}]);
+  return list;
 }
-function save() {
-  try {
-    localStorage.setItem('languagochi2', JSON.stringify(meta));
-  } catch {
-    durable = false;
+function year(){
+  s.age++;
+  const annual={...focuses[s.focus][2]};
+  if(has('job')) annual.money=(annual.money||0)+1;
+  if(s.age>55) annual.health=(annual.health||0)-1;
+  if(s.plan) annual.load=(annual.load||0)+1;
+  if(s.stats.load>=7){
+    annual.health=(annual.health||0)-3;
+    annual.happiness=(annual.happiness||0)-2;
+  }
+  const changes=apply({effect:annual});
+  if(changes) note(focuses[s.focus][0],s.stats.load>=7?'Высокая нагрузка. Выдели время на восстановление.':'',changes);
+  if(s.plan&&s.plan.due<=s.age){
+    const plan=plans().find(p=>p[0]===s.plan.id);
+    s.plan=null;
+    if(!plan||plan[4]) note('План остановлен',plan?.[4]||'Условия изменились.');
+    else {
+      const action=plan[5];
+      if(action.city) s.city=action.city;
+      note('План выполнен',plan[1],apply(action));
+    }
   }
 }
-let demoMode = false,
-  s,
-  mode,
-  o = pick(origins),
-  timer,
-  rev = 0,
-  scene,
-  first,
-  answer,
-  opened,
-  used,
-  actions = [],
-  expanded = false;
-
-
-// Значения английских реплик и подсказки внутри презентации
-const russianLesson = !!window.frameElement;
-const meanings = {
-  promise: ['Promise', '2', 'Will shows a decision or a promise.'],
-  maybe: ['Not sure', '2', 'Might means yes is possible, but not certain.'],
-  refusal: ['No', '2', 'Won’t means will not.'],
-  past: ['Finished', '0', 'It happened before now.'],
-  now: ['In progress', '1', 'It is happening now.'],
-  done: ['Result now', '01', 'It happened before. The result matters now.'],
-  can: ['Ability or offer', '1', 'Can shows what is possible.'],
-};
-const ruHints = {
-  'A vet is a doctor for animals.': 'Ветеринар — врач, который лечит животных.',
-  'Found is the past form of find.': 'Found — прошедшая форма глагола find.',
-  'Making is the -ing form of make.':
-    'Making — форма глагола make с окончанием -ing.',
-  'Might means maybe, not a promise.':
-    'Might означает возможность, а не обещание.',
-  'Have plus kept tells about a result now.':
-    'Have + kept показывает результат, важный сейчас.',
-  'Can shows that you are able to do something.':
-    'Can показывает, что вы можете что-то сделать.',
-  'Returning is happening now.':
-    'Returning показывает действие, которое происходит сейчас.',
-  'Shared is the past form of share.':
-    'Shared — прошедшая форма глагола share.',
-  'Hide means put something where it is hard to see.':
-    'Hide означает спрятать что-то так, чтобы это было трудно заметить.',
-  'Might shows that something is possible.':
-    'Might показывает, что что-то возможно.',
-  'Have saved means the letter is still here.':
-    'Have saved показывает, что письмо сохранилось и всё ещё у вас.',
-  'Bring means take something to a place.':
-    'Bring означает принести что-то в определённое место.',
-  'Send means make a letter go to someone.':
-    'Send означает отправить письмо кому-то.',
-  'Following means going after a path or person.':
-    'Following означает идти по маршруту или за человеком.',
-  'Returned is the past form of return.':
-    'Returned — прошедшая форма глагола return.',
-  'Still means something is true now and was true before.':
-    'Still означает, что состояние началось раньше и продолжается сейчас.',
-  'Set up means get something ready to use.':
-    'Set up означает подготовить что-то к использованию.',
-};
-const ruRules = {
-  'Use will + verb. No to or -s.':
-    'После will используйте глагол без to и окончания -s.',
-  'Use the past form for a finished action.':
-    'Для завершённого действия используйте прошедшую форму глагола.',
-  'Use am + a verb ending in -ing.':
-    'Для действия, которое происходит сейчас, используйте am + глагол с окончанием -ing.',
-  'Use might + verb without to.': 'После might используйте глагол без to.',
-  'Use have + the past participle.':
-    'После have используйте третью форму глагола.',
-  'Use can + verb without to.': 'После can используйте глагол без to.',
-  'Use returned for a finished action.':
-    'Для завершённого действия используйте returned.',
-  'Use am + a verb ending in -ing.':
-    'Для действия, которое происходит сейчас, используйте am + глагол с окончанием -ing.',
-};
-function localizedHint(value) {
-  return ruHints[value] || value;
-}
-function localizedRule(value) {
-  return ruRules[value] || value;
-}
-
-if (russianLesson) {
-  Object.assign(meanings, {
-    promise: ['Обещание', '2', 'Will показывает решение или обещание.'],
-    maybe: [
-      'Неуверенность',
-      '2',
-      'Might показывает, что это возможно, но вы пока не уверены.',
-    ],
-    refusal: ['Отказ', '2', 'Won’t означает, что вы этого не сделаете.'],
-    past: ['Завершённое действие', '0', 'Это произошло до настоящего момента.'],
-    now: ['Действие сейчас', '1', 'Это происходит сейчас.'],
-    done: [
-      'Результат сейчас',
-      '01',
-      'Действие произошло раньше, но важен его результат сейчас.',
-    ],
-    can: [
-      'Возможность или предложение',
-      '1',
-      'Can показывает, что это возможно.',
-    ],
-  });
-  Object.assign(events[0], {
-    context:
-      'На школьной ярмарке Айдар боится выступать один и зовёт тебя спеть с ним сегодня вечером.',
-    hint: 'Первый вариант звучит уверенно, а второй показывает, что ты ещё не решил.',
-    rule: 'После will используется глагол без to и окончания -s.',
-    compare:
-      '<div lang="en"><b>I will sing with you tonight, no problem.</b></div><div>Ты подтверждаешь, что выступишь с Айдаром.</div><div lang="en" style="margin-top:8px"><b>I might have some time tonight, but I’m not sure.</b></div><div>Ты пока не обещаешь выступить, и Айдар может позвать кого-то ещё.</div>',
-    help: 'Если ты соглашаешься, Айдар рассчитывает на тебя. Если ты ещё не решил, он может позвать Тимура.',
-    rule: 'После модального глагола ставь глагол в начальной форме без частицы <span lang="en">to</span>.',
-  });
-  events[0].choices[0][3] = 'Давай!';
-  events[0].choices[1][3] = 'Тогда спрошу ещё у Тимура.';
-  events[0].choices[2][3] = events[0].choices[0][3];
-  meanings.promise = [
-    'Решение или обещание',
-    '2',
-    'Ты говоришь, что выступишь вместе с Айдаром.',
-  ];
-  meanings.maybe = [
-    'Неуверенность',
-    '2',
-    'Ты допускаешь, что выступишь, но пока не обещаешь.',
-  ];
-}
-
-const tenseLabels = {
-  past: 'Прошедшее простое',
-  now: 'Настоящее длительное',
-  habit: 'Настоящее простое',
-  arranged: 'Договорённость на будущее',
-  done: 'Настоящее совершённое',
-};
-Object.assign(meanings, {
-  habit: ['Привычка', '1', 'Действие повторяется регулярно.'],
-  arranged: ['Договорённость', '2', 'План уже согласован.'],
-  quantity: ['Количество', '1', 'Milk — неисчисляемое слово.'],
-  question: ['Вопрос', '1', 'С you вопрос начинается с Do you.'],
-  obligation: [
-    'Обязанность',
-    '2',
-    'Have to означает, что присутствие обязательно.',
-  ],
-});
-
-
-// Общий интерфейс · кнопки, статус героя и лента событий
-function btn(text, code, cls = '', off = false) {
-  return (
-    '<button class="' +
-    cls +
-    '" ' +
-    (off ? 'disabled' : '') +
-    ' onclick="if(rev===' +
-    rev +
-    '){' +
-    code +
-    '}">' +
-    text +
-    '</button>'
-  );
-}
-function balance() {
-  wallet.innerHTML =
-    '<span class="pill" title="Звёзды для подсказок">★ ' +
-    meta.coins +
-    '</span>';
-}
-function person(n, t, c) {
-  return (
-    '<div class="person"><span class="avatar">' +
-    n[0] +
-    '</span><div><b>' +
-    n +
-    ' · ' +
-    t +
-    '</b><br><small>' +
-    c +
-    '</small></div></div>'
-  );
-}
-function resultCard(entry) {
-  return (
-    '<div class="choice-result"><small>' +
-    entry.age +
-    ' лет · ' +
-    entry.kind +
-    '</small><div class="quote" lang="en">' +
-    entry.title +
-    '</div>' +
-    entry.text +
-    '</div>'
-  );
-}
-function draw() {
-  rev++;
-  balance();
-  let left =
-    '<aside class="' +
-    (expanded ? 'open' : '') +
-    '"><div class="row"><h2>' +
-    s.name +
-    '</h2><b>' +
-    s.age +
-    ' лет</b></div>' +
-    art(s.city) +
-    '<div class="row"><b>' +
-    job() +
-    '</b><b>' +
-    s.money +
-    ' ◈</b>' +
-    btn('Статус', 'expanded=!expanded;draw()', 'mobile') +
-    '</div><div class="compact">' +
-    towns[s.city] +
-    ' · ' +
-    s.edu +
-    '<hr>Карьера　' +
-    s.rank +
-    ' / 5<div class="meter"><div style="width:' +
-    s.rank * 20 +
-    '%"></div></div>Здоровье　' +
-    ['', 'Слабое', 'Среднее', 'Хорошее'][s.hp] +
-    '<div class="meter"><div style="width:' +
-    s.hp * 33 +
-    '%"></div></div><div class="row">Доход в год <b>' +
-    (pay() ? '+' + pay() : '0') +
-    '</b></div><div class="row">Расходы <b>' +
-    (cost() ? '−' + cost() : '0') +
-    '</b></div><hr>' +
-    (s.age < 18
-      ? 'Живёт с родителями'
-      : s.home === s.city
-        ? 'Своя квартира'
-        : 'Платит ренту · ' + (s.city ? 300 : 150) + ' ◈ в год') +
-    (s.home >= 0 && s.home !== s.city
-      ? '<br>Квартира · ' + towns[s.home]
-      : '') +
-    (s.guitar ? '<br>Гитара' : '') +
-    '</div></aside>';
-  let right =
-    '<aside><small>ОКРУЖЕНИЕ</small>' +
-    (!s.lee
-      ? '<p>Семья · ' + towns[o[2]] + '</p>'
-      : person(
-          'Айдар',
-          s.age,
-          s.lee + ' · ' + (s.leeJob || (s.age < 18 ? 'Школа' : 'Музыкант')),
-        )) +
-    (s.neighbors ? '<p>Знакомые соседи · сад во дворе</p>' : '') +
-    Object.entries(s.relationships)
-      .map(([name, value]) =>
-        person(
-          name,
-          'Знакомая',
-          value > 0
-            ? 'Тёплые отношения'
-            : value < 0
-              ? 'Отношения напряжены'
-              : 'Обычные отношения',
-        ),
-      )
-      .join('') +
-    (s.partner || s.friend
-      ? person(
-          'Аня',
-          s.age + 1,
-          s.partner === 2 ? 'В браке' : s.partner ? 'Вместе' : 'Подруга',
-        )
-      : '') +
-    (s.child
-      ? person(
-          'Алия',
-          s.age - 32,
-          s.age < 38
-            ? 'Дочь'
-            : s.age < 50
-              ? 'Школьница'
-              : s.age < 56
-                ? 'Студентка'
-                : 'Режиссёр',
-        )
-      : '') +
-    '<div class="compact"><hr><small>◈ Деньги персонажа<br>★ Звёзды для подсказок<br>+1 за этап жизни и первое самостоятельное повторение после помощи</small></div></aside>';
-  let main =
-    mode === 'end'
-      ? summary()
-      : mode === 'result'
-        ? resultCard(s.log.at(-1))
-        : mode === 'scene'
-          ? exercise()
-          : mode === 'decision'
-            ? '<small>' +
-              s.age +
-              ' лет · Решение</small><h2>' +
-              scene.title +
-              '</h2><p>' +
-              scene.body +
-              '</p>' +
-              actions
-                .map(([en, ru, c], i) =>
-                  btn(
-                    en +
-                      '<small>' +
-                      ru +
-                      (c
-                        ? ' · ' +
-                          (c > 0 ? '−' : '+') +
-                          Math.abs(c) +
-                          ' ◈ → ' +
-                          (s.money - c) +
-                          ' ◈'
-                        : '') +
-                      (c > s.money ? ' · не хватает ' + (c - s.money) : '') +
-                      '</small>',
-                    'buy(' + i + ')',
-                    'choice',
-                    c > s.money,
-                  ),
-                )
-                .join('')
-            : '<div class="row"><b>●　Жизнь идёт</b>' +
-              (russianLesson
-                ? ''
-                : '<small>' + (2004 + s.age) + ' г.</small>') +
-              '</div>';
-  if (demoMode) {
-    root.innerHTML =
-      '<div class="layout"><article><div class="entry">' +
-      main +
-      '</div></article></div>';
-    return;
+function nextEvent(){
+  const pending=s.queue.find(x=>x.due<=s.age);
+  if(pending){
+    s.queue=s.queue.filter(x=>x!==pending);
+    return byId[pending.id];
   }
-  renderTimeline(left, main, right);
+  const pool=events.filter(e=>!e.scheduled&&!s.seen.includes(e.id)&&s.age>=e.age[0]&&s.age<=e.age[1]&&(e.requires||[]).every(has));
+  const weights=pool.map(e=>(e.topic===s.focus?3:1)*(e.topic===cities[s.city][0]?1.7:1)*(e.requires?.length?5:1));
+  let roll=random()*weights.reduce((a,b)=>a+b,0);
+  return pool.find((_,i)=>(roll-=weights[i])<0);
 }
-
-// Keep the same scroll container and history while the player builds an answer.
-function renderTimeline(left, main, right) {
-  let timeline = root.querySelector('.timeline');
-  if (!timeline) {
-    root.innerHTML =
-      '<div class="layout">' +
-      left +
-      '<article class="timeline" tabindex="0" aria-label="События жизни">' +
-      '<div class="feed"></div><div class="entry"></div></article>' +
-      right +
-      '</div>';
-    timeline = root.querySelector('.timeline');
-  } else if (
-    timeline.dataset.mode !== mode ||
-    timeline.dataset.age !== String(s.age)
-  ) {
-    timeline.previousElementSibling.outerHTML = left;
-    timeline.nextElementSibling.outerHTML = right;
-  }
-  timeline.dataset.age = s.age;
-
-  const history = timeline.querySelector('.feed');
-  const current = timeline.querySelector('.entry');
-  const count = s.log.length - Number(mode === 'result');
-  const changed =
-    timeline.dataset.mode !== mode || count !== history.childElementCount;
-  for (const item of s.log.slice(history.childElementCount, count)) {
-    history.insertAdjacentHTML(
-      'beforeend',
-      '<div class="note"><small>' +
-        item.age +
-        ' лет · ' +
-        item.kind +
-        '</small><b>' +
-        item.title +
-        '</b>' +
-        item.text +
-        '</div>',
-    );
-  }
-  timeline.dataset.mode = mode;
-  const previousHint = current.querySelector('.tip')?.innerHTML;
-  const previousHeight = current.offsetHeight;
-  current.innerHTML = main;
-  // A shorter result must not pull the whole history down on submit.
-  current.style.minHeight = mode === 'result' ? previousHeight + 'px' : '';
-  if (changed) {
-    current.animate?.(
-      [
-        { opacity: 0.4, transform: 'translateY(6px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      {
-        duration: window.matchMedia?.('(prefers-reduced-motion: reduce)')
-          .matches
-          ? 0
-          : 240,
-      },
-    );
-  }
-  // Reveal just the new entry. Long entries start at the question.
-  const bottom = timeline.scrollHeight - timeline.clientHeight;
-  const hint = current.querySelector('.tip');
-  const revealHint =
-    mode === 'scene' && hint && previousHint !== hint.innerHTML;
-  const target = revealHint ? bottom : Math.min(bottom, current.offsetTop - 12);
-  if (changed || timeline.scrollTop < target) {
-    timeline.scrollTo?.({ top: Math.max(0, target), behavior: 'auto' });
-  }
-}
-
-
-// Стартовый экран · выбор героя и начало партии
-function start() {
-  clearTimeout(timer);
-  rev++;
-  mode = 'start';
-  balance();
-  root.innerHTML =
-    '<div class="hero"><section><small>LANGUAGOCHI　 /　 ENGLISH</small><h1>Одна жизнь. Твой выбор.</h1><p>От школьной сцены до собственного дела. Знакомься, строй карьеру и решай, что сказать близким на английском.</p></section>' +
-    art(o[2]) +
-    '</div><div class="start"><div class="box"><small>2004　·　' +
-    towns[o[2]] +
-    '</small><h2>Начало истории</h2><p>' +
-    o[1] +
-    '</p>Накопления семьи на твоё будущее · ' +
-    o[3] +
-    ' ◈</div><div class="box"><label>Имя героя<input id="name" maxlength="24" value="' +
-    o[0] +
-    '"></label><div class="actions">' +
-    btn('Начать жизнь →', 'begin()', 'primary') +
-    btn('Другая судьба', 'o=pick(origins.filter(x=>x!==o));start()') +
-    '</div><small>Лента идёт сама. На выбор времени сколько угодно. Звёзды ★ открывают сравнения' +
-    (durable ? ' навсегда в этом браузере.' : ' до закрытия страницы.') +
-    '</small></div></div>';
-  window.scrollTo(0, 0);
-}
-
-
-// Ход времени, жизненные события, бюджет, семья и карьера
-function begin() {
-  s = {
-    name: escapeText(document.querySelector('#name').value.trim() || o[0]),
-    age: 0,
-    level: 'A2–B1',
-    city: o[2],
-    money: o[3],
-    home: -1,
-    edu: 'До школы',
-    track: 0,
-    rank: 0,
-    hp: 3,
-    partner: 0,
-    child: 0,
-    lee: '',
-    log: [],
-    study: [],
-    seen: {},
-    relationships: {},
-    death:
-      Math.random() < 0.08
-        ? pick([39, 57, 69])
-        : 80 + Math.floor(Math.random() * 14),
-  };
-  expanded = false;
-  note('Рождение', o[1]);
-  run();
-}
-function note(title, text = '', kind = 'Жизнь') {
-  s.log.push({ age: s.age, title, text, kind });
-}
-function job() {
-  return s.age >= 65
-    ? 'На пенсии'
-    : s.rank
-      ? tracks[s.track][s.rank - 1]
-      : 'Ищет работу';
-}
-function pay() {
-  return s.age >= 65
-    ? 910
-    : s.rank
-      ? [0, 800, 1020, 1280, 1610, 2100][s.rank] + s.track * 60
-      : s.edu === 'Колледж'
-        ? 460
-        : 0;
-}
-function cost() {
-  return s.age < 18
-    ? 0
-    : 300 +
-        (s.home === s.city ? 60 : s.city ? 300 : 150) +
-        (s.home >= 0 && s.home !== s.city ? 60 : 0) +
-        (s.child && s.age - s.child < 18 ? 150 : 0);
-}
-function run() {
-  mode = 'flow';
-  draw();
-  clearTimeout(timer);
-  timer = setTimeout(tick, 2500);
-}
-function reward() {
-  meta.coins++;
-  save();
-}
-function tick() {
-  if (mode !== 'flow') return;
-  while (true) {
-    let delta = pay() - cost();
-    if (s.money + delta < 0)
-      return ask(
-        'Расходы на год',
-        'Не хватает ' + (-delta - s.money) + ' ◈. Как покрыть расходы?',
-        [
-          [
-            'I’ll work this weekend.',
-            'Разовая работа · +300 ◈',
-            -300,
-            () => {},
-          ],
-          ['I’ll ask for help.', 'Семейная помощь · +200 ◈', -200, () => {}],
-        ],
-      );
-    s.money += delta;
-    s.age++;
-    let y = s.age;
-    if (y >= s.death) {
-      note(
-        y < 80 ? 'Внезапная болезнь' : 'Жизнь завершилась',
-        '2004 — ' + (2004 + y),
-      );
-      mode = 'end';
-      draw();
-      return;
-    }
-    if ([18, 30, 45, 65].includes(y)) reward();
-    if (y === 6) {
-      s.edu = 'Школа';
-      note(
-        'Первый звонок',
-        pick([
-          'На стене объявление о наборе в хор.',
-          'В классе пахнет мелом. У окна сидит Айдар.',
-        ]),
-      );
-      break;
-    }
-    if (y === 18) {
-      s.edu = 'Закончил школу';
-      return ask(
-        'После школы',
-        'Колледж откроет карьеру в студии. Магазин даст доход уже сейчас.',
-        [
-          [
-            'I’ll work in a shop.',
-            'Продавец · 800 ◈ в год',
-            0,
-            () => {
-              s.rank = 1;
-            },
-          ],
-          [
-            'I’ll go to college.',
-            'Колледж · 3 года · стипендия 460 ◈ в год',
-            250,
-            () => {
-              s.track = 1;
-              s.edu = 'Колледж';
-            },
-          ],
-        ],
-      );
-    }
-    if (y === 21 && s.track) {
-      s.edu = 'Диплом техника';
-      s.rank = 1;
-      note(
-        'Выпуск из колледжа',
-        'Начинается стажировка в студии. Доход 860 ◈ в год.',
-        'Карьера',
-      );
-      break;
-    }
-    if (y === 32 && s.baby) {
-      s.child = 32;
-      note('В семье появилась Алия', 'Теперь вас трое.', 'Семья');
-    }
-    if (y === 50 && s.child) {
-      note(
-        'Алия поступила в колледж',
-        'Она переезжает в общежитие и получает стипендию.',
-        'Семья',
-      );
-    }
-    if ([24, 32, 41, 50, 58].includes(y) && s.rank > 0 && s.rank < 5) {
-      let next = tracks[s.track][s.rank],
-        tasks = s.track
-          ? [
-              'вести запись концерта',
-              s.boat
-                ? 'записать звуки воды для фильма о маршруте волонтёров'
-                : 'отвечать за звук фильма',
-              'собрать команду для альбома',
-              'выкупить студию',
-            ]
-          : [
-              'обучать новичков',
-              'возглавить магазин',
-              'открыть три филиала',
-              'выкупить сеть',
-            ];
-      return ask(
-        'Новая ступень',
-        (y === 32 && s.child
-          ? 'В семье появилась Алия. '
-          : y === 50 && s.child
-            ? 'Алия поступила в колледж. '
-            : '') +
-          'Тебе предлагают ' +
-          tasks[s.rank - 1] +
-          '. Следующая должность — ' +
-          next +
-          '.',
-        [
-          [
-            s.rank === 4 ? 'I’ll buy the business.' : 'I’ll take the job.',
-            next +
-              ' · ' +
-              ([0, 800, 1020, 1280, 1610, 2100][s.rank + 1] + 60 * s.track) +
-              ' ◈ в год',
-            s.rank === 4 ? 4500 : 0,
-            () => {
-              s.rank++;
-              s.peak = job();
-            },
-          ],
-          [
-            'I’ll keep my current job.',
-            'Больше времени на отдых · здоровье +1',
-            0,
-            () => (s.hp = Math.min(3, s.hp + 1)),
-          ],
-        ],
-      );
-    }
-    if (y === 15) {
-      note(
-        'Школьный вечер',
-        s.lee === 'Друг'
-          ? 'Айдар записал ваш дуэт в программу концерта. За выступление ты получаешь 150 ◈.'
-          : 'Айдар и Тимур выступают вместе. Ты фотографируешь концерт.',
-        'Близкие',
-      );
-      if (s.lee === 'Друг') s.money += 150;
-      break;
-    }
-    if (y === 25)
-      return ask(
-        'После прогулки',
-        'Аня предлагает встречаться. Вы разговорились на дне рождения Айдара.',
-        [
-          [
-            'I’d like to see you again.',
-            'Начать отношения',
-            0,
-            () => (s.partner = 1),
-          ],
-          [
-            'Let’s stay friends.',
-            'Остаться друзьями',
-            0,
-            () => (s.friend = true),
-          ],
-        ],
-      );
-    if (y === 28 && s.partner)
-      return ask(
-        'Предложение',
-        'Аня протягивает кольцо. На берегу собрались друзья.',
-        [
-          ['Yes, I’ll marry you.', 'Свадьба', 0, () => (s.partner = 2)],
-          ['I’m not ready yet.', 'Продолжить встречаться', 0, () => {}],
-        ],
-      );
-    if (y === 31 && s.partner)
-      return ask(
-        'Семья',
-        'Вы с Аней обсуждаете, готовы ли стать родителями.',
-        [
-          [
-            'Let’s have a child.',
-            'Через год в семье появится ребёнок · расходы +150 ◈ в год',
-            0,
-            () => (s.baby = true),
-          ],
-          ['I’m not ready for this', 'Оставить всё как есть', 0, () => {}],
-        ],
-      );
-    if (y === 38 && s.child) {
-      note(
-        'Алия идёт в школу',
-        'Аня бережно складывает фотографии в альбом.',
-        'Семья',
-      );
-      break;
-    }
-    if (y === 51 && s.child)
-      return ask(
-        'Первый проект Алии',
-        'Алия собирает короткометражный фильм. Чем помочь?',
-        [
-          [
-            'I can pay for a camera.',
-            'Камера для Алии',
-            500,
-            () => (s.camera = true),
-          ],
-          [
-            'I can help you write.',
-            'По вечерам вы вместе пишете сценарий',
-            0,
-            () => (s.writer = true),
-          ],
-        ],
-      );
-    if (y === 56 && s.child) {
-      note(
-        'Премьера фильма Алии',
-        s.camera
-          ? 'Алия сняла фильм на подаренную камеру.'
-          : 'В титрах твоё имя рядом с именем Алии.',
-        'Семья',
-      );
-      break;
-    }
-    if ([23, 35, 47, 60].includes(y)) return finance();
-    if (y === 65) {
-      note(
-        'Выход на пенсию',
-        'Последняя должность — ' +
-          (s.rank ? tracks[s.track][s.rank - 1] : 'без должности') +
-          '. Пенсия 910 ◈ в год.',
-        'Карьера',
-      );
-      break;
-    }
-    if (y === 33 || y === 62) {
-      s.leeJob = y === 33 ? 'Учитель музыки' : 'Руководитель хора';
-      note(
-        'Вести от Айдара',
-        y === 33
-          ? 'Айдар теперь преподаёт музыку в школе.'
-          : 'Айдар собирает городской хор и зовёт старых знакомых.',
-        'Близкие',
-      );
-      break;
-    }
-    if (y === 43 && s.art) {
-      s.money += 320;
-      note(
-        'Выставка',
-        'На выставке появилась именно та копия рисунка, которую ты передал кружку. Твоя доля от продажи копий — 320 ◈.',
-        'Близкие',
-      );
-      break;
-    }
-    if (y === 70) {
-      note(
-        'Встреча на ярмарке',
-        s.lee === 'Друг'
-          ? 'Айдар помнит ваш первый дуэт. Вы снова выходите на сцену.'
-          : 'Айдар показывает старую фотографию школьной ярмарки.',
-        'Близкие',
-      );
-      break;
-    }
-    if (s.boat && y === 39) {
-      note(
-        'Встреча у пристани',
-        'С волонтёрами, с которыми ты познакомился после поездки по ручью, вы выпускаете карту безопасных маршрутов.',
-      );
-      break;
-    }
-    let pool = events.filter((e) => e.age === y);
-    if (pool.length) {
-      scene = pick(pool);
-      first = null;
-      answer = -1;
-      opened = '';
-      used = false;
-      mode = 'scene';
-      draw();
-      return;
-    }
-    if ([10, 13, 19, 27, 34, 39, 46, 54, 59, 66, 73, 78, 84, 89].includes(y)) {
-      let e = pick(ambient.filter((a) => !s.seen[a[0]]));
-      s.seen[e[0]] = 1;
-      if (e[0] === 'Субботник') {
-        return ask(e[0], e[1] + ' Они зовут тебя помочь с поливом.', [
-          [
-            'I’ll help in the garden.',
-            'Познакомиться с соседями · здоровье +1',
-            0,
-            () => {
-              s.neighbors = true;
-              s.hp = Math.min(3, s.hp + 1);
-            },
-          ],
-          ['I can’t help today.', 'Пойти по своим делам', 0, () => {}],
-        ]);
+function advance(){
+  if(s.age>=85&&!s.queue.length){s.phase='end';return}
+  year();
+  const e=nextEvent();
+  if(!e) return;
+  s.seen.push(e.id);
+  if(!e.choices){note(e.title,e.story+' '+e.result,apply(e));return}
+  s.current=e.id;
+  s.phase='choice';
+  s.help=false;
+  s.prefix=null;
+  s.options=e.choices.map((c,i)=>({i,text:c.label||(s.level==='a'?c.a:c.b)}));
+  if(e.blocks&&s.level==='a'){
+    const race=e.id==='sch3';
+    s.options=[];
+    for(const [i,c] of e.choices.entries()){
+      const subject=race?(i?'You':'I'):'I';
+      const tail=race?'run first.':c.a.slice(7);
+      for(const error of [false,true]){
+        const prefix=subject+(race?' will':error?' wants':' want');
+        const suffix=(race&&error?'to ':'')+tail;
+        s.options.push({i,prefix,suffix,error,text:prefix+' '+suffix});
       }
-      s.money += e[2];
-      s.hp = Math.max(1, Math.min(3, s.hp + e[3]));
-      note(e[0], e[1] + (e[2] ? ' +' + e[2] + ' ◈' : ''));
-      if (s.hp === 1 && y > 35 && Math.random() < 0.18) s.death = y + 1;
-      break;
     }
+  }else if(s.level==='a') e.choices.forEach((c,i)=>{if(c.error)s.options.push({i,text:c.error,error:true})});
+  for(let i=s.options.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [s.options[i],s.options[j]]=[s.options[j],s.options[i]];
   }
-  run();
 }
-const ambient = [
-  ['Субботник', 'Соседи разбили сад во дворе.', 0, 0],
-  ['Снимок недели', 'Газета купила твой снимок заката.', 120, 0],
-  ['Зимняя простуда', 'Несколько дней пришлось провести дома.', 0, -1],
-  ['Гости издалека', 'Бабушка прислала открытку с деньгами.', 80, 0],
-  ['Турнир', 'Твоя команда выиграла городской кубок.', 90, 1],
-  ['Уличный концерт', 'Вы с Айдаром танцевали под дождём.', 0, 0],
-  ['Долгая дорога', 'После ночного поезда трудно восстановить силы.', 0, -1],
-  ['Новая набережная', 'Теперь ты чаще гуляешь по утрам.', 0, 1],
-  ['Летняя жара', 'Несколько ночей почти без сна.', 0, -1],
-  [
-    'Объявление в газете',
-    'Нашлась пропавшая собака. Хозяин дал награду.',
-    140,
-    0,
-  ],
-  ['Фестиваль', 'Весь город запустил бумажные фонарики.', 0, 0],
-  ['Шахматы в парке', 'Победа в турнире принесла небольшой приз.', 100, 0],
-  ['Переутомление', 'Нужен отдых после насыщенного месяца.', 0, -1],
-  ['Прогулка по лесу', 'На знакомой тропе выросли сосны.', 0, 1],
-  ['Старый фотоаппарат', 'Внутри осталась плёнка со снимками моря.', 0, 0],
-  ['Почта', 'Из соседнего города пришла посылка с книгами.', 0, 0],
-  ['Городской праздник', 'Соседи устроили ужин на крыше.', 0, 0],
-  ['Плавание', 'Наконец получилось переплыть весь бассейн.', 0, 1],
-];
-function finance() {
-  let d = 1 - s.city,
-    list = [
-      [
-        'I’ll move to another town.',
-        towns[d] +
-          ' · ' +
-          (d === s.home
-            ? 'своя квартира'
-            : 'аренда ' + (d ? 300 : 150) + ' ◈ в год'),
-        450,
-        () => (s.city = d),
-      ],
-    ];
-  if (s.home < 0)
-    list.push([
-      'I’ll buy a flat.',
-      'Своё жильё · содержание 60 ◈ в год',
-      s.city ? 3300 : 2100,
-      () => (s.home = s.city),
-    ]);
-  else
-    list.push([
-      'I’ll sell my flat.',
-      'Продажа · ' + towns[s.home],
-      s.home ? -3000 : -1900,
-      () => (s.home = -1),
-    ]);
-  if (!s.guitar)
-    list.push([
-      'I’ll buy a guitar.',
-      'Гитара для домашних концертов',
-      200,
-      () => (s.guitar = true),
-    ]);
-  else
-    list.push([
-      'I’ll play a live show.',
-      'Выступление с гитарой',
-      -300,
-      () => (s.shows = (s.shows || 0) + 1),
-    ]);
-  list.push(
-    [
-      'I’ll take a holiday.',
-      'Отдохнуть у моря · здоровье +1',
-      350,
-      () => (s.hp = Math.min(3, s.hp + 1)),
-    ],
-    ['I’ll save my money.', 'Сохранить накопления', 0, () => {}],
-  );
-  ask(
-    'Личные планы',
-    'В накоплениях ' + s.money + ' ◈. Что для тебя сейчас важнее?',
-    list,
-  );
-}
-function ask(title, body, list) {
-  mode = 'decision';
-  actions = list;
-  scene = { title, body };
-  draw();
-}
-function buy(i) {
-  let a = actions[i];
-  if (mode !== 'decision' || !a || a[2] > s.money) return;
-  s.money -= a[2];
-  a[3]();
-  note(a[0], '<div>' + a[1] + ' · ' + s.money + ' ◈</div>', scene.title);
-  showResult();
+function answer(index){
+  if(s.phase!=='choice')return;
+  const e=byId[s.current], opt=s.options[index], c=e.choices[opt.i];
+  const changes=apply(c);
+  s.feedback={text:opt.text,correct:opt.error?c.a:'',result:c.result,changes};
+  if(c.a)s.study.push({event:e.id,choice:c.id,target:e.target,help:s.help,...s.feedback});
+  note(e.title,opt.text+' → '+c.result,changes);
+  s.phase='result';
 }
 
-function showResult() {
-  mode = 'result';
-  draw();
+const root=document.querySelector('#root'), storageKey='languagochi.standard.1';
+let s, timer, panel='', paused=false, saved=true;
+try{s=JSON.parse(localStorage.getItem(storageKey))}catch{saved=false}
+function save(){
+  try{localStorage.setItem(storageKey,JSON.stringify(s))}catch{saved=false}
+}
+function button(text,action,style=''){
+  return '<button class="'+style+'" onclick="'+action+'">'+text+'</button>';
+}
+function startPage(){
+  return `<div class="start"><section class="hero"><div><p>Современная Россия</p><h1>Как сложится<br>твоя жизнь?</h1>
+  <p>Выбирай, чему уделять время, строй планы и договаривайся с людьми на английском.</p></div>${art()}</section>
+  <section><div class="row"><label>Родной город<select id="city">${Object.keys(cities).map(c=>'<option>'+c+'</option>').join('')}</select></label>
+  <label>Английский<select id="level"><option value="a">A1–A2</option><option value="b">B1–B2</option></select></label></div>
+  <div class="stack">${button('Начать жизнь →','begin()','primary')}</div>
+  <small>Год проходит автоматически. Во время выбора и планирования время остановится.</small></section></div>`;
+}
+function begin(){
+  s=fresh(document.querySelector('#city').value,document.querySelector('#level').value,Date.now()>>>0);
+  note('Детство',s.city+' · Тебе пять лет. Впереди первый школьный год.');
+  paused=false;panel='';render();
+}
+function reset(){
+  if(confirm('Начать новую жизнь? Текущая история будет заменена.')){s=null;panel='';render()}
+}
+function toggle(name){panel=panel===name?'':name;render()}
+function focusOn(key){s.focus=key;panel='';render()}
+function planAt(index){
+  if(index<0){note('План отменён',s.plan.name);s.plan=null}
+  else{
+    const [id,name,duration,,reason]=plans()[index];
+    if(reason||s.plan)return;
+    s.plan={id,name,due:s.age+duration};
+    note('Новый план',name+' · срок к возрасту '+s.plan.due);
+  }
+  panel='';render();
+}
+function management(){
+  if(panel==='focus')return '<h2>Фокус года</h2><div class="stack">'+Object.entries(focuses).filter(([k])=>k!=='work'||s.age>=16).map(([k,v])=>button(v[0]+'<small>'+v[1]+'</small>',"focusOn('"+k+"')",s.focus===k?'gold':'')).join('')+'</div>';
+  if(panel==='plans')return '<h2>Планы</h2>'+(s.plan?'<p>'+s.plan.name+' · до '+s.plan.due+' лет</p>'+button('Отменить план','planAt(-1)'):'<p>Один активный план добавляет единицу нагрузки за год.</p><div class="stack">'+plans().map((p,i)=>'<button '+(p[4]||s.age+p[2]>85?'disabled':'')+' onclick="planAt('+i+')">'+p[1]+' · '+p[2]+' г.<small>'+(s.age+p[2]>85?'За пределами партии':p[4]||p[3])+'</small></button>').join('')+'</div>');
+}
+function scene(){
+  const e=byId[s.current];
+  if(s.phase==='end')return '<h2>Твоя история</h2><p>Событий за жизнь — '+s.seen.length+'. Диалогов — '+s.study.length+'. Исправлений — '+s.study.filter(x=>x.correct).length+'.</p>'+button('Новая жизнь','reset()','gold');
+  if(s.phase==='flow')return '<h2>'+s.city+' · '+s.age+' лет</h2><div class="row">'+button(paused?'Продолжить':'Пауза','paused=!paused;render()','primary')+button('Следующий год →','advance();render()')+'</div>';
+  let html='<small>'+s.age+' лет · '+s.city+'</small><h2>'+e.title+'</h2><p>'+e.story+'</p>';
+  if(s.phase==='choice'){
+    if(s.options[0].prefix){
+      const starts=[...new Set(s.options.map(o=>o.prefix))];
+      html+='<small>Собери ответ</small><div class="stack">'+starts.map((prefix,i)=>button(prefix,'s.prefix='+i+';render()',s.prefix===i?'gold':'')).join('')+'</div>';
+      if(s.prefix!==null)html+='<div class="stack">'+s.options.map((o,i)=>o.prefix===starts[s.prefix]?button(o.suffix,'answer('+i+');render()'):'').join('')+'</div>';
+    }else{
+      html+='<div class="stack">'+s.options.map((o,i)=>button(o.text,'answer('+i+');render()')).join('')+'</div>';
+    }
+    if(e.hint)html+=s.help?'<div class="tip">'+e.hint+'</div>':button('Подсказка','s.help=true;render()');
+  }else{
+    const f=s.feedback;
+    html+='<div class="reply">'+f.text+'</div><p>'+f.result+'</p><p class="muted">'+f.changes+'</p>';
+    if(f.correct)html+='<div class="tip">Try this instead<br><b>'+f.correct+'</b></div>';
+    if(e.rule)html+='<p>'+e.rule+'</p>';
+    html+=button('Дальше →',"s.phase='flow';render()",'gold');
+  }
+  return html;
+}
+function statusCard(){
+  return '<aside><div class="row"><h3>Состояние</h3><b>'+s.age+' лет</b></div>'+
+    Object.keys(labels).slice(0,4).map(k=>'<div class="row">'+labels[k]+'<b>'+s.stats[k]+'</b></div><progress max="100" value="'+s.stats[k]+'"></progress>').join('')+
+    '<p>Запас '+s.stats.money+' · Опыт '+s.stats.skill+'<br>Нагрузка '+s.stats.load+'/10</p>'+
+    s.flags.filter(f=>flagsRU[f]).map(f=>'<span class="tag">'+flagsRU[f]+'</span>').join('')+
+    '<div class="stack">'+(s.age>6?button('Фокус · '+focuses[s.focus][0],"toggle('focus')"):'')+(s.phase==='flow'?button(s.plan?s.plan.name+' · до '+s.plan.due+' лет':'Выбрать план',"toggle('plans')",'primary'):'')+'</div>'+
+    '<small>'+s.city+' · '+(s.level==='a'?'A1–A2':'B1–B2')+'</small></aside>';
+}
+function render(){
   clearTimeout(timer);
-  if (demoMode) return;
-  timer = setTimeout(() => {
-    mode = 'flow';
-    tick();
-  }, 5000);
-}
-
-
-// Сбор ответа, покупка подсказок и последствия выбора
-function aid(i) {
-  let key = events.indexOf(scene) + '-' + i,
-    price = meta.keys[key] ? 0 : i;
-  if (price > meta.coins || mode !== 'scene') return;
-  meta.coins -= price;
-  meta.keys[key] = true;
   save();
-  used = true;
-  opened = [
-    russianLesson ? localizedHint(scene.hint) : scene.hint,
-    scene.compare,
-    scene.help,
-  ][i];
-  draw();
+  const header='<header><strong>Languagochi</strong>'+(s?button('Начать заново','reset()'):'')+'</header>'+(saved?'':'<p>Браузер ограничил сохранение. Прогресс доступен в этой вкладке.</p>');
+  if(!s){root.innerHTML=header+startPage();return}
+  const history=s.history.map(x=>'<article><small>'+x.age+' лет</small> <b>'+x.title+'</b><p>'+x.text+'</p><small>'+x.changes+'</small></article>').join('');
+  const review=s.study.slice().reverse().map(x=>'<article>'+x.text+(x.correct?' → '+x.correct:'')+'<p>'+byId[x.event].rule+'</p></article>').join('');
+  root.innerHTML=header+'<div class="grid"><div><section class="event-panel">'+(panel?button('← Назад',"toggle('')")+management():scene())+'</section><section><h3>Лента жизни</h3>'+history+'</section></div><div>'+statusCard()+'<aside><h3>Мои реплики · '+s.study.length+'</h3>'+(review||'Здесь появятся твои диалоги.')+'</aside></div></div>';
+  if(!panel&&!paused&&s.phase==='flow')timer=setTimeout(()=>{advance();render()},3200);
 }
-function choose(i) {
-  first = scene.choices[i][0];
-  answer = -1;
-  draw();
-}
-function send() {
-  if (mode !== 'scene' || answer < 0) return;
-  let c = scene.choices[answer],
-    key = c[2],
-    str = c[0] + ' ' + c[1],
-    bad = answer === (scene.errorChoice ?? 2),
-    fixed = scene.choices[0].slice(0, 2).join(' ');
-  let repeat =
-    !used &&
-    !bad &&
-    s.study.some((a) => a.key === key && a.used) &&
-    !s.seen['repeat' + key];
-  if (repeat) {
-    reward();
-    s.seen['repeat' + key] = true;
-  }
-  if (s.age === 29) s.art = key === 'past';
-  scene.effects?.[answer]?.(s);
-  if (s.age === 8) s.lee = key === 'promise' ? 'Друг' : 'Знакомый';
-  s.study.push({ key, str, used, bad, age: s.age, fixed });
-  note(
-    str,
-    '<div class="response"><b>' +
-      (scene.speaker || 'Айдар') +
-      ' · </b>' +
-      c[3] +
-      '</div><div class="consequence">' +
-      c[4] +
-      '</div>' +
-      (bad
-        ? '<div class="tip">' +
-          (russianLesson ? 'Попробуй так' : 'Try this instead') +
-          '<b>' +
-          fixed +
-          '</b>' +
-          (russianLesson ? localizedRule(scene.rule) : scene.rule) +
-          '</div>'
-        : '') +
-      (repeat
-        ? '<div class="pill">Самостоятельное повторение · +1 ★</div>'
-        : ''),
-    'Диалог',
-  );
-  showResult();
-}
-
-
-// Карточка языковой сцены · реплика, блоки ответа и подсказки
-function exercise() {
-  let cs = scene.choices,
-    keys = [...new Set(cs.map((a) => a[0]))],
-    piece = cs[answer],
-    key = piece ? piece[2] : first && cs.find((a) => a[0] === first)[2],
-    m = meanings[key];
-  let suffix = cs.map((a, i) =>
-    a[0] === first
-      ? btn(a[1], 'answer=' + i + ';draw()', answer === i ? 'sel' : '')
-      : '',
-  );
-  if (s.age % 3 === 0) suffix.reverse();
-  return (
-    '<small>' +
-    s.age +
-    ' лет · ' +
-    (scene.speaker || 'Айдар') +
-    '</small><p>' +
-    scene.context +
-    '</p><div class="quote">' +
-    scene.line +
-    '</div><small>Собери ответ · меняй блоки до отправки</small><div class="actions">' +
-    keys
-      .map((k) =>
-        btn(
-          k,
-          'choose(' + cs.findIndex((a) => a[0] === k) + ')',
-          first === k ? 'sel' : '',
-        ),
-      )
-      .join('') +
-    '</div><div class="actions">' +
-    suffix.join('') +
-    '</div><div class="draft"><b>' +
-    (first || '…') +
-    ' ' +
-    (piece ? piece[1] : '…') +
-    '</b><div class="axis' +
-    (key === 'done' ? ' axis-perfect' : '') +
-    '">' +
-    (russianLesson || s.level === 'A1'
-      ? ['Прошлое', 'Настоящее', 'Будущее']
-      : ['Past', 'Now', 'Future']
-    )
-      .map(
-        (a, i) =>
-          '<span class="' +
-          (key !== 'done' && m && m[1].includes(i) ? 'on' : '') +
-          '">' +
-          a +
-          '</span>',
-      )
-      .join('') +
-    (key === 'done'
-      ? '<span class="perfect-range">Present Perfect</span>'
-      : '') +
-    '</div>' +
-    (m
-      ? '<b>' +
-        (s.level === 'A1' && tenseLabels[key] ? tenseLabels[key] + ' · ' : '') +
-        m[0] +
-        '</b> · ' +
-        m[2]
-      : russianLesson
-        ? 'Выбери начало фразы.'
-        : 'Pick a starting block.') +
-    '</div><div class="row">' +
-    btn('Ответить →', 'send()', 'primary', !piece) +
-    '</div><div class="actions help">' +
-    (russianLesson ? ['Подсказка', 'Сравнить'] : ['Clue', 'Compare'])
-      .map((x, i) =>
-        btn(
-          x +
-            (i && !meta.keys[events.indexOf(scene) + '-' + i]
-              ? ' · ' + i + ' ★'
-              : ''),
-          'aid(' + i + ')',
-          '',
-          i > meta.coins && !meta.keys[events.indexOf(scene) + '-' + i],
-        ),
-      )
-      .join('') +
-    '</div>' +
-    (opened ? '<div class="tip">' + opened + '</div>' : '')
-  );
-}
-
-
-// Итоги партии · сводка жизни героя
-function summary() {
-  let peak = tracks[s.track][s.rank - 1] || 'Школа',
-    counts = {};
-  return (
-    '<h2>' +
-    s.name +
-    ' · ' +
-    s.age +
-    ' лет</h2><p>' +
-    o[1] +
-    ' Высшая должность — ' +
-    peak +
-    '. ' +
-    (s.partner === 2 ? 'Вы с Аней в браке ' + (s.age - 28) + ' лет. ' : '') +
-    (s.child ? 'Алии сейчас ' + (s.age - 32) + '. ' : '') +
-    (s.home >= 0
-      ? 'В собственности квартира в городе ' + towns[s.home] + '. '
-      : '') +
-    'На счету ' +
-    s.money +
-    ' ◈.</p><p>' +
-    (s.lee === 'Друг'
-      ? 'Дружба с Айдаром началась с обещания спеть вместе.'
-      : 'На первой ярмарке Айдар пришлось искать ещё одного певца.') +
-    ' «' +
-    s.study[0].str +
-    '»</p>' +
-    btn(
-      'Прожить другую жизнь',
-      'o=pick(origins.filter(a=>a!==o));start()',
-      'primary',
-    ) +
-    '<hr><h3>Практика английского</h3><small>Результаты этой жизни · подсказки сохраняются</small>' +
-    s.study
-      .map((a) => {
-        let k = a.key;
-        counts[k] = a.bad ? 0 : (counts[k] || 0) + Number(!a.used);
-        return (
-          '<p><small>' +
-          a.age +
-          ' · ' +
-          meanings[k][0] +
-          ' · ' +
-          (a.bad
-            ? 'повторить'
-            : a.used
-              ? 'с подсказкой'
-              : counts[k] > 1
-                ? 'в разных ситуациях'
-                : 'самостоятельно') +
-          '</small><br>' +
-          a.str +
-          (a.bad ? ' → ' + a.fixed : '') +
-          '</p>'
-        );
-      })
-      .join('')
-  );
-}
-
-
-start();
-
-</script>
-</html>
-
+render();
+</script></html>

@@ -1,0 +1,732 @@
+[
+  {
+    "id": "fam1",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Соседи по лестнице",
+    "story": "Соседка предлагает познакомиться с жильцами дома за чаем. Ты можешь позвать её к себе или присоединиться к общей встрече.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "invite_home",
+        "a": "Come to my place for tea.",
+        "b": "Would you like to come over to my place for tea?",
+        "result": "Соседка принимает приглашение и приносит печенье; вы договариваетесь общаться чаще.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": [
+          "fam_neighbor"
+        ],
+        "error": "Comes to my place for tea."
+      },
+      {
+        "id": "join_meet",
+        "a": "I can come to the tea with everyone.",
+        "b": "I'd be glad to join the residents' tea and meet everyone.",
+        "result": "Соседка сообщает время общей встречи и знакомит тебя с жильцами.",
+        "effect": {
+          "happiness": 1,
+          "support": 2
+        },
+        "add": [
+          "fam_neighbors"
+        ]
+      }
+    ],
+    "rule": "My place приглашает в личное пространство, а the tea with everyone — на общую встречу.",
+    "target": "group_scope",
+    "hint": "Кого ты приглашаешь?"
+  },
+  {
+    "id": "fam2",
+    "age": [
+      22,
+      70
+    ],
+    "title": "Комната для мамы",
+    "story": "Мама собирается приехать на несколько дней, а в квартире пока нет свободной комнаты. Родственник предлагает помочь переставить мебель.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "ask_help",
+        "a": "Can you help me make room for Mum?",
+        "b": "Could you help me rearrange the spare room before Mum arrives?",
+        "result": "Родственник выделяет вечер и помогает переставить мебель; мама сможет остановиться у тебя.",
+        "effect": {
+          "happiness": 2,
+          "support": 2
+        },
+        "add": [
+          "fam_room"
+        ],
+        "error": "Can you helps me make room for Mum?"
+      },
+      {
+        "id": "decline",
+        "a": "Don't come to help; I can do it alone.",
+        "b": "Thanks, but please don't come over. I can prepare the room myself.",
+        "result": "Родственник уважает твою просьбу и не приезжает; ты планируешь подготовить комнату сам.",
+        "effect": {
+          "happiness": 0,
+          "load": 1
+        },
+        "add": []
+      }
+    ],
+    "rule": "Can you help просит о помощи, а don't come прямо просит человека не приезжать.",
+    "target": "negation",
+    "hint": "Отрицание меняет просьбу"
+  },
+  {
+    "id": "fam3",
+    "age": [
+      25,
+      70
+    ],
+    "title": "Семейный ужин",
+    "story": "Сестра зовёт на ужин в воскресенье. Ты свободен, но хочешь уточнить, можно ли взять партнёра.",
+    "topic": "people",
+    "requires": [
+      "partner"
+    ],
+    "choices": [
+      {
+        "id": "bring_partner",
+        "a": "Can my partner come with me?",
+        "b": "Would it be all right if I brought my partner along?",
+        "result": "Сестра говорит, что места хватит, и добавляет ещё одну тарелку.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": [
+          "fam_dinner"
+        ],
+        "error": "Can my partner comes with me?"
+      },
+      {
+        "id": "come_alone",
+        "a": "I will come alone.",
+        "b": "I'll come by myself this time, so you can plan for one guest.",
+        "result": "Сестра подтверждает одно место и выбирает спокойный семейный разговор.",
+        "effect": {
+          "happiness": 1,
+          "support": 1
+        },
+        "add": []
+      }
+    ],
+    "rule": "With me или my partner включает спутника, а alone/by myself ясно означает одного гостя.",
+    "target": "group_scope",
+    "hint": "Сколько человек придёт?"
+  },
+  {
+    "id": "fam4",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Соседская полка",
+    "story": "В подъезде хотят поставить полку для обмена книгами. Сосед спрашивает, готов ли ты участвовать.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "offer_books",
+        "a": "I can bring some books.",
+        "b": "I can bring a few books to get the shared shelf started.",
+        "result": "Сосед резервирует для тебя место на полке и собирает книги остальных жильцов.",
+        "effect": {
+          "happiness": 1,
+          "support": 2
+        },
+        "add": [
+          "fam_shelf"
+        ],
+        "error": "I can brings some books."
+      },
+      {
+        "id": "no_books",
+        "a": "I can't bring any books now.",
+        "b": "I don't have any books to contribute at the moment.",
+        "result": "Сосед не ждёт от тебя книг и приглашает помочь подписать полки.",
+        "effect": {
+          "support": 1,
+          "load": -1
+        },
+        "add": []
+      }
+    ],
+    "rule": "Some books сообщает о наличии книг для вклада; отрицание с any сообщает, что сейчас их нет.",
+    "target": "some_any",
+    "hint": "Есть ли книги для обмена?"
+  },
+  {
+    "id": "fam5",
+    "age": [
+      28,
+      70
+    ],
+    "title": "Переезд тёти",
+    "story": "Тётя переезжает в квартиру поменьше и просит помочь в субботу. У тебя уже запланирована поездка.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "help_sat",
+        "a": "I can help you on Saturday.",
+        "b": "I can make time to help with the move on Saturday.",
+        "result": "Тётя рассчитывает на тебя и бронирует грузовую машину на субботу.",
+        "effect": {
+          "happiness": 1,
+          "support": 2,
+          "load": 1
+        },
+        "add": [
+          "fam_aunt_move"
+        ],
+        "error": "I can helps you on Saturday."
+      },
+      {
+        "id": "cant_sat",
+        "a": "I can't help on Saturday.",
+        "b": "I'm not available on Saturday, but I can ask whether another day works.",
+        "result": "Тётя ищет другого помощника и предлагает обсудить воскресенье.",
+        "effect": {
+          "happiness": 0,
+          "support": 0,
+          "load": -1
+        },
+        "add": []
+      }
+    ],
+    "rule": "Can и can't сообщают противоположную доступность; уточнение сохраняет возможность другого дня.",
+    "target": "negation",
+    "hint": "Можешь ли ты в субботу?"
+  },
+  {
+    "id": "fam6",
+    "age": [
+      22,
+      70
+    ],
+    "title": "Запасной ключ",
+    "story": "Сосед по квартире просит оставить ему запасной ключ на время его командировки, чтобы он мог забрать почту.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "lend_key",
+        "a": "You can use my key while I am away.",
+        "b": "You can borrow my spare key while I'm away; please return it when you get back.",
+        "result": "Сосед берёт ключ и подтверждает, что вернёт его после поездки.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        },
+        "add": [
+          "fam_key"
+        ],
+        "error": "You can to use my key while I am away."
+      },
+      {
+        "id": "no_key",
+        "a": "You can't take my key.",
+        "b": "Please don't take my spare key; I'll bring your mail inside instead.",
+        "result": "Сосед оставляет ключ у тебя, а ты соглашаешься заносить почту.",
+        "effect": {
+          "support": 1,
+          "load": 1
+        },
+        "add": []
+      }
+    ],
+    "rule": "Разрешение borrow даёт ключ во временное пользование, а please don't take запрещает его брать.",
+    "target": "negation",
+    "hint": "Разрешить или попросить не брать?"
+  },
+  {
+    "id": "fam7",
+    "age": [
+      25,
+      70
+    ],
+    "title": "Знакомство в парке",
+    "story": "Друг зовёт тебя на прогулку и хочет познакомить с коллегой, который недавно переехал в район.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "invite_both",
+        "a": "Let's walk together in the park.",
+        "b": "Let's all take a walk in the park and get to know each other.",
+        "result": "Друг приглашает коллегу; вы втроём гуляете и обмениваетесь контактами.",
+        "effect": {
+          "happiness": 2,
+          "support": 2
+        },
+        "add": [
+          "fam_park"
+        ],
+        "error": "Let's walks together in the park."
+      },
+      {
+        "id": "meet_friend",
+        "a": "I want to meet you in the park, just us.",
+        "b": "I'd rather catch up with you one-to-one this time.",
+        "result": "Друг приходит один, и вы спокойно обсуждаете последние новости.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": []
+      }
+    ],
+    "rule": "All включает коллегу в общий план, а one-to-one задаёт встречу вдвоём.",
+    "target": "group_scope",
+    "hint": "Кого включить в прогулку?"
+  },
+  {
+    "id": "fam8",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Звонок брату",
+    "story": "Брат звонит после долгой паузы. Ты рад услышать его, но не хочешь обсуждать семейный конфликт прямо сейчас.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "talk_later",
+        "a": "I don't want to talk about the argument now.",
+        "b": "I'd rather not discuss the argument tonight, but I'm glad you called.",
+        "result": "Брат соглашается отложить тему и рассказывает о своей новой работе.",
+        "effect": {
+          "happiness": 2,
+          "support": 2
+        },
+        "add": [
+          "fam_brother"
+        ],
+        "error": "I don't wants to talk about the argument now."
+      },
+      {
+        "id": "talk_now",
+        "a": "I want to talk about the argument now.",
+        "b": "I think we should talk about what happened while we're both on the phone.",
+        "result": "Брат остаётся на линии и объясняет, как понял тот спор; вы договариваетесь продолжить разговор.",
+        "effect": {
+          "happiness": 0,
+          "support": 1
+        },
+        "add": [
+          "fam_brother"
+        ]
+      }
+    ],
+    "rule": "Don't want / rather not откладывает тему, а want / should предлагает обсудить её сейчас.",
+    "target": "negation",
+    "hint": "Обсуждать спор сейчас?"
+  },
+  {
+    "id": "fam9",
+    "age": [
+      25,
+      70
+    ],
+    "title": "Ключи от квартиры",
+    "story": "Соседка уезжает на неделю и спрашивает, сможет ли оставить у тебя ключи для полива цветов.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "keep_key",
+        "a": "I can keep your key and water the plants.",
+        "b": "I can look after your key and water the plants while you're away.",
+        "result": "Соседка передаёт ключи и оставляет записку с графиком полива.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        },
+        "add": [
+          "fam_keys"
+        ],
+        "error": "I can keeps your key and water the plants."
+      },
+      {
+        "id": "no_key",
+        "a": "I can't keep your key.",
+        "b": "I can't take responsibility for the key this week, but I can ask another neighbor.",
+        "result": "Соседка благодарит за ясный ответ и договаривается с другим жильцом.",
+        "effect": {
+          "support": 1,
+          "load": -1
+        },
+        "add": []
+      }
+    ],
+    "rule": "Can подтверждает готовность взять ответственность; can't ясно отказывается, сохраняя предложение найти помощь.",
+    "target": "modal_availability",
+    "hint": "Согласиться взять ответственность?"
+  },
+  {
+    "id": "fam10",
+    "age": [
+      30,
+      70
+    ],
+    "title": "Праздник у друзей",
+    "story": "Друзья устраивают небольшой праздник и спрашивают, кого из семьи пригласить вместе с тобой.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "invite_family",
+        "result": "Хозяин добавляет сестру в список гостей и отправляет ей адрес.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": [
+          "fam_party"
+        ],
+        "label": "Invite family"
+      },
+      {
+        "id": "solo",
+        "result": "Хозяин оставляет одно место и подтверждает время начала.",
+        "effect": {
+          "happiness": 1,
+          "support": 1
+        },
+        "add": [],
+        "label": "Solo"
+      }
+    ]
+  },
+  {
+    "id": "fam11",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Новая соседка",
+    "story": "В доме появилась новая соседка. Ты хочешь оставить у двери записку, предложив помощь с покупками.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "offer_help",
+        "result": "Ты оставляешь записку с предложением помочь.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        },
+        "add": [
+          "fam_neighbor_help"
+        ],
+        "label": "Offer help",
+        "schedule": "fam19"
+      },
+      {
+        "id": "just_hello",
+        "result": "Соседка улыбается и называет своё имя; вы узнаёте друг друга.",
+        "effect": {
+          "happiness": 1,
+          "support": 1
+        },
+        "add": [],
+        "label": "Just hello"
+      }
+    ]
+  },
+  {
+    "id": "fam12",
+    "age": [
+      25,
+      70
+    ],
+    "title": "Семейный альбом",
+    "story": "Двоюродный брат собирает фотографии для семейного альбома и спрашивает, можешь ли ты прислать снимки.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "send_photos",
+        "result": "Брат получает фотографии и включает их в альбом с подписями.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": [
+          "fam_album"
+        ],
+        "label": "Send photos",
+        "schedule": "fam20"
+      },
+      {
+        "id": "no_photos",
+        "result": "Брат отмечает, что снимки могут прийти позже, и продолжает собирать альбом.",
+        "effect": {
+          "support": 1,
+          "load": 0
+        },
+        "add": [],
+        "label": "No photos"
+      }
+    ]
+  },
+  {
+    "id": "fam13",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Идея дворового праздника",
+    "story": "После знакомства с соседями ты предлагаешь устроить во дворе небольшой праздник. Соседка готова помочь собрать желающих.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "start_plan",
+        "a": "Let's plan a small courtyard party together.",
+        "b": "Let's start planning a small courtyard gathering and ask the neighbors what they'd enjoy.",
+        "result": "Соседка создаёт общий чат и собирает первые идеи жильцов.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        },
+        "add": [
+          "fam_chain1"
+        ],
+        "error": "Let's plans a small courtyard party together."
+      },
+      {
+        "id": "keep_simple",
+        "a": "Let's just have tea at my place.",
+        "b": "I'd rather keep it small and invite a few people for tea at my place.",
+        "result": "Соседка соглашается на тихую встречу у тебя дома.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": []
+      }
+    ],
+    "rule": "Let's plan вместе открывает подготовку общего события; tea at my place задаёт отдельную камерную встречу.",
+    "target": "group_scope",
+    "hint": "Большой общий план или маленькая встреча?"
+  },
+  {
+    "id": "fam14",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Собираем соседей",
+    "story": "В общем чате жильцы предлагают идеи для праздника. Тебя спрашивают, можешь ли ты помочь с организацией.",
+    "topic": "people",
+    "requires": [
+      "fam_chain1"
+    ],
+    "choices": [
+      {
+        "id": "organize",
+        "a": "I can help organize it.",
+        "b": "I can coordinate the invitations and find out who can bring food.",
+        "result": "Соседи распределяют задачи: ты собираешь ответы, а соседка ищет столы.",
+        "effect": {
+          "support": 2,
+          "load": 1
+        },
+        "add": [
+          "fam_chain2"
+        ],
+        "error": "I can helps organize it."
+      },
+      {
+        "id": "attend_only",
+        "a": "I can come, but I can't organize it.",
+        "b": "I can join the party, though I can't take on the organizing this week.",
+        "result": "Соседка отмечает тебя как гостя и поручает координацию другому жильцу.",
+        "effect": {
+          "happiness": 1,
+          "load": -1
+        },
+        "add": [
+          "fam_chain_guest"
+        ]
+      }
+    ],
+    "rule": "Can organize берёт задачу, а can come but can't organize подтверждает участие без обязанности.",
+    "target": "negation",
+    "hint": "Взять задачу или прийти гостем?"
+  },
+  {
+    "id": "fam15",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Дворовой праздник",
+    "story": "Наступил день праздника. Соседи готовы начать, а соседка спрашивает, хочешь ли ты обратиться ко всем или помочь за столом.",
+    "topic": "people",
+    "requires": [
+      "fam_chain2"
+    ],
+    "choices": [
+      {
+        "id": "welcome",
+        "a": "Welcome, everyone. Let's start together.",
+        "b": "I'm glad we're all here. Let's begin together, and then everyone can share their ideas.",
+        "result": "Соседи аплодируют, праздник начинается, и участники благодарят тебя за организацию.",
+        "effect": {
+          "happiness": 3,
+          "support": 3
+        },
+        "add": [
+          "fam_chain_done"
+        ],
+        "error": "Let's starts together."
+      },
+      {
+        "id": "serve",
+        "a": "I will help with the food.",
+        "b": "I'll make sure the food is ready while our neighbor welcomes everyone.",
+        "result": "Ты накрываешь стол, соседка произносит приветствие; праздник проходит дружно.",
+        "effect": {
+          "happiness": 2,
+          "support": 2
+        },
+        "add": [
+          "fam_chain_done"
+        ]
+      }
+    ],
+    "rule": "Let's begin даёт тебе роль ведущего, а I'll make sure распределяет приветствие соседке и оставляет тебе стол.",
+    "target": "future_simple",
+    "hint": "Кто приветствует гостей?"
+  },
+  {
+    "id": "fam16",
+    "age": [
+      20,
+      70
+    ],
+    "title": "План на выходные",
+    "story": "Сосед по квартире спрашивает, можно ли занять гостиную в субботу вечером. Ты можешь согласиться или предложить другое время.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "agree",
+        "label": "Разрешить в субботу вечером",
+        "result": "Сосед бронирует гостиную и предупреждает остальных жильцов.",
+        "effect": {
+          "support": 1,
+          "happiness": 1
+        },
+        "add": []
+      },
+      {
+        "id": "reschedule",
+        "label": "Предложить воскресенье",
+        "result": "Сосед переносит встречу на воскресенье, и субботний вечер остаётся свободен.",
+        "effect": {
+          "happiness": 1,
+          "load": -1
+        },
+        "add": []
+      }
+    ]
+  },
+  {
+    "id": "fam17",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Кто покупает продукты",
+    "story": "Вы с соседкой готовите общий ужин и распределяете покупки. В магазине осталось мало времени до закрытия.",
+    "topic": "people",
+    "requires": [
+      "fam_neighbor"
+    ],
+    "result": "Ты сам покупаешь продукты по списку и накрываешь стол; соседка начинает готовить.",
+    "effect": {
+      "support": 1,
+      "load": 1
+    },
+    "add": [
+      "fam_dinner_ready"
+    ]
+  },
+  {
+    "id": "fam18",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Семейный альбом",
+    "story": "Ты находишь коробку старых снимков и отправляешь несколько фотографий брату для семейного альбома.",
+    "topic": "people",
+    "requires": [
+      "fam_album"
+    ],
+    "result": "Брат получает фотографии и пишет, что добавит их к снимкам родителей.",
+    "effect": {
+      "happiness": 2,
+      "support": 1
+    },
+    "add": [
+      "fam_album_shared"
+    ]
+  },
+  {
+    "id": "fam19",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Ответ соседки",
+    "story": "Соседка сохранила твою записку. Через год она обращается за помощью с покупками.",
+    "topic": "people",
+    "requires": [],
+    "scheduled": true,
+    "result": "Вы договариваетесь обменяться телефонами на случай бытовой помощи.",
+    "effect": {
+      "support": 1,
+      "happiness": 1
+    },
+    "add": [
+      "fam_neighbor_contact"
+    ]
+  },
+  {
+    "id": "fam20",
+    "age": [
+      20,
+      70
+    ],
+    "title": "Фото для альбома",
+    "story": "Через год брат находит ещё один семейный альбом и пишет тебе.",
+    "topic": "people",
+    "requires": [],
+    "scheduled": true,
+    "result": "Ты находишь пару фотографий и пересылаешь их брату; в альбоме появляется общая семейная история.",
+    "effect": {
+      "happiness": 2,
+      "support": 1
+    },
+    "add": [
+      "fam_album_shared"
+    ]
+  }
+]

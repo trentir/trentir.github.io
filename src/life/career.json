@@ -1,0 +1,690 @@
+[
+  {
+    "id": "carer1",
+    "age": [
+      18,
+      23
+    ],
+    "title": "Первая стажировка",
+    "story": "На собеседовании в мастерской руководитель спрашивает, готов ли ты учиться на реальных заказах. Ты можешь сразу предложить помощь или попросить сначала наблюдать.",
+    "topic": "work",
+    "requires": [],
+    "choices": [
+      {
+        "id": "offer",
+        "a": "I can help with small tasks.",
+        "b": "I can take on small tasks while I learn your process.",
+        "result": "Руководитель поручает тебе подготовить материалы и показывает рабочий порядок.",
+        "effect": {
+          "knowledge": 2,
+          "skill": 1,
+          "happiness": 1
+        },
+        "add": [
+          "job"
+        ],
+        "schedule": "carer17",
+        "error": "I can to help with small tasks."
+      },
+      {
+        "id": "observe",
+        "a": "I want to watch first.",
+        "b": "I would prefer to observe a full task before taking responsibility.",
+        "result": "Руководитель разрешает провести день рядом с опытным сотрудником.",
+        "effect": {
+          "knowledge": 3,
+          "skill": 0,
+          "happiness": 0
+        }
+      }
+    ],
+    "rule": "После can следующий глагол употребляется без to.",
+    "target": "modal_verb_form",
+    "hint": "После can скажи help, без to."
+  },
+  {
+    "id": "carer2",
+    "age": [
+      19,
+      26
+    ],
+    "title": "Смена в пятницу",
+    "story": "Начальница просит выйти в пятницу сверх обычного графика. Ты можешь подтвердить смену или предложить её только при свободной субботе.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "yes",
+        "a": "Yes, I can work Friday too.",
+        "b": "I can cover Friday as well as my usual Saturday shift.",
+        "result": "Начальница ставит тебя в график на оба дня.",
+        "effect": {
+          "money": 1,
+          "load": 1,
+          "skill": 1
+        }
+      },
+      {
+        "id": "condition",
+        "a": "I can work Friday if I have Saturday off.",
+        "b": "I can cover Friday provided I have Saturday off.",
+        "result": "Начальница начинает искать замену на субботу и пока не подтверждает пятницу.",
+        "effect": {
+          "support": 1,
+          "load": 0
+        },
+        "error": "I can work Friday if I has Saturday off."
+      }
+    ],
+    "rule": "Too добавляет пятницу к субботе. If ставит условие обмена. После I нужно have.",
+    "target": "conditional_commitment",
+    "hint": "I has? Проверь форму have."
+  },
+  {
+    "id": "carer3",
+    "age": [
+      20,
+      30
+    ],
+    "title": "Новая команда",
+    "story": "Коллега приглашает тебя работать вместе над сложным заказом. Можно сказать, что ты готов помочь, или что пока не можешь взять задачу.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "join",
+        "a": "I can work with you.",
+        "b": "I can join you on this project and share the workload.",
+        "result": "Коллега делится планом и включает тебя в рабочую пару.",
+        "effect": {
+          "support": 2,
+          "skill": 1,
+          "load": 1
+        },
+        "add": [
+          "carer_team"
+        ],
+        "error": "I can works with you."
+      },
+      {
+        "id": "decline",
+        "a": "I can't work with you today.",
+        "b": "I can't take this on today, but I can review it tomorrow.",
+        "result": "Коллега переносит обсуждение на завтра и благодарит за ясный ответ.",
+        "effect": {
+          "support": 1,
+          "load": -1
+        }
+      }
+    ],
+    "rule": "После can глагол не получает окончание -s.",
+    "target": "modal_verb_form",
+    "hint": "После can: work, не works."
+  },
+  {
+    "id": "carer4",
+    "age": [
+      21,
+      34
+    ],
+    "title": "Попросить повышение",
+    "story": "Ты подготовил результаты за год. Руководитель готов обсудить рост зарплаты или расширение обязанностей с пересмотром позже.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "pay",
+        "a": "I want a higher salary.",
+        "b": "I would like to discuss a salary increase based on these results.",
+        "result": "Руководитель назначает встречу с HR для обсуждения новой ставки.",
+        "effect": {
+          "money": 2,
+          "support": 1
+        },
+        "error": "I wants a higher salary."
+      },
+      {
+        "id": "role",
+        "a": "I want more responsibility.",
+        "b": "I would be interested in leading the next project, with a review in three months.",
+        "result": "Руководитель предлагает тебе координировать следующий проект и вернуться к зарплате через квартал.",
+        "effect": {
+          "skill": 1,
+          "knowledge": 1,
+          "load": 1
+        }
+      }
+    ],
+    "rule": "После would like нужен инфинитив с to.",
+    "target": "infinitive",
+    "hint": "would like + to + глагол."
+  },
+  {
+    "id": "carer5",
+    "age": [
+      22,
+      36
+    ],
+    "title": "Идея для продукта",
+    "story": "Команда выбирает, как улучшить приложение. Ты можешь предложить быстрый тест или сначала исследование пользователей.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "pilot",
+        "a": "Let's test a small version.",
+        "b": "Let's run a small pilot with ten users before we commit the budget.",
+        "result": "Команда выделяет небольшой бюджет и запускает пилот.",
+        "effect": {
+          "skill": 1,
+          "knowledge": 2,
+          "money": 1
+        },
+        "add": [
+          "project"
+        ],
+        "error": "Let's to test a small version."
+      },
+      {
+        "id": "research",
+        "a": "Let's talk to users first.",
+        "b": "Let's interview users first so we can compare their needs before choosing a design.",
+        "result": "Команда поручает тебе подготовить интервью и откладывает разработку.",
+        "effect": {
+          "knowledge": 3,
+          "skill": 1
+        }
+      }
+    ],
+    "rule": "После let's используется глагол без to.",
+    "target": "bare_infinitive",
+    "hint": "Let's test, без to."
+  },
+  {
+    "id": "carer6",
+    "age": [
+      23,
+      40
+    ],
+    "title": "Курс для работы",
+    "story": "Компания оплатит один курс. Ты выбираешь прикладной тренинг сейчас или длинную программу с сертификатом.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "short",
+        "a": "I want to learn data skills.",
+        "b": "I want to take a short data course that I can apply to this month's report.",
+        "result": "Руководитель оплачивает практический курс и ждёт отчёт после обучения.",
+        "effect": {
+          "knowledge": 2,
+          "skill": 1,
+          "money": 1
+        },
+        "error": "I want learn data skills."
+      },
+      {
+        "id": "certificate",
+        "a": "I want a professional certificate.",
+        "b": "I would rather pursue a recognized certificate, even if it takes longer to complete.",
+        "result": "Компания утверждает длительную сертификацию и согласует учебные часы.",
+        "effect": {
+          "knowledge": 3,
+          "skill": 1,
+          "load": 1
+        }
+      }
+    ],
+    "rule": "После want нужен инфинитив с to.",
+    "target": "infinitive",
+    "hint": "want to learn."
+  },
+  {
+    "id": "carer7",
+    "age": [
+      24,
+      42
+    ],
+    "title": "Проект на стороне",
+    "story": "Знакомая предлагает тебе создать небольшой сервис по выходным. Можно согласиться вести его вместе или ограничить свою роль консультацией.",
+    "topic": "work",
+    "requires": [
+      "project"
+    ],
+    "choices": [
+      {
+        "id": "cofound",
+        "a": "I will build it with you.",
+        "b": "I will build it with you if we agree on the time and ownership first.",
+        "result": "Знакомая назначает встречу, чтобы распределить роли и доли.",
+        "effect": {
+          "skill": 1,
+          "support": 2,
+          "load": 1
+        },
+        "add": [
+          "carer_venture"
+        ],
+        "error": "I will builds it with you."
+      },
+      {
+        "id": "advise",
+        "a": "I can give you advice.",
+        "b": "I can advise you occasionally, but I can't commit to weekly development.",
+        "result": "Знакомая принимает консультационную помощь и ищет разработчика.",
+        "effect": {
+          "support": 1,
+          "load": -1
+        }
+      }
+    ],
+    "rule": "После will используется начальная форма глагола.",
+    "target": "future_form",
+    "hint": "will build, не builds."
+  },
+  {
+    "id": "carer8",
+    "age": [
+      25,
+      45
+    ],
+    "title": "Выступление на конференции",
+    "story": "Тебе предлагают рассказать о своей работе. Ты можешь представить командный результат или сосредоточиться на собственном исследовании.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "team",
+        "a": "We made this project together.",
+        "b": "We developed this project together, and each person brought a different strength.",
+        "result": "Коллеги поддерживают командный доклад и вместе готовят презентацию.",
+        "effect": {
+          "support": 2,
+          "knowledge": 1
+        },
+        "error": "We maked this project together."
+      },
+      {
+        "id": "own",
+        "a": "I led the research.",
+        "b": "I led the research, and I can explain how the findings changed our approach.",
+        "result": "Организаторы ставят тебя в программу с личным докладом.",
+        "effect": {
+          "skill": 1,
+          "happiness": 1
+        }
+      }
+    ],
+    "rule": "We сочетается с формой were в прошедшем времени.",
+    "target": "past_be",
+    "hint": "We was или we were?"
+  },
+  {
+    "id": "carer9",
+    "age": [
+      26,
+      48
+    ],
+    "title": "Запустить своё дело",
+    "story": "У тебя есть первые клиенты и ограниченные сбережения. Можно открыть маленькую студию сейчас или проверить спрос ещё месяц.",
+    "topic": "work",
+    "requires": [
+      "carer_venture"
+    ],
+    "choices": [
+      {
+        "id": "launch",
+        "a": "I am ready to open now.",
+        "b": "I am ready to open a small studio now, using the clients who have already committed.",
+        "result": "Партнёры арендуют рабочее место на месяц и запускают студию.",
+        "effect": {
+          "money": -1,
+          "skill": 2,
+          "happiness": 2
+        },
+        "add": [
+          "carer_launch"
+        ],
+        "schedule": "carer18",
+        "error": "I am ready open now."
+      },
+      {
+        "id": "wait",
+        "a": "I want to test demand first.",
+        "b": "I want to test demand for one more month before I take on fixed costs.",
+        "result": "Партнёры откладывают аренду и проводят пробные продажи.",
+        "effect": {
+          "knowledge": 2,
+          "money": 1,
+          "load": -1
+        }
+      }
+    ],
+    "rule": "Ready требует инфинитив с to.",
+    "target": "infinitive",
+    "hint": "ready to open."
+  },
+  {
+    "id": "carer10",
+    "age": [
+      28,
+      52
+    ],
+    "title": "План развития",
+    "story": "Наставник спрашивает, чего ты хочешь добиться за ближайший год. Можно попросить руководство командой или углубиться в экспертную работу.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "manager",
+        "a": "I want to lead a team.",
+        "b": "I want to lead a small team and take responsibility for its delivery.",
+        "result": "Наставник помогает подать заявку на руководящую роль.",
+        "effect": {
+          "skill": 2,
+          "load": 1
+        }
+      },
+      {
+        "id": "expert",
+        "a": "I want to become an expert.",
+        "b": "I want to deepen my technical expertise and mentor colleagues without managing them.",
+        "result": "Наставник предлагает сложную экспертную задачу и план наставничества.",
+        "effect": {
+          "knowledge": 2,
+          "skill": 1,
+          "support": 1
+        },
+        "error": "I want become an expert."
+      }
+    ],
+    "rule": "После want нужен to перед глаголом.",
+    "target": "infinitive",
+    "hint": "want to become."
+  },
+  {
+    "id": "carer11",
+    "age": [
+      30,
+      58
+    ],
+    "title": "Поддержка сотрудника",
+    "story": "Новый коллега допустил ошибку и просит помощи. Ты можешь разобрать решение вместе или сразу передать исправление руководителю.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "choices": [
+      {
+        "id": "coach",
+        "a": "I will help you fix it.",
+        "b": "I will review it with you so we can find the cause and prevent a repeat.",
+        "result": "Коллега спокойно разбирает ошибку и исправляет её до сдачи.",
+        "effect": {
+          "support": 2,
+          "skill": 1
+        },
+        "error": "I will helps you fix it."
+      },
+      {
+        "id": "escalate",
+        "a": "I will tell our manager now.",
+        "b": "I will alert our manager now because the deadline is at risk.",
+        "result": "Руководитель перераспределяет работу, а коллега получает чёткие указания.",
+        "effect": {
+          "support": -1,
+          "knowledge": 1,
+          "load": -1
+        }
+      }
+    ],
+    "rule": "После will глагол остаётся в начальной форме.",
+    "target": "future_form",
+    "hint": "will help, без окончания."
+  },
+  {
+    "id": "carer12",
+    "age": [
+      32,
+      65
+    ],
+    "title": "Выйти на новый рынок",
+    "story": "Твой проект готов к расширению. Партнёры предлагают запуск в одном городе или несколько рынков сразу.",
+    "topic": "work",
+    "requires": [
+      "carer_launch"
+    ],
+    "choices": [
+      {
+        "id": "one",
+        "a": "Let's start in one city.",
+        "b": "Let's launch in one city, learn from the first customers, and expand after the review.",
+        "result": "Партнёры согласуют ограниченный запуск и дату оценки результатов.",
+        "effect": {
+          "knowledge": 2,
+          "money": 1,
+          "skill": 1
+        },
+        "error": "Let's launches in one city."
+      },
+      {
+        "id": "many",
+        "a": "Let's launch in three cities.",
+        "b": "Let's launch in three cities at once so we can capture the seasonal demand.",
+        "result": "Партнёры выделяют бюджет на широкий запуск и нанимают временную команду.",
+        "effect": {
+          "money": -2,
+          "skill": 2,
+          "load": 2
+        }
+      }
+    ],
+    "rule": "После let's глагол в начальной форме.",
+    "target": "bare_infinitive",
+    "hint": "Let's launch."
+  },
+  {
+    "id": "carer13",
+    "age": [
+      18,
+      65
+    ],
+    "title": "Портфолио готово",
+    "story": "Ты закончил первую заметную работу и собрал примеры результата.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "result": "Портфолио обновлено; на следующей неделе рекрутер пишет тебе о вакансии.",
+    "effect": {
+      "knowledge": 1,
+      "happiness": 1,
+      "support": 1
+    },
+    "add": [
+      "carer_portfolio"
+    ]
+  },
+  {
+    "id": "carer14",
+    "age": [
+      20,
+      65
+    ],
+    "title": "Премия за квартал",
+    "story": "Компания выплачивает квартальную премию за выполненный план.",
+    "topic": "work",
+    "requires": [
+      "job"
+    ],
+    "result": "Премия поступает на твой счёт, и команда отмечает завершение сложного квартала.",
+    "effect": {
+      "money": 2,
+      "happiness": 1,
+      "load": -1
+    }
+  },
+  {
+    "id": "carer15",
+    "age": [
+      22,
+      65
+    ],
+    "title": "Перерыв после дедлайна",
+    "story": "После нескольких напряжённых недель руководитель предлагает взять отгул.",
+    "topic": "health",
+    "requires": [
+      "job"
+    ],
+    "result": "Ты берёшь день отдыха; коллеги закрывают срочные вопросы по расписанию.",
+    "effect": {
+      "health": 2,
+      "happiness": 2,
+      "load": -2
+    }
+  },
+  {
+    "id": "carer16",
+    "age": [
+      25,
+      65
+    ],
+    "title": "Проект завершён",
+    "story": "Команда выпускает продукт, который ты помогал создавать.",
+    "topic": "work",
+    "requires": [
+      "project"
+    ],
+    "result": "Клиенты начинают пользоваться продуктом, а команда получает отзывы для следующего обновления.",
+    "effect": {
+      "knowledge": 2,
+      "skill": 1,
+      "happiness": 2
+    },
+    "add": [
+      "carer_done"
+    ]
+  },
+  {
+    "id": "carer17",
+    "age": [
+      18,
+      65
+    ],
+    "title": "Письмо от рекрутера",
+    "scheduled": true,
+    "topic": "work",
+    "story": "После года работы с заказами мастерской рекрутер приглашает тебя обсудить вакансию.",
+    "result": "Вы договариваетесь о собеседовании на следующей неделе.",
+    "effect": {
+      "support": 1,
+      "happiness": 1
+    },
+    "add": [
+      "carer_interview"
+    ],
+    "choices": [
+      {
+        "id": "office",
+        "label": "Прийти в офис на встречу",
+        "result": "Ты выбираешь личную встречу и знакомишься с командой.",
+        "effect": {
+          "support": 1,
+          "skill": 1
+        }
+      },
+      {
+        "id": "video",
+        "label": "Попросить видеозвонок",
+        "result": "Рекрутер назначает видеозвонок и присылает описание роли.",
+        "effect": {
+          "knowledge": 1,
+          "happiness": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "carer18",
+    "age": [
+      18,
+      65
+    ],
+    "title": "Отклик рынка",
+    "scheduled": true,
+    "topic": "work",
+    "story": "Первые клиенты присылают отзывы о твоём новом сервисе.",
+    "result": "Отзывы подтверждают спрос и дают команде список улучшений.",
+    "effect": {
+      "knowledge": 2,
+      "happiness": 1
+    },
+    "choices": [
+      {
+        "id": "fix",
+        "label": "Сначала исправить главную проблему",
+        "result": "Команда ставит исправление в ближайший релиз.",
+        "effect": {
+          "knowledge": 1,
+          "support": 1
+        }
+      },
+      {
+        "id": "feature",
+        "label": "Добавить новую функцию",
+        "result": "Команда планирует функцию для следующего обновления.",
+        "effect": {
+          "skill": 1,
+          "happiness": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "carer19",
+    "age": [
+      18,
+      65
+    ],
+    "title": "Собеседование назначено",
+    "story": "Рекрутер пишет, что команда готова встретиться и спрашивает о формате.",
+    "topic": "work",
+    "result": "Ты проходишь собеседование; руководитель команды предлагает следующий этап отбора.",
+    "effect": {
+      "skill": 1,
+      "support": 1
+    }
+  },
+  {
+    "id": "carer20",
+    "age": [
+      18,
+      65
+    ],
+    "title": "Первый отклик",
+    "story": "Клиент прислал отзыв о сервисе, и команда собирается решить, что улучшать первым.",
+    "topic": "work",
+    "result": "Команда выпускает улучшение, а клиент подтверждает, что новая версия стала удобнее.",
+    "effect": {
+      "knowledge": 1,
+      "happiness": 2
+    },
+    "requires": [
+      "project"
+    ]
+  }
+]

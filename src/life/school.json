@@ -1,0 +1,660 @@
+[
+  {
+    "id": "sch1",
+    "age": [
+      5,
+      7
+    ],
+    "title": "Место у окна",
+    "story": "В новой группе детского сада ты видишь свободный стул рядом с Соней. Она спрашивает, хочешь ли ты рисовать вместе.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "sit_together",
+        "a": "I want to sit with you.",
+        "b": "I'd like to sit beside you while we draw.",
+        "result": "Соня улыбается и придвигает коробку карандашей, оставляя тебе место рядом.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": [
+          "sch_sonya",
+          "friend"
+        ]
+      },
+      {
+        "id": "sit_alone",
+        "a": "I want to sit alone.",
+        "b": "I'd rather draw by myself today.",
+        "result": "Соня кивает и оставляет тебе спокойный столик у окна.",
+        "effect": {
+          "happiness": 1,
+          "load": -1
+        },
+        "error": "I wants to sit alone."
+      }
+    ],
+    "rule": "После I глагол want не получает окончание -s; wants подходит к he или she.",
+    "target": "subject_verb_agreement",
+    "hint": "Кто хочет: I или he?",
+    "blocks": true
+  },
+  {
+    "id": "sch2",
+    "age": [
+      6,
+      9
+    ],
+    "title": "Потерянная варежка",
+    "story": "В раздевалке осталась синяя варежка. У тебя и у Сони одинаковые варежки. Воспитательница предлагает проверить, кому она принадлежит.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "claim_mitten",
+        "a": "It is my mitten.",
+        "b": "I think that blue mitten is mine.",
+        "result": "Воспитательница проверяет пару и возвращает тебе варежку.",
+        "effect": {
+          "happiness": 1
+        },
+        "error": "It are my mitten."
+      },
+      {
+        "id": "ask_owner",
+        "a": "Whose mitten is this?",
+        "b": "Does anyone know whose mitten this is?",
+        "result": "Вы вместе сверяете метки на варежках. Соня находит свою пару, а ты забираешь свою.",
+        "effect": {
+          "support": 1
+        }
+      }
+    ],
+    "rule": "It is называет предмет и владельца; whose спрашивает, кому он принадлежит.",
+    "target": "possessive_reference",
+    "hint": "Сообщить своё или спросить владельца?"
+  },
+  {
+    "id": "sch3",
+    "age": [
+      7,
+      10
+    ],
+    "title": "Команда для эстафеты",
+    "story": "Вы с Дашей бежите эстафету вдвоём. Нужно решить, кто стартует, а кто финиширует.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "hero_first",
+        "a": "I will run first.",
+        "b": "I'll start the relay and hand over to you.",
+        "result": "Даша ждёт на втором этапе. Тебе предстоит стартовать.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "add": [
+          "sch_team"
+        ]
+      },
+      {
+        "id": "dasha_first",
+        "a": "You will run first.",
+        "b": "You can start the relay and I'll take the second leg.",
+        "result": "Даша выбирает первый этап, а ты записываешься на следующий.",
+        "effect": {
+          "knowledge": 1
+        },
+        "error": "You will to run first."
+      }
+    ],
+    "rule": "I — стартуешь ты. You — стартует Даша. После will ставим run без to.",
+    "target": "subject_reference",
+    "hint": "Who starts the race?",
+    "blocks": true
+  },
+  {
+    "id": "sch4",
+    "age": [
+      8,
+      12
+    ],
+    "title": "Контрольная и тренировка",
+    "story": "Тренер назначил тренировку в день контрольной. Ты можешь объяснить, что не успеваешь, или попросить перенести тренировку.",
+    "topic": "study",
+    "requires": [],
+    "choices": [
+      {
+        "id": "cant_train",
+        "a": "I can't come to training today.",
+        "b": "I won't be able to make training today because I have a test.",
+        "result": "Тренер отмечает отсутствие и присылает расписание следующей тренировки.",
+        "effect": {
+          "load": -1,
+          "knowledge": 1
+        },
+        "error": "I don't can come today."
+      },
+      {
+        "id": "move_training",
+        "a": "Can we train tomorrow?",
+        "b": "Could we move my session to tomorrow after the test?",
+        "result": "Тренер предлагает свободное время на завтра.",
+        "effect": {
+          "support": 1,
+          "load": 1
+        }
+      }
+    ],
+    "rule": "После can используется начальная форма глагола без do.",
+    "target": "modal_can",
+    "hint": "Can уже помогает глаголу."
+  },
+  {
+    "id": "sch5",
+    "age": [
+      9,
+      13
+    ],
+    "title": "Экскурсия по району",
+    "story": "Класс выбирает маршрут по району. Ты знаешь безопасную дорогу через сквер и можешь предложить её или попросить идти по главной улице.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "park_route",
+        "a": "Let's go through the park.",
+        "b": "We could take the path through the park; it's shorter and busy with families.",
+        "result": "Учитель проверяет путь и ведёт класс через сквер.",
+        "effect": {
+          "happiness": 1,
+          "knowledge": 1
+        },
+        "error": "Let's to go through the park."
+      },
+      {
+        "id": "main_street",
+        "a": "Let's use the main street.",
+        "b": "I'd feel safer if we stayed on the main street with the crossing lights.",
+        "result": "Класс идёт по главной улице и переходит дорогу на светофоре.",
+        "effect": {
+          "support": 1
+        }
+      }
+    ],
+    "rule": "После let's ставится глагол без to.",
+    "target": "infinitive",
+    "hint": "Let's + действие."
+  },
+  {
+    "id": "sch6",
+    "age": [
+      10,
+      14
+    ],
+    "title": "Кружок робототехники",
+    "story": "В школьном чате набирают команду на кружок робототехники. Ты можешь сказать, что умеешь собирать простые модели, или попросить сначала попробовать.",
+    "topic": "hobby",
+    "requires": [],
+    "choices": [
+      {
+        "id": "share_skill",
+        "a": "I can build a small robot.",
+        "b": "I've built simple models, so I can help with the frame.",
+        "result": "Одноклассник предлагает тебе собирать корпус первой модели.",
+        "effect": {
+          "skill": 1,
+          "knowledge": 1
+        },
+        "add": [
+          "sch_robot"
+        ]
+      },
+      {
+        "id": "try_first",
+        "a": "Can I try before I join?",
+        "b": "Could I come to one session before deciding whether to join?",
+        "result": "Руководитель кружка приглашает тебя на пробное занятие.",
+        "effect": {
+          "support": 1,
+          "happiness": 1
+        },
+        "error": "Can I tries before I join?"
+      }
+    ],
+    "rule": "После can глагол остаётся в начальной форме.",
+    "target": "modal_can",
+    "hint": "После can не добавляй -s."
+  },
+  {
+    "id": "sch7",
+    "age": [
+      11,
+      15
+    ],
+    "title": "Общий проект",
+    "story": "Для школьного проекта нужны фотографии двора и короткий текст. Ты можешь предложить свою помощь с фотографиями или попросить распределить задачи.",
+    "topic": "study",
+    "requires": [],
+    "choices": [
+      {
+        "id": "offer_photos",
+        "a": "I can take the photos.",
+        "b": "I can photograph the courtyard, if that helps the project.",
+        "result": "Одноклассники отдают тебе камеру и записывают фотографии за тобой.",
+        "effect": {
+          "skill": 1,
+          "support": 1
+        },
+        "add": [
+          "sch_project"
+        ]
+      },
+      {
+        "id": "divide_work",
+        "a": "Let's divide the work.",
+        "b": "Could we split the tasks before we start?",
+        "result": "Команда распределяет фотографии, текст и оформление между всеми.",
+        "effect": {
+          "knowledge": 1,
+          "load": -1
+        },
+        "error": "Let's divided the work."
+      }
+    ],
+    "rule": "После let's нужен глагол в начальной форме.",
+    "target": "infinitive",
+    "hint": "Предложение совместного действия."
+  },
+  {
+    "id": "sch8",
+    "age": [
+      12,
+      16
+    ],
+    "title": "Соседский щенок",
+    "story": "Соседка попросила помочь найти щенка, который выбежал во двор. Ты можешь спросить, где его видели, или сообщить, что заметил его у подъезда.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "ask_seen",
+        "a": "Where did you see him?",
+        "b": "Where was the last place you saw the puppy?",
+        "result": "Соседка указывает на дорожку к подъезду, и вы вместе идут туда.",
+        "effect": {
+          "support": 1,
+          "knowledge": 1
+        },
+        "error": "Where you saw him?"
+      },
+      {
+        "id": "report_puppy",
+        "a": "I saw him by the entrance.",
+        "b": "I spotted him near the entrance a few minutes ago.",
+        "result": "Соседка зовёт щенка, и он выбегает из-за лавки.",
+        "effect": {
+          "happiness": 2
+        }
+      }
+    ],
+    "rule": "В вопросе о прошлом did ставится перед подлежащим, а основной глагол возвращается к начальной форме.",
+    "target": "past_questions",
+    "hint": "Вспомни порядок слов с did."
+  },
+  {
+    "id": "sch9",
+    "age": [
+      13,
+      17
+    ],
+    "title": "Подготовка к экзамену",
+    "story": "Вы с одноклассником готовитесь к экзамену в библиотеке. Он предлагает заниматься до закрытия, а ты можешь согласиться или попросить сделать перерыв.",
+    "topic": "study",
+    "requires": [],
+    "choices": [
+      {
+        "id": "study_long",
+        "a": "I can study until six.",
+        "b": "I can stay until six, as long as we take a short break first.",
+        "result": "Одноклассник ставит таймер на перерыв и готовит материалы до шести.",
+        "effect": {
+          "knowledge": 2,
+          "load": 1
+        },
+        "error": "I can to study until six."
+      },
+      {
+        "id": "short_break",
+        "a": "Let's take a break now.",
+        "b": "Could we pause for ten minutes and then go over the last chapter?",
+        "result": "Одноклассник соглашается на перерыв, после которого вы продолжаете повторение.",
+        "effect": {
+          "happiness": 1,
+          "load": -1
+        }
+      }
+    ],
+    "rule": "После can глагол идёт без to.",
+    "target": "modal_can",
+    "hint": "Can уже образует конструкцию."
+  },
+  {
+    "id": "sch10",
+    "age": [
+      14,
+      18
+    ],
+    "title": "Справка для секции",
+    "story": "Тренер просит принести справку перед соревнованиями. Ты можешь сказать, что уже записался к врачу, или спросить, можно ли принести справку позже.",
+    "topic": "health",
+    "requires": [],
+    "choices": [
+      {
+        "id": "appointment",
+        "a": "I have a doctor's appointment on Friday.",
+        "b": "I've booked a doctor's appointment for Friday, so I'll bring the note afterward.",
+        "result": "Тренер записывает, что справка будет после пятницы.",
+        "effect": {
+          "support": 1,
+          "load": -1
+        },
+        "error": "I has a doctor's appointment on Friday."
+      },
+      {
+        "id": "ask_later",
+        "a": "Can I bring it next week?",
+        "b": "Would it be all right if I brought the note next week?",
+        "result": "Тренер разрешает принести документ на следующей неделе.",
+        "effect": {
+          "support": 1
+        }
+      }
+    ],
+    "rule": "С I используется have, а has — с he или she.",
+    "target": "subject_verb_agreement",
+    "hint": "Сверь подлежащее: I."
+  },
+  {
+    "id": "sch11",
+    "age": [
+      5,
+      8
+    ],
+    "title": "Хлеб для уток",
+    "story": "По дороге домой мама предлагает покормить уток в пруду. У тебя есть немного зерна, и ты можешь предложить поделиться или попросить сначала посмотреть на уток.",
+    "topic": "family",
+    "label": "RU",
+    "requires": [],
+    "choices": [
+      {
+        "id": "share_grain",
+        "label": "Дать маме часть зерна и кормить уток вместе.",
+        "result": "Мама улыбается, и вы по очереди бросаете зёрна у берега.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        }
+      },
+      {
+        "id": "watch_first",
+        "label": "Понаблюдать за утками, прежде чем подойти.",
+        "result": "Вы тихо садитесь на скамейку и замечаете утят у камышей.",
+        "effect": {
+          "knowledge": 1,
+          "load": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "sch12",
+    "age": [
+      7,
+      11
+    ],
+    "title": "Пирог у бабушки",
+    "story": "Бабушка достала яблочный пирог и предлагает тебе кусок. Ты можешь попросить небольшой кусок или отказаться, потому что уже сыт.",
+    "topic": "family",
+    "label": "RU",
+    "requires": [],
+    "choices": [
+      {
+        "id": "small_piece",
+        "label": "Попросить маленький кусочек пирога.",
+        "result": "Бабушка отрезает тонкий кусок и оставляет остальное на потом.",
+        "effect": {
+          "happiness": 1
+        }
+      },
+      {
+        "id": "already_full",
+        "label": "Сказать, что ты уже сыт, и поблагодарить.",
+        "result": "Бабушка убирает пирог, а ты помогаешь ей налить чай.",
+        "effect": {
+          "support": 1,
+          "health": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "sch13",
+    "age": [
+      9,
+      13
+    ],
+    "title": "Дорога до школы",
+    "story": "Соседский мальчик предлагает идти до школы вместе. Ты можешь согласиться встретиться у подъезда или сообщить, что сегодня идёшь с семьёй.",
+    "topic": "neighborhood",
+    "label": "RU",
+    "requires": [],
+    "choices": [
+      {
+        "id": "meet_neighbor",
+        "label": "Договориться встретиться у подъезда утром.",
+        "result": "На следующее утро сосед ждёт тебя у входа, и вы идёте вместе.",
+        "effect": {
+          "happiness": 1,
+          "support": 1
+        },
+        "add": [
+          "sch_neighbor"
+        ]
+      },
+      {
+        "id": "family_walk",
+        "label": "Сказать, что сегодня ты идёшь с семьёй.",
+        "result": "Сосед машет тебе рукой, а семья провожает тебя до школы.",
+        "effect": {
+          "support": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "sch14",
+    "age": [
+      10,
+      16
+    ],
+    "title": "Дворовая площадка",
+    "story": "Во дворе дети делятся на команды для игры в мяч. Ты можешь предложить включить младшего соседа в свою команду или уступить ему первый удар.",
+    "topic": "neighborhood",
+    "label": "RU",
+    "requires": [],
+    "choices": [
+      {
+        "id": "include_child",
+        "label": "Позвать младшего соседа в свою команду.",
+        "result": "Ребята освобождают ему место, и игра начинается с полными командами.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        }
+      },
+      {
+        "id": "first_kick",
+        "label": "Дать ему первым ударить по мячу.",
+        "result": "Мальчик делает первый удар, а остальные подбадривают его.",
+        "effect": {
+          "support": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "sch15",
+    "age": [
+      7,
+      7
+    ],
+    "title": "Первый день в школе",
+    "story": "Утром ты приходишь в класс с новым рюкзаком. Учительница показывает, где повесить куртку, а одноклассник предлагает выбрать парту.",
+    "topic": "study",
+    "requires": [],
+    "result": "Ты находишь свою парту, раскладываешь тетради, а одноклассник показывает, где лежат карандаши.",
+    "effect": {
+      "happiness": 1,
+      "knowledge": 1
+    },
+    "add": [
+      "sch_firstday"
+    ]
+  },
+  {
+    "id": "sch16",
+    "age": [
+      7,
+      12
+    ],
+    "title": "Снег во дворе",
+    "story": "После снегопада сосед зовёт тебя лепить снеговика. Ты можешь позвать ещё ребят или предложить сделать его вдвоём у свободной площадки.",
+    "topic": "neighborhood",
+    "requires": [],
+    "choices": [
+      {
+        "id": "snow_group",
+        "a": "Let's make a snowman together.",
+        "b": "Why don't we invite the other kids and build one together?",
+        "result": "Соседи присоединяются, а дворник благодарит вас за свободный проход к двери.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "error": "Let's making a snowman."
+      },
+      {
+        "id": "snow_pair",
+        "a": "Let's make it here, just us.",
+        "b": "We could use the open corner and build it just the two of us.",
+        "result": "Вы лепите снеговика вдвоём на свободной площадке и не перекрываете дорожку.",
+        "effect": {
+          "happiness": 1,
+          "support": 1
+        }
+      }
+    ],
+    "rule": "После let’s нужен глагол без окончания -ing.",
+    "target": "infinitive",
+    "hint": "Let’s + начальная форма."
+  },
+  {
+    "id": "sch17",
+    "age": [
+      11,
+      16
+    ],
+    "title": "Подготовка команды",
+    "story": "После школьного турнира команда договаривается о тренировке. Ты предлагаешь приносить воду и отмечать результаты каждого упражнения.",
+    "topic": "hobby",
+    "requires": [
+      "sch_robot"
+    ],
+    "result": "Ребята назначают следующую встречу; твой список помогает команде отследить, какие детали уже собраны.",
+    "effect": {
+      "skill": 1,
+      "support": 1
+    },
+    "add": [
+      "sch_plan"
+    ]
+  },
+  {
+    "id": "sch18",
+    "age": [
+      12,
+      18
+    ],
+    "title": "Показ проекта",
+    "story": "На школьной выставке команда показывает готового робота. Ты рассказываешь гостям, как фотографии и список деталей помогли собрать корпус.",
+    "topic": "study",
+    "requires": [
+      "sch_plan"
+    ],
+    "result": "Учитель задаёт вопрос о растениях, и команда вместе объясняет свой выбор.",
+    "effect": {
+      "knowledge": 2,
+      "happiness": 1
+    },
+    "add": [
+      "sch_presented"
+    ]
+  },
+  {
+    "id": "sch19",
+    "age": [
+      8,
+      16
+    ],
+    "title": "Повторение перед контрольной",
+    "story": "Одноклассник предлагает готовиться к контрольным вместе с нового учебного года. Ты можешь предложить начать прямо сейчас.",
+    "topic": "study",
+    "requires": [],
+    "choices": [
+      {
+        "id": "schedule_study",
+        "a": "Let's start next school year.",
+        "b": "Let's begin studying together next school year.",
+        "result": "Одноклассник отвечает, что принесёт конспект и встретит тебя у библиотеки.",
+        "effect": {
+          "knowledge": 1,
+          "support": 1
+        },
+        "schedule": "sch20",
+        "error": "Let's starts next school year."
+      },
+      {
+        "id": "study_now",
+        "a": "Can we study now?",
+        "b": "Could we go over one chapter together before we leave today?",
+        "result": "Вы садитесь за соседнюю парту и повторяете одну главу.",
+        "effect": {
+          "knowledge": 1
+        }
+      }
+    ],
+    "rule": "Next school year переносит начало занятий на следующий учебный год. Now означает сейчас. После let’s ставим глагол без -s.",
+    "target": "modal_can",
+    "hint": "When do you want to start?"
+  },
+  {
+    "id": "sch20",
+    "age": [
+      15,
+      18
+    ],
+    "title": "Учебная встреча",
+    "story": "На следующий год одноклассник приходит в библиотеку с конспектом, как и обещал. Вы разбираете трудную тему перед занятиями.",
+    "topic": "study",
+    "scheduled": true,
+    "result": "Вы решаете несколько задач и договариваетесь обменяться заметками после урока.",
+    "effect": {
+      "knowledge": 2,
+      "support": 1
+    }
+  }
+]

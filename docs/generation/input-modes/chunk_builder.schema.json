@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Languagochi learning — chunk_builder",
+  "allOf": [
+    {
+      "$ref": "common.schema.json"
+    },
+    {
+      "properties": {
+        "input_mode": {
+          "const": "chunk_builder"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "max_chunks": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "chunks": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/element"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "max_chunks",
+            "chunks"
+          ],
+          "additionalProperties": false
+        },
+        "answers": {
+          "items": {
+            "properties": {
+              "selection": {
+                "minItems": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "resolution": {
+                      "enum": [
+                        "correct",
+                        "form_error"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "selection": {
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

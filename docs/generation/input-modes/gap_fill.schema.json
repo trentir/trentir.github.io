@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Languagochi learning — gap_fill",
+  "allOf": [
+    {
+      "$ref": "common.schema.json"
+    },
+    {
+      "properties": {
+        "input_mode": {
+          "const": "gap_fill"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "template_en": {
+              "type": "string",
+              "pattern": "^[^{}]*\\{gap\\}[^{}]*$"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/element"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "template_en",
+            "options"
+          ],
+          "additionalProperties": false
+        },
+        "answers": {
+          "items": {
+            "properties": {
+              "selection": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

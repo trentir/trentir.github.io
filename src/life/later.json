@@ -1,0 +1,666 @@
+[
+  {
+    "id": "late1",
+    "age": [
+      42,
+      85
+    ],
+    "title": "Новая смена",
+    "story": "В библиотеке ищут человека на спокойные утренние смены. Координатор уточняет, что для тебя важнее.",
+    "topic": "work",
+    "requires": [],
+    "choices": [
+      {
+        "id": "steady",
+        "a": "I want a steady schedule.",
+        "b": "I would prefer predictable hours, even if the role is smaller.",
+        "result": "Координатор предлагает тебе постоянные утренние часы.",
+        "effect": {
+          "happiness": 2,
+          "money": 1
+        },
+        "add": [
+          "late_steady"
+        ],
+        "schedule": "late15",
+        "error": "I wants a steady schedule."
+      },
+      {
+        "id": "flex",
+        "a": "I want flexible hours.",
+        "b": "I would rather cover occasional shifts when the team needs help.",
+        "result": "Координатор добавляет тебя в список подмен.",
+        "effect": {
+          "support": 2,
+          "money": 1
+        },
+        "add": [
+          "late_flex"
+        ]
+      }
+    ],
+    "rule": "После I используем want, без окончания -s.",
+    "target": "subject_verb_agreement",
+    "hint": "I + want"
+  },
+  {
+    "id": "late2",
+    "age": [
+      43,
+      85
+    ],
+    "title": "Соседский сад",
+    "story": "Соседи собираются выращивать овощи на пустом участке. Тебя зовут присоединиться.",
+    "topic": "hobby",
+    "requires": [],
+    "choices": [
+      {
+        "id": "join",
+        "a": "I can help on Saturdays.",
+        "b": "I can help on Saturdays if you still need volunteers.",
+        "result": "Соседка записывает тебя на субботу и показывает грядку.",
+        "effect": {
+          "happiness": 2,
+          "support": 2
+        },
+        "schedule": "late18",
+        "error": "I can helps on Saturdays."
+      },
+      {
+        "id": "maybe",
+        "a": "I can't help every week.",
+        "b": "I can't promise every week, but I can come once a month.",
+        "result": "Соседка оставляет тебе место для редких визитов.",
+        "effect": {
+          "happiness": 1,
+          "support": 1
+        }
+      }
+    ],
+    "rule": "После can глагол стоит без окончания.",
+    "target": "modal_base_verb",
+    "hint": "can + verb"
+  },
+  {
+    "id": "late3",
+    "age": [
+      44,
+      85
+    ],
+    "title": "Встреча выпускников",
+    "story": "Однокурсники собираются в кафе и спрашивают, придёшь ли ты с партнёром.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "both",
+        "a": "We are coming together.",
+        "b": "We are both coming, so please save two seats.",
+        "result": "Организатор бронирует два места рядом.",
+        "effect": {
+          "happiness": 2,
+          "support": 1
+        },
+        "error": "We is coming together."
+      },
+      {
+        "id": "solo",
+        "a": "I am coming alone.",
+        "b": "I will come by myself; my partner has other plans.",
+        "result": "Для тебя оставляют одно место, и бывший однокурсник садится рядом.",
+        "effect": {
+          "happiness": 1,
+          "support": 1
+        }
+      }
+    ],
+    "rule": "С we используем are.",
+    "target": "be_agreement",
+    "hint": "we + are"
+  },
+  {
+    "id": "late4",
+    "age": [
+      45,
+      85
+    ],
+    "title": "Проверка давления",
+    "story": "Медсестра измерила давление и предлагает выбрать следующий шаг.",
+    "topic": "health",
+    "requires": [],
+    "choices": [
+      {
+        "id": "check",
+        "a": "I will check it again next month.",
+        "b": "I will make another appointment next month to track the change.",
+        "result": "Медсестра записывает повторный приём и выдаёт дневник измерений.",
+        "effect": {
+          "health": 2,
+          "load": 1
+        },
+        "error": "I will checks it again next month."
+      },
+      {
+        "id": "home",
+        "a": "I will check it at home.",
+        "b": "I will monitor it at home and call if the readings rise.",
+        "result": "Медсестра объясняет, какие показатели записывать.",
+        "effect": {
+          "health": 1,
+          "knowledge": 1
+        }
+      }
+    ],
+    "rule": "После will используем начальную форму глагола.",
+    "target": "future_will",
+    "hint": "will + verb"
+  },
+  {
+    "id": "late5",
+    "age": [
+      46,
+      85
+    ],
+    "title": "Клуб чтения",
+    "story": "В районном клубе выбирают книгу для следующей встречи.",
+    "topic": "hobby",
+    "requires": [],
+    "choices": [
+      {
+        "id": "suggest",
+        "a": "I have read this book.",
+        "b": "I have read this book, and I can lead the discussion.",
+        "result": "Участники просят тебя подготовить вопросы к встрече.",
+        "effect": {
+          "knowledge": 2,
+          "support": 1
+        },
+        "error": "I has read this book."
+      },
+      {
+        "id": "new",
+        "a": "I haven't read it yet.",
+        "b": "I haven't read it yet, so I would like to hear your recommendations.",
+        "result": "Участница предлагает тебе свой экземпляр и список похожих книг.",
+        "effect": {
+          "knowledge": 1,
+          "support": 2
+        }
+      }
+    ],
+    "rule": "С I в Present Perfect используем have.",
+    "target": "present_perfect",
+    "hint": "I have"
+  },
+  {
+    "id": "late6",
+    "age": [
+      47,
+      85
+    ],
+    "title": "Соседу нужна помощь",
+    "story": "Сосед просит помочь донести покупки. Ты не уверен, успеешь ли до дождя.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "offer",
+        "a": "I can carry the bags now.",
+        "b": "I can carry the bags now, before the rain starts.",
+        "result": "Сосед передаёт тебе лёгкие сумки и благодарит у подъезда.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        },
+        "error": "I can carries the bags now."
+      },
+      {
+        "id": "later",
+        "a": "I can help later today.",
+        "b": "I can help later today, after my appointment.",
+        "result": "Сосед договаривается встретиться после твоего приёма.",
+        "effect": {
+          "support": 1,
+          "health": 1
+        }
+      }
+    ],
+    "rule": "После can используем carry, а не carries.",
+    "target": "modal_base_verb",
+    "hint": "can + carry"
+  },
+  {
+    "id": "late7",
+    "age": [
+      48,
+      85
+    ],
+    "title": "Волонтёрская смена",
+    "story": "В центре района выбирают задачу на благотворительной ярмарке.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "organize",
+        "a": "I will organize the tables.",
+        "b": "I will organize the tables so visitors can move easily.",
+        "result": "Координатор доверяет тебе планировку и помогает расставить столы.",
+        "effect": {
+          "support": 2,
+          "skill": 1
+        },
+        "error": "I will organizes the tables."
+      },
+      {
+        "id": "welcome",
+        "a": "I will welcome visitors.",
+        "b": "I will welcome visitors and show them where to go.",
+        "result": "Посетители получают понятные подсказки у входа.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        }
+      }
+    ],
+    "rule": "После will глагол не получает -s.",
+    "target": "future_will",
+    "hint": "will organize"
+  },
+  {
+    "id": "late8",
+    "age": [
+      49,
+      85
+    ],
+    "title": "Разговор о лекарствах",
+    "story": "Врач хочет знать, принимаешь ли ты новое лекарство регулярно.",
+    "topic": "health",
+    "requires": [],
+    "choices": [
+      {
+        "id": "daily",
+        "a": "I take it every day.",
+        "b": "I take it every day, as the label says.",
+        "result": "Врач отмечает регулярный приём и продолжает наблюдение.",
+        "effect": {
+          "health": 2
+        }
+      },
+      {
+        "id": "sometimes",
+        "a": "I don't take it every day.",
+        "b": "I don't take it every day because I sometimes forget.",
+        "result": "Врач предлагает поставить напоминание и обсудить режим.",
+        "effect": {
+          "health": 1,
+          "knowledge": 1
+        },
+        "error": "I doesn't take it daily."
+      }
+    ],
+    "rule": "С I отрицание строится через don't.",
+    "target": "present_simple_negation",
+    "hint": "I don't"
+  },
+  {
+    "id": "late9",
+    "age": [
+      50,
+      85
+    ],
+    "title": "Новая роль",
+    "story": "В местном музее нужен наставник для молодых экскурсоводов. Руководитель обсуждает, что ты готов делать.",
+    "topic": "work",
+    "requires": [],
+    "choices": [
+      {
+        "id": "coach",
+        "a": "I can teach new guides.",
+        "b": "I can mentor new guides and give them feedback after tours.",
+        "result": "Руководитель знакомит тебя с двумя новичками.",
+        "effect": {
+          "skill": 1,
+          "support": 2
+        },
+        "error": "I can teaches new guides."
+      },
+      {
+        "id": "prepare",
+        "a": "I can prepare tour notes.",
+        "b": "I can prepare clear notes, though I prefer not to lead the training.",
+        "result": "Новички получают от тебя полезные заметки.",
+        "effect": {
+          "knowledge": 2,
+          "support": 1
+        }
+      }
+    ],
+    "rule": "После can используем teach без -es.",
+    "target": "modal_base_verb",
+    "hint": "can teach"
+  },
+  {
+    "id": "late10",
+    "age": [
+      51,
+      85
+    ],
+    "title": "Вечерний маршрут",
+    "story": "Друзья предлагают прогуляться после ужина. На улице прохладно.",
+    "topic": "health",
+    "requires": [],
+    "choices": [
+      {
+        "id": "short",
+        "a": "Let's walk for twenty minutes.",
+        "b": "Let's take a short walk and turn back if I feel tired.",
+        "result": "Друг выбирает ровный короткий маршрут и идёт рядом.",
+        "effect": {
+          "health": 2,
+          "happiness": 1
+        },
+        "error": "Let's walks for twenty minutes."
+      },
+      {
+        "id": "long",
+        "a": "Let's walk to the park.",
+        "b": "Let's walk to the park; I feel well enough for a longer route.",
+        "result": "Компания проходит до парка и возвращается спокойным темпом.",
+        "effect": {
+          "health": 2,
+          "happiness": 2
+        }
+      }
+    ],
+    "rule": "После let's используем начальную форму.",
+    "target": "imperative",
+    "hint": "Let's walk"
+  },
+  {
+    "id": "late11",
+    "age": [
+      52,
+      81
+    ],
+    "title": "Первый разговор",
+    "story": "В центре района просят помочь новичку освоиться с волонтёрством.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "welcome",
+        "label": "Познакомиться и показать новичку помещение.",
+        "result": "Новичок запоминает твоё имя и просит прийти снова.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        },
+        "add": [
+          "late_mentor_intro"
+        ]
+      },
+      {
+        "id": "task",
+        "label": "Передать ему список дел на сегодня.",
+        "result": "Новичок получает понятный список задач.",
+        "effect": {
+          "support": 1,
+          "knowledge": 1
+        },
+        "add": [
+          "late_mentor_intro"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late12",
+    "age": [
+      52,
+      85
+    ],
+    "title": "Первый совет",
+    "story": "Новичок уже пришёл на смену и спрашивает, как общаться с посетителями.",
+    "topic": "people",
+    "requires": [
+      "late_mentor_intro"
+    ],
+    "choices": [
+      {
+        "id": "listen",
+        "label": "Посоветовать сначала выслушать посетителя.",
+        "result": "Новичок пробует совет и благодарит тебя за поддержку.",
+        "effect": {
+          "support": 2,
+          "skill": 1
+        },
+        "add": [
+          "late_mentor_listen"
+        ]
+      },
+      {
+        "id": "script",
+        "label": "Дать ему готовую приветственную фразу.",
+        "result": "Новичок увереннее встречает первых гостей.",
+        "effect": {
+          "knowledge": 1,
+          "support": 1
+        },
+        "add": [
+          "late_mentor_listen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "late13",
+    "age": [
+      52,
+      85
+    ],
+    "title": "Самостоятельная смена",
+    "story": "Через неделю новичок ведёт смену самостоятельно и зовёт тебя посмотреть.",
+    "topic": "people",
+    "requires": [
+      "late_mentor_listen"
+    ],
+    "choices": [
+      {
+        "id": "praise",
+        "label": "Отметить, что он уже справляется сам.",
+        "result": "Новичок улыбается и берёт следующую смену без сопровождения.",
+        "effect": {
+          "support": 2,
+          "happiness": 2
+        }
+      },
+      {
+        "id": "offer",
+        "label": "Предложить быть рядом, если понадобится помощь.",
+        "result": "Новичок соглашается и спокойно продолжает работу.",
+        "effect": {
+          "support": 1,
+          "happiness": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "late14",
+    "age": [
+      53,
+      85
+    ],
+    "title": "Праздник двора",
+    "story": "Соседи планируют летний праздник и распределяют обязанности.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "music",
+        "label": "Взять на себя музыку и расписание выступлений.",
+        "result": "Соседка вешает подготовленное тобой расписание у входа.",
+        "effect": {
+          "happiness": 2,
+          "support": 2
+        }
+      },
+      {
+        "id": "food",
+        "label": "Помочь разложить еду и напитки.",
+        "result": "Гости находят угощение, а сосед благодарит тебя за помощь.",
+        "effect": {
+          "support": 2,
+          "health": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "late15",
+    "age": [
+      54,
+      85
+    ],
+    "title": "Утро в библиотеке",
+    "story": "За год постоянных утренних смен ты хорошо узнал читателей.",
+    "topic": "health",
+    "requires": [],
+    "scheduled": true,
+    "result": "Теперь тебе доверяют вести утренний читательский клуб.",
+    "effect": {
+      "health": 2,
+      "happiness": 1
+    },
+    "add": [
+      "late_reader_club"
+    ]
+  },
+  {
+    "id": "late16",
+    "age": [
+      55,
+      85
+    ],
+    "title": "Слуховой контроль",
+    "story": "На плановом осмотре специалист проверяет слух и объясняет результаты.",
+    "topic": "health",
+    "requires": [],
+    "result": "Специалист советует беречь слух и назначает контрольный осмотр.",
+    "effect": {
+      "health": 1,
+      "knowledge": 1
+    }
+  },
+  {
+    "id": "late17",
+    "age": [
+      56,
+      85
+    ],
+    "title": "Семейный архив",
+    "story": "Ты собираешь семейные фотографии и записываешь истории к ним.",
+    "topic": "hobby",
+    "requires": [],
+    "result": "Родные читают подписи и делятся своими воспоминаниями.",
+    "effect": {
+      "happiness": 2,
+      "support": 2
+    },
+    "add": [
+      "late_family_archive"
+    ]
+  },
+  {
+    "id": "late18",
+    "age": [
+      57,
+      85
+    ],
+    "title": "Общий урожай",
+    "story": "Через год соседи снова встречаются на участке.",
+    "topic": "hobby",
+    "requires": [],
+    "scheduled": true,
+    "result": "Тебя благодарят за помощь по субботам и зовут выбрать новые сорта.",
+    "effect": {
+      "happiness": 2,
+      "support": 2,
+      "skill": 1
+    }
+  },
+  {
+    "id": "late19",
+    "age": [
+      58,
+      85
+    ],
+    "title": "Планы на отпуск",
+    "story": "Подруга предлагает поездку, но жильё нужно бронировать сегодня.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "confirm",
+        "a": "I will book my room today.",
+        "b": "I will book my room today, so you can reserve the train seats.",
+        "result": "Подруга бронирует места рядом, получив твоё подтверждение.",
+        "effect": {
+          "happiness": 2,
+          "money": -1
+        },
+        "error": "I will books my room today."
+      },
+      {
+        "id": "wait",
+        "a": "I won't book it today.",
+        "b": "I won't book today; I need to check my budget first.",
+        "result": "Подруга пока не покупает билеты и ждёт твоего ответа.",
+        "effect": {
+          "money": 1,
+          "knowledge": 1
+        }
+      }
+    ],
+    "rule": "После will используем начальную форму глагола.",
+    "target": "future_will",
+    "hint": "will book"
+  },
+  {
+    "id": "late20",
+    "age": [
+      59,
+      85
+    ],
+    "title": "Общий обед",
+    "story": "Знакомые зовут тебя на обед, каждый приносит одно блюдо.",
+    "topic": "people",
+    "requires": [],
+    "choices": [
+      {
+        "id": "bring",
+        "a": "I will bring a salad.",
+        "b": "I will bring a salad that everyone can share.",
+        "result": "Хозяйка ставит салат в центр стола, и гости угощаются.",
+        "effect": {
+          "support": 2,
+          "happiness": 1
+        },
+        "error": "I will brings a salad."
+      },
+      {
+        "id": "ask",
+        "a": "What can I bring?",
+        "b": "What can I bring that would be useful for the group?",
+        "result": "Хозяин просит тебя принести хлеб к общему столу.",
+        "effect": {
+          "support": 1,
+          "knowledge": 1
+        }
+      }
+    ],
+    "rule": "После will глагол не получает окончания -s.",
+    "target": "future_will",
+    "hint": "will bring"
+  }
+]

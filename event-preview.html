@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Languagochi · Просмотр событий</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f4f3eb;color:#173e38;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1420px,94%);margin:auto;padding:24px 0 56px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:20px} header strong{font-size:22px;letter-spacing:-.7px}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:24px;line-height:1.15;letter-spacing:-.65px}h2{font-size:27px;line-height:1.16;letter-spacing:-.7px}h3{font-size:16px}
+small,.muted{color:#536e69;font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input{background:white;padding:10px 13px;border:1px solid #d2dfd8;border-radius:12px}
+button{font-weight:600;cursor:pointer}button:hover,select:hover{border-color:#168473;background:#effaf4}button:disabled{opacity:.5;cursor:default}
+.primary,.primary:hover{background:#12634f;color:white}.gold,.gold:hover{background:#ffcf63;color:#263727;border-color:transparent}
+section,aside{background:white;border:1px solid #e1e4da;padding:22px;border-radius:24px;margin-bottom:16px;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(320px, .85fr) minmax(0,1.3fr);gap:18px;align-items:start}
+textarea{width:100%;resize:vertical;border:1px solid #d2dfd8;border-radius:12px;padding:12px;background:#fafbf8;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+#source{min-height:320px;height:53vh}#extra{min-height:100px}
+fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.65}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;margin:12px 0}
+.fields label{display:grid;gap:4px;font-size:13px;color:#536e69;min-width:0}.fields input,.fields select{width:100%;font-size:15px}
+.event-panel{height:clamp(340px,65vh,560px);overflow-y:auto;scrollbar-gutter:stable}
+.reply{font-size:19px;padding:16px;background:#edf6f1;border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
+.tip{padding:14px;background:#fff2cd;border-radius:13px;margin:12px 0;overflow-wrap:anywhere}
+.blocks,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.blocks button{padding:8px 13px}.assembly{min-height:76px;padding:10px;border:1px dashed #9eb9ae;border-radius:14px;background:#f8fbf8;margin:12px 0}
+.assembly button{background:#e2eee7;border-color:#c1d9cb}
+.stack{display:grid;gap:10px;margin:15px 0}.stack button{text-align:left}
+.tag{display:inline-block;background:#f0f3ec;padding:4px 10px;border-radius:10px;font-size:14px;margin:2px}
+.error{color:#953a31;background:#fff0eb;padding:12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ok{color:#12634f}.warn{color:#875819}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650}summary+*{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid #e4e9e3;overflow-wrap:anywhere}th{color:#536e69}
+code{font-size:12px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+#diagnostics{overflow:auto}#diagnostics p{margin:8px 0}
+.feed-entry{border-left:3px solid #248577;padding-left:14px;margin:12px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#source{height:35vh;min-height:180px}section,aside{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Languagochi</strong><span class="muted">Тестирование событий</span></header>
+<div class="layout">
+  <div>
+    <section>
+      <h1>Ответ генератора</h1>
+      <p class="muted">Вставь JSON события и загрузи его в игровой экран.</p>
+      <label for="source" class="muted">JSON события</label>
+      <textarea id="source" spellcheck="false" aria-label="JSON события"></textarea>
+      <div class="actions">
+        <button id="load" class="primary">Загрузить событие</button>
+        <button id="sample-choice">Пример диалога</button>
+        <button id="sample-auto">Пример без выбора</button>
+      </div>
+      <div id="validation" role="status"></div>
+      <details>
+        <summary>Дополнительные сущности</summary>
+        <p class="muted">Для новых ID из других шаблонов. Укажи начальное значение и допустимые значения состояния или диапазон шкалы. Затем загрузи событие снова.</p>
+        <textarea id="extra" spellcheck="false" aria-label="Дополнительные сущности" placeholder='{"state_id":{"label":"Название","values":["a","b"],"initial":"a","writable":true}}'>{}</textarea>
+      </details>
+    </section>
+    <section>
+      <div class="row"><h3>Начальное состояние</h3><button id="reset">Повторить событие</button></div>
+      <p class="muted">Изменение любого поля начинает новую попытку с заданными значениями.</p>
+      <fieldset id="settings">
+        <div id="fields" class="fields"></div>
+        <div class="fields">
+          <label>Бросок для исхода<select id="roll-mode"><option value="random">Случайный</option><option value="fixed">Фиксированный</option></select></label>
+          <label id="roll-label" hidden>Значение от 0 до 99,99<input type="number" id="roll" min="0" max="99.99" step="0.01" value="50"></label>
+        </div>
+      </fieldset>
+      <div id="availability"></div>
+      <div id="auto-controls"></div>
+    </section>
+  </div>
+  <div>
+    <div class="row"><h3>Игровой экран</h3><small id="meta"></small></div>
+    <section class="event-panel" id="preview" aria-label="Игровой экран"></section>
+    <section id="diagnostics">
+      <h3>Проверка события</h3>
+      <div id="outcome-info" aria-live="polite"></div>
+      <div id="state-changes"></div>
+      <details>
+        <summary>Условия, исходы и разметка ответов</summary>
+        <div id="inspection"></div>
+      </details>
+    </section>
+  </div>
+</div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+const scale = (label, initial, writable = true) => ({label, initial, min: 0, max: 100, writable});
+const state = (label, values, initial, writable = false) => ({label, values, initial, writable});
+const catalog = {
+  'stat.health': scale('Здоровье', 80),
+  'stat.wellbeing': scale('Удовлетворённость', 70),
+  'stat.knowledge': scale('Знания', 45),
+  'stat.support': scale('Поддержка', 55, false),
+  education_status: state('Образование', ['none', 'school_student'], 'school_student'),
+  load_band: state('Занятость', ['light','sustainable','high','overloaded'], 'sustainable'),
+  'peer.relationship_kind': state('Вид связи', ['friendship','shared_interest','mentorship','kinship','work','neighbor','care','romance'], 'friendship'),
+  'peer.relationship_contact': state('Контакт', ['active','occasional','remote','paused','lost'], 'active'),
+  'peer.relationship_closeness': state('Близость', ['distant','familiar','close','very_close'], 'familiar'),
+  'peer.relationship_trust': state('Доверие', ['low','neutral','high'], 'neutral', true),
+  'peer.relationship_tension': state('Напряжённость', ['calm','strained','in_conflict'], 'calm', true),
+  life_status: state('Состояние жизни', ['alive','deceased'], 'alive'),
+  health_condition: state('Состояние здоровья', ['active','recovering','managed','resolved'], 'resolved'),
+  interest_state: state('Увлечение', ['curious','active','paused','dropped'], 'active', true),
+  goal_state: state('План', ['considering','preparing','active','paused','completed','cancelled','failed'], 'active', true),
+  commitment_state: state('Обязательство', ['proposed','active','fulfilled','ended','breached'], 'active', true),
+  skill_level: state('Навык', ['none','basic','working','advanced','expert'], 'basic', true)
+};
+const names = {ambient:'Случайное',player_initiated:'Действие игрока',scheduled:'Назначенное',chain_step:'Этап цепочки'};
+const operators = {eq:'=',neq:'≠',gt:'>',gte:'≥',lt:'<',lte:'≤',in:'∈'};
+const definitions = new Map(Object.entries(catalog));
+let event = null, initial = {}, current = {}, age = 10, selected = [], shownHints = new Set();
+let result = null, feedback = '', usedRoll = null, usedChoice = null, usedAnswer = null;
+const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+const number = value => typeof value === 'number' && Number.isFinite(value);
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+const sequenceKey = ids => JSON.stringify(ids);
+
+function parseResponse(text) {
+  const cleaned = text.trim().replace(/^\uFEFF/, '');
+  const fenced = cleaned.match(/^```(?:json)?\s*\n([\s\S]*?)\n```\s*$/i);
+  return JSON.parse(fenced ? fenced[1] : cleaned);
+}
+
+function buildDefinitions(extra) {
+  if (!object(extra)) throw new Error('Дополнительные сущности должны быть JSON-объектом.');
+  const result = new Map(Object.entries(catalog));
+  for (const [id, def] of Object.entries(extra)) {
+    if (!object(def) || !nonempty(def.label) || typeof def.writable !== 'boolean') {
+      throw new Error('Сущность ' + id + ': нужны label, initial и writable.');
+    }
+    const valid = Array.isArray(def.values)
+      ? def.values.length > 0 && def.values.every(v => nonempty(v)) && new Set(def.values).size === def.values.length && def.values.includes(def.initial)
+      : number(def.initial) && number(def.min) && number(def.max) && def.min <= def.initial && def.initial <= def.max;
+    if (!valid) throw new Error('Сущность ' + id + ': проверьте допустимые значения и initial.');
+    result.set(id, def);
+  }
+  return result;
+}
+
+function validate(data, defs) {
+  const errors = [], warnings = [], refs = new Set();
+  const fail = (path, message) => errors.push(path + ' — ' + message);
+  const text = (value, path) => {if (!nonempty(value)) fail(path, 'ожидается непустая строка');};
+  function array(value, path) {
+    if (!Array.isArray(value)) {fail(path, 'ожидается массив'); return [];}
+    return value;
+  }
+  function lookup(id, path) {
+    if (!nonempty(id) || !defs.has(id)) {fail(path, 'неизвестная сущность ' + String(id) + '. Добавьте её в настройках.'); return null;}
+    refs.add(id);
+    return defs.get(id);
+  }
+  function condition(c, path) {
+    if (!object(c)) {fail(path, 'ожидается условие'); return;}
+    const def = lookup(c.entity, path + '.entity');
+    if (!hasOwn(operators, c.operator)) {fail(path, 'неизвестный оператор'); return;}
+    if (!def) return;
+    if (def.values && !['eq','neq','in'].includes(c.operator)) fail(path, 'сравнение порядка разрешено только для чисел');
+    const values = c.operator === 'in' ? c.value : [c.value];
+    if (!Array.isArray(values) || !values.length || values.some(v => def.values ? !def.values.includes(v) : !number(v))) {
+      fail(path + '.value', 'значение не соответствует типу сущности');
+    }
+  }
+  function outcome(o, path) {
+    if (!object(o)) {fail(path, 'ожидается объект исхода'); return;}
+    text(o.result_ru, path + '.result_ru');
+    if (o.reaction_en != null && typeof o.reaction_en !== 'string') fail(path + '.reaction_en', 'ожидается строка');
+    array(o.effects, path + '.effects').forEach((effect, i) => {
+      const ep = path + '.effects[' + i + ']';
+      if (!object(effect)) {fail(ep, 'ожидается эффект'); return;}
+      const def = lookup(effect.entity, ep + '.entity');
+      if (!def) return;
+      if (!def.writable) fail(ep, 'сущность доступна только для чтения');
+      if (effect.operation === 'adjust_stat') {
+        if (def.values || !number(effect.value)) fail(ep, 'числовой эффект требует шкалу и число');
+        const limits = {'stat.knowledge':[-2,3], 'stat.wellbeing':[-4,4]}[effect.entity];
+        if (limits && (effect.value < limits[0] || effect.value > limits[1])) warnings.push(ep + ' — за пределами предложенных в пробном промпте дельт');
+      } else if (effect.operation === 'shift_state') {
+        if (!def.values || ![-1,1].includes(effect.value)) fail(ep, 'сдвиг требует порядковое состояние и значение ±1');
+      } else fail(ep, 'неподдерживаемая операция ' + String(effect.operation));
+    });
+  }
+  if (!object(data)) return {errors:['Ожидается один JSON-объект события.'], warnings, refs};
+  for (const key of ['event_id','title_ru','context_ru']) text(data[key], key);
+  if (!hasOwn(names, data.origin)) fail('origin','неизвестный тип запуска');
+  if (!['choice','automatic'].includes(data.interaction)) fail('interaction','ожидается choice или automatic');
+  if (!Array.isArray(data.age) || data.age.length !== 2 || !data.age.every(Number.isInteger) || data.age[0] < 0 || data.age[1] < data.age[0]) fail('age','ожидаются два целых возраста [min,max]');
+  array(data.requires, 'requires').forEach((c,i) => condition(c, 'requires[' + i + ']'));
+  if (data.interaction === 'automatic') {
+    outcome(data.outcome,'outcome');
+    return {errors,warnings,refs};
+  }
+
+  const choices = new Set();
+  array(data.choices,'choices').forEach((c,i) => {
+    const path = 'choices[' + i + ']';
+    if (!object(c)) {fail(path,'ожидается объект'); return;}
+    text(c.id,path + '.id');
+    if (choices.has(c.id)) fail(path + '.id','повторяющийся ID');
+    choices.add(c.id);
+    text(c.intent_ru,path + '.intent_ru');
+    if (!Number.isInteger(c.base_chance) || c.base_chance < 0 || c.base_chance > 100) fail(path + '.base_chance','ожидается целое число 0–100');
+    let minChance = c.base_chance;
+    array(c.modifiers,path + '.modifiers').forEach((m,j) => {
+      const mp = path + '.modifiers[' + j + ']';
+      condition(m,mp);
+      if (!object(m) || !number(m.modifier)) fail(mp + '.modifier','ожидается число');
+      else minChance += Math.min(0,m.modifier);
+    });
+    outcome(c.success,path + '.success');
+    if (c.failure == null) {
+      if (minChance < 100) fail(path + '.failure','при возможной неудаче нужен исход failure');
+    } else outcome(c.failure,path + '.failure');
+  });
+  if (choices.size < 2) fail('choices','нужно минимум два намерения');
+  if (data.learning == null) return {errors,warnings,refs};
+  const l = data.learning;
+  if (!object(l)) {fail('learning','ожидается объект'); return {errors,warnings,refs};}
+  text(data.prompt_en,'prompt_en');
+  text(l.level,'learning.level');
+  const blocks = new Set();
+  array(l.blocks,'learning.blocks').forEach((b,i) => {
+    const path = 'learning.blocks[' + i + ']';
+    if (!object(b)) {fail(path,'ожидается объект');return;}
+    text(b.id,path + '.id'); text(b.text,path + '.text');
+    if (blocks.has(b.id)) fail(path,'повторяющийся ID блока');
+    blocks.add(b.id);
+  });
+  array(l.hints,'learning.hints').forEach((h,i) => {
+    if (!object(h)) fail('learning.hints[' + i + ']','ожидается объект');
+    else text(h.text_ru,'learning.hints[' + i + '].text_ru');
+  });
+  const sequences = new Set(), correct = new Set(), answerIds = new Set();
+  let errorsOfForm = 0;
+  array(l.answers,'learning.answers').forEach((a,i) => {
+    const path = 'learning.answers[' + i + ']';
+    if (!object(a)) {fail(path,'ожидается объект');return;}
+    text(a.id,path + '.id');
+    if (answerIds.has(a.id)) fail(path,'повторяющийся ID ответа');
+    answerIds.add(a.id);
+    const ids = array(a.blocks,path + '.blocks');
+    if (!ids.length || ids.some(id => !blocks.has(id))) fail(path + '.blocks','сборка должна состоять из существующих блоков');
+    if (new Set(ids).size !== ids.length) fail(path + '.blocks','один экземпляр блока используется один раз');
+    if (sequences.has(sequenceKey(ids))) fail(path,'одинаковая сборка размечена дважды');
+    sequences.add(sequenceKey(ids));
+    if (a.resolution === 'clarify') {
+      text(a.clarification_en,path + '.clarification_en');
+      if (a.choice_id != null) fail(path,'у уточнения choice_id должен быть null');
+    } else if (['correct','form_error'].includes(a.resolution)) {
+      if (!choices.has(a.choice_id)) fail(path + '.choice_id','неизвестное намерение');
+      if (a.resolution === 'correct') correct.add(a.choice_id);
+      else {
+        errorsOfForm++;
+        text(a.correction_en,path + '.correction_en');
+        text(a.explanation_ru,path + '.explanation_ru');
+      }
+    } else fail(path + '.resolution','неизвестный тип ответа');
+  });
+  choices.forEach(id => {if (!correct.has(id)) fail('learning.answers','нет корректной сборки для ' + id);});
+  if (!errorsOfForm) warnings.push('В разметке нет понятной ошибки формы.');
+  return {errors,warnings,refs};
+}
+
+function matches(condition, values) {
+  const actual = values[condition.entity], expected = condition.value;
+  switch (condition.operator) {
+    case 'eq': return actual === expected;
+    case 'neq': return actual !== expected;
+    case 'gt': return actual > expected;
+    case 'gte': return actual >= expected;
+    case 'lt': return actual < expected;
+    case 'lte': return actual <= expected;
+    case 'in': return expected.includes(actual);
+  }
+  return false;
+}
+function chance(choice, values) {
+  return clamp(choice.base_chance + choice.modifiers.reduce((sum,m) => sum + (matches(m,values) ? m.modifier : 0),0),0,100);
+}
+function applyEffects(effects, values, defs) {
+  const next = {...values};
+  for (const e of effects) {
+    const def = defs.get(e.entity);
+    if (e.operation === 'adjust_stat') next[e.entity] = clamp(next[e.entity] + e.value, def.min, def.max);
+    if (e.operation === 'shift_state') next[e.entity] = def.values[clamp(def.values.indexOf(next[e.entity]) + e.value, 0, def.values.length - 1)];
+  }
+  return next;
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function action(text, handler, className, disabled = false) {
+  const node = element('button',text,className);
+  node.type = 'button'; node.disabled = disabled; node.addEventListener('click',handler);
+  return node;
+}
+function table(headers, rows) {
+  const t = element('table'), thead = element('thead'), head = element('tr'), body = element('tbody');
+  headers.forEach(h => head.append(element('th',h)));
+  thead.append(head);
+  rows.forEach(row => {
+    const tr = element('tr');
+    row.forEach(cell => tr.append(element('td',String(cell ?? '—'))));
+    body.append(tr);
+  });
+  t.append(thead,body);
+  return t;
+}
+function labelOf(id) { return definitions.get(id)?.label || id; }
+function formatValue(value) {return Array.isArray(value) ? value.join(', ') : String(value);}
+function conditionText(c) {return labelOf(c.entity) + ' ' + operators[c.operator] + ' ' + formatValue(c.value);}
+function ageAllowed() {return age >= event.age[0] && age <= event.age[1];}
+function available() {return ageAllowed() && event.requires.every(c => matches(c,initial));}
+function words(ids) {
+  const blockMap = new Map(event.learning.blocks.map(b => [b.id,b.text]));
+  const joined = ids.map(id => blockMap.get(id)).join(' ').replace(/\s+([.,!?;:])/g,'$1');
+  return joined.charAt(0).toUpperCase()+joined.slice(1);
+}
+function resetAttempt() {
+  current = {...initial}; selected = []; shownHints = new Set(); result = null; feedback = ''; usedRoll = null; usedChoice = null; usedAnswer = null;
+  render();
+}
+function loadEvent() {
+  const status = byId('validation');
+  status.replaceChildren();
+  try {
+    const data = parseResponse(byId('source').value);
+    const defs = buildDefinitions(parseResponse(byId('extra').value || '{}'));
+    const check = validate(data,defs);
+    if (check.errors.length) throw new Error(check.errors.join('\n'));
+    definitions.clear(); defs.forEach((v,k) => definitions.set(k,v));
+    event = data;
+    initial = Object.fromEntries([...check.refs].map(id => [id, defs.get(id).initial]));
+    age = Math.floor((data.age[0]+data.age[1])/2);
+    status.append(element('p','Загружено · ' + data.event_id,'ok'));
+    check.warnings.forEach(w => status.append(element('p',w,'warn')));
+    renderFields();
+    resetAttempt();
+  } catch(error) {
+    event = null; byId('fields').replaceChildren(); byId('meta').textContent = '';
+    status.append(element('div',error.message,'error'));
+    render();
+  }
+}
+function field(name, control) {
+  const label = element('label',name); label.append(control); return label;
+}
+function renderFields() {
+  const fields = byId('fields'); fields.replaceChildren();
+  const ageInput = element('input');
+  ageInput.type = 'number'; ageInput.min = 0; ageInput.step = 1; ageInput.value = age;
+  ageInput.addEventListener('change',() => {
+    if (ageInput.value === '' || !Number.isInteger(Number(ageInput.value)) || Number(ageInput.value) < 0) {ageInput.value = age; return;}
+    age = Number(ageInput.value); resetAttempt();
+  });
+  fields.append(field('Возраст',ageInput));
+  for (const id of Object.keys(initial)) {
+    const def = definitions.get(id);
+    let control;
+    if (def.values) {
+      control = element('select');
+      for (const v of def.values) {const option = element('option',v); option.value = v; control.append(option);}
+    } else {
+      control = element('input'); control.type = 'number'; control.min = def.min; control.max = def.max; control.step = 'any';
+    }
+    control.value = initial[id];
+    control.addEventListener('change',() => {
+      if (!def.values && (control.value === '' || !Number.isFinite(Number(control.value)))) {control.value = initial[id]; return;}
+      initial[id] = def.values ? control.value : clamp(Number(control.value),def.min,def.max);
+      control.value = initial[id]; resetAttempt();
+    });
+    const label = field(def.label,control); label.title = id; fields.append(label);
+  }
+}
+function execute(choice, answer = null) {
+  if (!event || !available() || result) return;
+  const rollInput = byId('roll');
+  let draw = Math.random()*100;
+  if (byId('roll-mode').value === 'fixed') {
+    if (rollInput.value === '' || !rollInput.checkValidity() || Number(rollInput.value) >= 100) {
+      feedback = 'Укажи фиксированный бросок от 0 до 99,99.';
+      rollInput.reportValidity(); render(); return;
+    }
+    draw = Number(rollInput.value);
+  }
+  const p = chance(choice,initial), success = draw < p;
+  usedRoll = draw; usedChoice = choice; usedAnswer = answer;
+  result = success ? choice.success : choice.failure;
+  current = applyEffects(result.effects,initial,definitions);
+  feedback = ''; render();
+}
+function submit() {
+  if (result || !available()) return;
+  const answer = event.learning.answers.find(a => sequenceKey(a.blocks) === sequenceKey(selected));
+  if (!answer) {
+    feedback = 'Попробуй изменить реплику. Для этой сборки ответ не размечен.';
+    render(); return;
+  }
+  if (answer.resolution === 'clarify') {
+    feedback = answer.clarification_en; render(); return;
+  }
+  execute(event.choices.find(c => c.id === answer.choice_id),answer);
+}
+function render() {
+  const panel = byId('preview'), availability = byId('availability'), auto = byId('auto-controls');
+  const info = byId('outcome-info'), changes = byId('state-changes'), inspection = byId('inspection');
+  [panel,availability,auto,info,changes,inspection].forEach(node => node.replaceChildren());
+  byId('reset').disabled = !event; byId('settings').disabled = !event;
+  if (!event) {panel.append(element('p','Загрузи JSON события, чтобы увидеть его здесь.','muted'));return;}
+  byId('meta').textContent = names[event.origin] + ' · ' + (event.interaction === 'automatic' ? 'Без выбора' : 'Выбор') + (event.learning ? ' · ' + event.learning.level.toUpperCase().replace('_','–') : '');
+  const eligible = available();
+  availability.append(element('p',eligible ? 'Событие доступно при заданном состоянии.' : 'Событие недоступно при заданном состоянии.',eligible ? 'ok' : 'warn'));
+  if (!eligible) {
+    panel.append(element('p','Условия появления события не выполнены. Измени начальное состояние.','muted'));
+  } else if (event.interaction === 'automatic') {
+    panel.append(element('small','Лента жизни · ' + age + ' лет'));
+    const entry = element('div',null,'feed-entry');
+    entry.append(element('h2',event.title_ru),element('p',event.context_ru));
+    if (result) {
+      if (result.reaction_en) entry.append(element('div',result.reaction_en,'reply'));
+      entry.append(element('p',result.result_ru));
+      const changed = Object.keys(initial).filter(id => initial[id] !== current[id]);
+      if (changed.length) entry.append(element('small',changed.map(id => labelOf(id) + ' ' + initial[id] + ' → ' + current[id]).join(' · ')));
+    } else auto.append(action('Проиграть событие',() => {
+      if (!result && available()) {
+        result = event.outcome; current = applyEffects(result.effects,initial,definitions); render();
+      }
+    },'primary'));
+    panel.append(entry);
+  } else {
+    panel.append(element('small',age + ' лет'),element('h2',event.title_ru),element('p',event.context_ru));
+    if (event.prompt_en) panel.append(element('div',event.prompt_en,'reply'));
+    if (result) renderResult(panel);
+    else if (event.learning) renderBuilder(panel);
+    else {
+      const stack = element('div',null,'stack');
+      event.choices.forEach(c => stack.append(action(c.intent_ru,() => execute(c))));
+      panel.append(stack);
+      if (feedback) panel.append(element('div',feedback,'tip'));
+    }
+  }
+  renderInspection(inspection);
+  renderDiagnostics(info,changes);
+}
+function renderResult(panel) {
+  if (usedAnswer) panel.append(element('div',words(usedAnswer.blocks),'reply'));
+  if (result.reaction_en) panel.append(element('p',result.reaction_en));
+  panel.append(element('p',result.result_ru));
+  const changed = Object.keys(initial).filter(id => initial[id] !== current[id]);
+  if (changed.length) panel.append(element('p',changed.map(id => labelOf(id) + ' ' + initial[id] + ' → ' + current[id]).join(' · '),'muted'));
+  if (usedAnswer?.resolution === 'form_error') {
+    const correction = element('div',null,'tip');
+    correction.append(element('strong',usedAnswer.correction_en),element('p',usedAnswer.explanation_ru));
+    panel.append(correction);
+  }
+  panel.append(action('Повторить сцену',resetAttempt,'gold'));
+}
+function renderBuilder(panel) {
+  panel.append(element('small','Собери ответ'));
+  const assembled = element('div',null,'assembly blocks');
+  assembled.setAttribute('aria-label','Собранная реплика');
+  if (!selected.length) assembled.append(element('small','Выбери слова ниже'));
+  selected.forEach((id,index) => {
+    const block = event.learning.blocks.find(b => b.id === id);
+    assembled.append(action(block.text,() => {selected.splice(index,1);feedback='';render();}));
+  });
+  panel.append(assembled);
+  const bank = element('div',null,'blocks');
+  bank.setAttribute('aria-label','Доступные блоки');
+  event.learning.blocks.forEach(b => {
+    bank.append(action(b.text,() => {selected.push(b.id);feedback='';render();},'',selected.includes(b.id)));
+  });
+  panel.append(bank);
+  const controls = element('div',null,'actions');
+  controls.append(action('Отправить',submit,'primary',!selected.length),action('Очистить',() => {selected=[];feedback='';render();},'',!selected.length));
+  panel.append(controls);
+  if (feedback) panel.append(element('div',feedback,'tip'));
+  const hints = element('div',null,'actions');
+  event.learning.hints.forEach((hint,i) => {
+    const name = hint.type === 'meaning' ? 'Подсказка по смыслу' : hint.type === 'grammar' ? 'Подсказка по грамматике' : 'Подсказка ' + (i+1);
+    hints.append(action(name,() => {shownHints.has(i) ? shownHints.delete(i) : shownHints.add(i);render();}));
+  });
+  panel.append(hints);
+  shownHints.forEach(i => panel.append(element('div',event.learning.hints[i].text_ru,'tip')));
+}
+function renderInspection(panel) {
+  const rows = [[event.age.join('–') + ' лет',age,ageAllowed() ? 'Да' : 'Нет']];
+  event.requires.forEach(c => rows.push([conditionText(c),formatValue(initial[c.entity]),matches(c,initial) ? 'Да' : 'Нет']));
+  panel.append(table(['Условие','Значение','Выполнено'],rows));
+  if (event.interaction !== 'choice') return;
+  panel.append(element('h3','Вероятности при начальном состоянии'));
+  const probabilityRows = event.choices.map(c => [
+    c.intent_ru,
+    c.base_chance + '%',
+    c.modifiers.map(m => (matches(m,initial) ? '✓ ' : '— ') + conditionText(m) + ' (' + (m.modifier >= 0 ? '+' : '') + m.modifier + ')').join('\n') || '—',
+    chance(c,initial) + '%'
+  ]);
+  panel.append(table(['Намерение','База','Модификаторы','Итого'],probabilityRows));
+  if (event.learning) {
+    panel.append(element('h3','Разметка реплик'));
+    const answerTable = table(['Реплика','Тип','Намерение',''],event.learning.answers.map(a => [words(a.blocks),a.resolution,event.choices.find(c => c.id === a.choice_id)?.intent_ru || '—','']));
+    Array.from(answerTable.querySelectorAll('tbody tr')).forEach((row,i) => {
+      row.lastElementChild.append(action('Собрать',() => {
+        if (result) return;
+        selected = [...event.learning.answers[i].blocks]; feedback = ''; render();
+      },'',!!result || !available()));
+    });
+    panel.append(answerTable);
+    if (event.learning.objective_ru) panel.append(element('p',event.learning.objective_ru,'muted'));
+  }
+}
+function renderDiagnostics(info,changes) {
+  if (!result) {
+    info.append(element('p','Результат попытки появится после отправки реплики или запуска события.','muted'));
+  } else if (usedChoice) {
+    const p = chance(usedChoice,initial);
+    info.append(element('p',(usedRoll < p ? 'Успех' : 'Неудача') + ' · вероятность ' + p + '% · бросок ' + usedRoll.toFixed(2)));
+    if (usedAnswer) info.append(element('p','Разметка: ' + usedAnswer.resolution + ' · ' + usedChoice.id,'muted'));
+  } else info.append(element('p','Автоматический исход применён.','ok'));
+  if (Object.keys(initial).length) {
+    changes.append(table(['Сущность','До','После'],Object.keys(initial).map(id => [labelOf(id),initial[id],current[id]])));
+  }
+}
+
+const sampleChoice = {
+  event_id:'school_help_with_model',origin:'ambient',interaction:'choice',life_stage:'childhood',age:[8,12],domain:'education',repeat:'once_per_life',
+  requires:[
+    {entity:'education_status',operator:'eq',value:'school_student'},
+    {entity:'peer.relationship_kind',operator:'eq',value:'friendship'},
+    {entity:'peer.relationship_contact',operator:'eq',value:'active'},
+    {entity:'peer.relationship_closeness',operator:'in',value:['familiar','close']}
+  ],
+  title_ru:'Модель моста',
+  context_ru:'На уроке труда вы с другом собираете модель моста. Его часть развалилась, а до конца урока осталось немного времени. Можно попробовать починить её вместе или попросить друга помочь сначала закончить твою часть.',
+  speaker_id:'peer',prompt_en:'Oh no! My bridge is broken. What can we do?',
+  learning:{
+    level:'a1_a2',topic:'modal_verbs',target:'can',objective_ru:'Составить предложение о помощи или просьбу о помощи с can.',
+    blocks:[{id:'me',text:'me'},{id:'help',text:'help'},{id:'you',text:'you'},{id:'can',text:'can'},{id:'i',text:'I'},{id:'first',text:'first'},{id:'to',text:'to'},{id:'question',text:'?'},{id:'dot',text:'.'}],
+    hints:[{type:'meaning',text_ru:'I — я, you — ты, me — мне. Кто кому будет помогать?'},{type:'grammar',text_ru:'В вопросе с can поставь его перед подлежащим. После can используй глагол без to.'}],
+    answers:[
+      {id:'offer',blocks:['i','can','help','you','dot'],resolution:'correct',choice_id:'help_peer',correction_en:null,explanation_ru:null,clarification_en:null},
+      {id:'ask',blocks:['can','you','help','me','first','question'],resolution:'correct',choice_id:'ask_help',correction_en:null,explanation_ru:null,clarification_en:null},
+      {id:'offer_error',blocks:['i','can','to','help','you','dot'],resolution:'form_error',choice_id:'help_peer',correction_en:'I can help you.',explanation_ru:'После can глагол help употребляется без to.',clarification_en:null},
+      {id:'help_ambiguous',blocks:['help'],resolution:'clarify',choice_id:null,correction_en:null,explanation_ru:null,clarification_en:'Do you want to help me, or do you need help?'}
+    ]
+  },
+  choices:[
+    {id:'help_peer',intent_ru:'Помочь другу починить его модель',base_chance:60,modifiers:[{entity:'stat.knowledge',operator:'gte',value:45,modifier:20},{entity:'load_band',operator:'in',value:['high','overloaded'],modifier:-20}],
+      success:{reaction_en:'Thanks! It works now.',result_ru:'Вы успеваете укрепить мост. Друг благодарит тебя, хотя твоя часть осталась незаконченной.',effects:[{operation:'shift_state',entity:'peer.relationship_trust',value:1},{operation:'adjust_stat',entity:'stat.knowledge',value:2}]},
+      failure:{reaction_en:'It is still broken. Thanks for trying.',result_ru:'Вы пробуете укрепить модель, но до звонка не успеваете. Ты немного расстроен.',effects:[{operation:'adjust_stat',entity:'stat.wellbeing',value:-1}]}},
+    {id:'ask_help',intent_ru:'Сначала попросить друга помочь с твоей частью',base_chance:50,modifiers:[{entity:'peer.relationship_trust',operator:'eq',value:'high',modifier:30},{entity:'peer.relationship_trust',operator:'eq',value:'low',modifier:-20}],
+      success:{reaction_en:'Okay, let’s finish yours first.',result_ru:'Вы заканчиваете твою часть модели. Другу придётся доделать свою позже.',effects:[{operation:'adjust_stat',entity:'stat.knowledge',value:1},{operation:'adjust_stat',entity:'stat.wellbeing',value:2}]},
+      failure:{reaction_en:'Sorry, I need to fix my bridge.',result_ru:'Друг продолжает работать над своим мостом. Ты заканчиваешь свою часть самостоятельно.',effects:[]}}
+  ]
+};
+const sampleAuto = {
+  event_id:'school_science_display',origin:'ambient',interaction:'automatic',life_stage:'childhood',age:[8,12],domain:'education',repeat:'once_per_life',
+  requires:[{entity:'education_status',operator:'eq',value:'school_student'}],
+  title_ru:'Выставка школьных опытов',context_ru:'После уроков ты остался посмотреть на модели солнечной системы, которые сделали старшеклассники.',
+  outcome:{result_ru:'Ты увидел, как планеты движутся вокруг Солнца, и узнал, почему на Земле меняются времена года.',effects:[{operation:'adjust_stat',entity:'stat.knowledge',value:1},{operation:'adjust_stat',entity:'stat.wellbeing',value:2}]}
+};
+function loadSample(data) {
+  byId('source').value = JSON.stringify(data,null,2); byId('extra').value = '{}'; loadEvent();
+}
+byId('load').addEventListener('click',loadEvent);
+byId('sample-choice').addEventListener('click',() => loadSample(sampleChoice));
+byId('sample-auto').addEventListener('click',() => loadSample(sampleAuto));
+byId('reset').addEventListener('click',resetAttempt);
+byId('roll-mode').addEventListener('change',() => {
+  byId('roll-label').hidden = byId('roll-mode').value !== 'fixed';
+  if (!result) render();
+});
+byId('source').addEventListener('input',() => {
+  byId('validation').replaceChildren(element('p','JSON изменён. Нажми «Загрузить событие».','muted'));
+});
+loadSample(sampleChoice);
+</script>
+</body>
+</html>
