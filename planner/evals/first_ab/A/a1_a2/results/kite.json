@@ -1,0 +1,141 @@
+{
+  "event_id": "event.pilot_a1_a2.kite",
+  "content_version": "planner_v1",
+  "topic_tags": ["education"],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [9, 12]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "wellbeing",
+      "entity": "stat.wellbeing",
+      "selector_ru": "удовлетворённость героя"
+    },
+    {
+      "id": "load",
+      "entity": "load_band",
+      "selector_ru": "текущая нагрузка героя"
+    }
+  ],
+  "requires": [],
+  "presentation": {
+    "context_ru": "Вы с семьёй сделали воздушного змея и выбираете, когда его запустить. До обеда можно успеть на общую фотографию; после обеда площадка почти пустая, и запускать змея будет спокойнее.",
+    "prompt_en": "When should we fly it?"
+  },
+  "outcomes": [
+    {
+      "id": "before_lunch",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Вы запускаете змея до обеда и успеваете попасть на общую фотографию.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 1
+        }
+      ],
+      "listener_en": "Let's fly it before lunch!"
+    },
+    {
+      "id": "after_lunch",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Вы запускаете змея после обеда на почти пустой площадке и спокойно пробуете им управлять.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 1
+        }
+      ],
+      "listener_en": "Let's fly it after lunch!"
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "wellbeing",
+            "op": "lte",
+            "value": 40
+          }
+        ],
+        "factor": 1.3
+      },
+      {
+        "requires": [
+          {
+            "binding": "load",
+            "op": "eq",
+            "value": "overloaded"
+          }
+        ],
+        "factor": 0.7
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "photo",
+      "intent_ru": "Запустить змея до обеда, чтобы успеть на общую фотографию.",
+      "requires": [],
+      "outcome_ids": ["before_lunch"]
+    },
+    {
+      "choice_id": "quiet_flight",
+      "intent_ru": "Запустить змея после обеда, чтобы спокойно попробовать им управлять.",
+      "requires": [],
+      "outcome_ids": ["after_lunch"]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "time_order",
+    "target": "time_order",
+    "exercise_type": "meaning_choice",
+    "objective_ru": "Выбрать, запустить ли змея до обеда ради общей фотографии или после обеда ради спокойной площадки.",
+    "input_mode": "gap_fill",
+    "input": {
+      "template_en": "Let's fly the kite {gap} lunch.",
+      "options": [
+        {
+          "id": "before",
+          "text_en": "before"
+        },
+        {
+          "id": "after",
+          "text_en": "after"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Сравни запуск с обедом: before lunch — до обеда, after lunch — после обеда."
+      }
+    ],
+    "answers": [
+      {
+        "id": "answer_before",
+        "selection": ["before"],
+        "resolution": "correct",
+        "choice_id": "photo"
+      },
+      {
+        "id": "answer_after",
+        "selection": ["after"],
+        "resolution": "correct",
+        "choice_id": "quiet_flight"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "event_id": "event.pilot_a1_a2.seed",
+  "content_version": "planner_v1",
+  "topic_tags": ["education"],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [9, 12]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [],
+  "requires": [],
+  "presentation": {
+    "context_ru": "На школьной ярмарке остался один пакет семян. Соседний класс может посадить их у себя, а у твоего окна тоже найдётся место."
+  },
+  "outcomes": [
+    {
+      "id": "give_seeds",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты отдаёшь пакет соседнему классу. Его представитель забирает семена.",
+      "effects": []
+    },
+    {
+      "id": "plant_seeds",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты оставляешь пакет себе и высыпаешь семена в землю у своего окна.",
+      "effects": []
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": []
+  },
+  "choices": [
+    {
+      "choice_id": "share",
+      "intent_ru": "Отдать семена соседнему классу, чтобы они посадили их у себя.",
+      "requires": [],
+      "outcome_ids": ["give_seeds"]
+    },
+    {
+      "choice_id": "plant",
+      "intent_ru": "Оставить семена себе и посадить их у своего окна.",
+      "requires": [],
+      "outcome_ids": ["plant_seeds"]
+    }
+  ]
+}

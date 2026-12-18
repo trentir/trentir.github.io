@@ -1,0 +1,233 @@
+{
+  "event_id": "event.pilot_a1_a2.comic",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      12
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "age",
+      "entity": "age",
+      "selector_ru": "Возраст героя в полных годах"
+    },
+    {
+      "id": "life_stage",
+      "entity": "life_stage",
+      "selector_ru": "Этап жизни героя"
+    },
+    {
+      "id": "load",
+      "entity": "load_band",
+      "selector_ru": "Текущий уровень общей занятости героя"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "age",
+      "op": "gte",
+      "value": 9
+    },
+    {
+      "binding": "age",
+      "op": "lte",
+      "value": 12
+    },
+    {
+      "binding": "life_stage",
+      "op": "eq",
+      "value": "childhood"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Вы с одноклассником делаете комикс для школьного задания. Остался последний кадр: нужно нарисовать основную картинку и контуры речевых облачков. До сдачи ещё есть время. Одноклассник умеет рисовать и готов либо взять выбранную часть целиком, либо рисовать её вместе с тобой.",
+    "prompt_en": "How can I help?"
+  },
+  "outcomes": [
+    {
+      "id": "delegate_picture",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Одноклассник берёт основную картинку на себя. Вы пока не рисуете её вместе.",
+      "effects": [],
+      "listener_en": "Sure. I'll draw the main picture."
+    },
+    {
+      "id": "share_picture",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Вы начинаете вместе рисовать основную картинку.",
+      "effects": [],
+      "listener_en": "Sure. Let's draw it together."
+    },
+    {
+      "id": "delegate_bubbles",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Одноклассник берёт контуры речевых облачков на себя. Вы пока не рисуете их вместе.",
+      "effects": [],
+      "listener_en": "Sure. I'll draw the bubble outlines."
+    },
+    {
+      "id": "share_bubbles",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Вы вместе начинаете рисовать контуры речевых облачков.",
+      "effects": [],
+      "listener_en": "Sure. Let's draw them together."
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "load",
+            "op": "eq",
+            "value": "high"
+          }
+        ],
+        "factor": 1.2
+      },
+      {
+        "requires": [
+          {
+            "binding": "load",
+            "op": "eq",
+            "value": "overloaded"
+          }
+        ],
+        "factor": 1.5
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "delegate_picture",
+      "intent_ru": "Попросить одноклассника самому нарисовать основную картинку.",
+      "requires": [],
+      "outcome_ids": [
+        "delegate_picture"
+      ]
+    },
+    {
+      "choice_id": "share_picture",
+      "intent_ru": "Предложить рисовать основную картинку вместе.",
+      "requires": [],
+      "outcome_ids": [
+        "share_picture"
+      ]
+    },
+    {
+      "choice_id": "delegate_bubbles",
+      "intent_ru": "Попросить одноклассника самому нарисовать контуры речевых облачков.",
+      "requires": [],
+      "outcome_ids": [
+        "delegate_bubbles"
+      ]
+    },
+    {
+      "choice_id": "share_bubbles",
+      "intent_ru": "Предложить вместе нарисовать контуры речевых облачков.",
+      "requires": [],
+      "outcome_ids": [
+        "share_bubbles"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "task_sharing",
+    "target": "task_sharing",
+    "exercise_type": "meaning_choice",
+    "objective_ru": "Выбрать, поручить ли однокласснику часть кадра целиком или предложить рисовать её вместе.",
+    "input_mode": "sentence_slots",
+    "input": {
+      "template_en": "Can you {action} {task}?",
+      "slots": [
+        {
+          "id": "action",
+          "options": [
+            {
+              "id": "draw",
+              "text_en": "draw"
+            },
+            {
+              "id": "help_me_draw",
+              "text_en": "help me draw"
+            }
+          ]
+        },
+        {
+          "id": "task",
+          "options": [
+            {
+              "id": "main_picture",
+              "text_en": "the main picture"
+            },
+            {
+              "id": "bubble_outlines",
+              "text_en": "the bubble outlines"
+            }
+          ]
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Draw поручает однокласснику нарисовать часть самому. Help me draw просит его рисовать её вместе с тобой."
+      }
+    ],
+    "answers": [
+      {
+        "id": "draw_picture",
+        "selection": [
+          "draw",
+          "main_picture"
+        ],
+        "resolution": "correct",
+        "choice_id": "delegate_picture"
+      },
+      {
+        "id": "help_picture",
+        "selection": [
+          "help_me_draw",
+          "main_picture"
+        ],
+        "resolution": "correct",
+        "choice_id": "share_picture"
+      },
+      {
+        "id": "draw_bubbles",
+        "selection": [
+          "draw",
+          "bubble_outlines"
+        ],
+        "resolution": "correct",
+        "choice_id": "delegate_bubbles"
+      },
+      {
+        "id": "help_bubbles",
+        "selection": [
+          "help_me_draw",
+          "bubble_outlines"
+        ],
+        "resolution": "correct",
+        "choice_id": "share_bubbles"
+      }
+    ]
+  }
+}

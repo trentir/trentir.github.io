@@ -1,0 +1,205 @@
+{
+  "event_id": "event.hobbies_monthly_12.sketch_offer",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      8,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "life",
+      "entity": "life_status",
+      "selector_ru": "Статус жизни героя"
+    },
+    {
+      "id": "school",
+      "entity": "education_record",
+      "selector_ru": "Текущее обучение героя в школе"
+    },
+    {
+      "id": "drawing",
+      "entity": "sketch_progress",
+      "selector_ru": "Рисунок для школьного стенда"
+    },
+    {
+      "id": "joy",
+      "entity": "stat.wellbeing",
+      "selector_ru": "Удовлетворённость героя"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "life",
+      "op": "eq",
+      "value": "alive"
+    },
+    {
+      "binding": "school",
+      "op": "has_record",
+      "value": true
+    },
+    {
+      "binding": "school",
+      "op": "eq",
+      "value": {
+        "type": "school_general",
+        "status": "enrolled"
+      }
+    },
+    {
+      "binding": "drawing",
+      "op": "eq",
+      "value": "ready"
+    }
+  ],
+  "presentation": {
+    "context_ru": "После урока ты показываешь учителю готовый рисунок. Сегодня он собирает работы для школьного стенда. Чтобы попасть на отбор, нужно оставить у него оригинал до следующего месяца. А ведь так хочется уже сегодня повесить рисунок дома!",
+    "prompt_en": "Can you leave your drawing here for the show?"
+  },
+  "outcomes": [
+    {
+      "id": "handed_in",
+      "weight": 1,
+      "requires": [],
+      "listener_en": "Great! I'll put it with the other drawings.",
+      "result_ru": "Ты передаёшь рисунок учителю. Он кладёт его в папку с работами для отбора. Результаты будут в следующем месяце.",
+      "effects": [
+        {
+          "binding": "drawing",
+          "op": "set_state",
+          "value": "submitted"
+        },
+        {
+          "op": "schedule_event",
+          "event_id": "event.hobbies_monthly_12.sketch_review"
+        }
+      ]
+    },
+    {
+      "id": "at_home",
+      "weight": 1,
+      "requires": [],
+      "listener_en": "No problem. Take it home with you.",
+      "result_ru": "Учитель возвращает тебе рисунок. Дома ты вешаешь его над столом и радуешься, что теперь видишь его каждый день.",
+      "effects": [
+        {
+          "binding": "drawing",
+          "op": "set_state",
+          "value": "closed"
+        },
+        {
+          "binding": "joy",
+          "op": "adjust_stat",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "joy",
+            "op": "gte",
+            "value": 65
+          }
+        ],
+        "factor": 1.2
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "submit",
+      "intent_ru": "Оставить рисунок учителю, чтобы его могли выбрать для стенда.",
+      "requires": [],
+      "outcome_ids": [
+        "handed_in"
+      ]
+    },
+    {
+      "choice_id": "keep",
+      "intent_ru": "Сказать, что не можешь оставить рисунок, и забрать его домой.",
+      "requires": [],
+      "outcome_ids": [
+        "at_home"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "modals",
+    "target": "modal_availability",
+    "exercise_type": "meaning_choice",
+    "input_mode": "gap_fill",
+    "objective_ru": "С помощью can или can’t сообщи учителю, можешь ли ты оставить рисунок для показа.",
+    "input": {
+      "template_en": "I {gap} leave it here.",
+      "options": [
+        {
+          "id": "can",
+          "text_en": "can"
+        },
+        {
+          "id": "cant",
+          "text_en": "can't"
+        },
+        {
+          "id": "can_to",
+          "text_en": "can to"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "В слове can’t спрятано отрицание not. Подумай, останется ли рисунок у учителя."
+      },
+      {
+        "type": "grammar",
+        "text_ru": "После can и can’t ставь глагол без to."
+      }
+    ],
+    "answers": [
+      {
+        "id": "yes",
+        "selection": [
+          "can"
+        ],
+        "resolution": "correct",
+        "choice_id": "submit"
+      },
+      {
+        "id": "no",
+        "selection": [
+          "cant"
+        ],
+        "resolution": "correct",
+        "choice_id": "keep"
+      },
+      {
+        "id": "extra_to",
+        "selection": [
+          "can_to"
+        ],
+        "resolution": "form_error",
+        "choice_id": "submit",
+        "correction_en": "I can leave it here.",
+        "explanation_ru": "После can сразу идёт глагол leave. Частица to здесь лишняя."
+      }
+    ]
+  }
+}

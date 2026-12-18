@@ -1,0 +1,166 @@
+{
+  "event_id": "event.hobbies_monthly_12.logic_help",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "player_initiated",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      7,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "life",
+      "entity": "life_status",
+      "selector_ru": "Статус жизни героя"
+    },
+    {
+      "id": "stage",
+      "entity": "life_stage",
+      "selector_ru": "Текущий этап жизни героя"
+    },
+    {
+      "id": "school",
+      "entity": "education_record",
+      "selector_ru": "Запись об обучении героя в школе"
+    },
+    {
+      "id": "progress",
+      "entity": "logic_progress",
+      "selector_ru": "Подготовка героя к школьному туру по логике"
+    },
+    {
+      "id": "knowledge",
+      "entity": "stat.knowledge",
+      "selector_ru": "Знания героя"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "life",
+      "op": "eq",
+      "value": "alive"
+    },
+    {
+      "binding": "stage",
+      "op": "eq",
+      "value": "childhood"
+    },
+    {
+      "binding": "school",
+      "op": "has_record",
+      "value": true
+    },
+    {
+      "binding": "school",
+      "op": "eq",
+      "value": {
+        "type": "school_general",
+        "status": "enrolled"
+      }
+    },
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "practiced"
+    }
+  ],
+  "presentation": {
+    "context_ru": "На свободном занятии ты показываешь учителю новый ряд фигур. По твоей догадке, круг и два квадрата повторяются до конца строки. Хочется научиться проверять такие правила без подсказок.",
+    "prompt_en": "What do you need help with?"
+  },
+  "outcomes": [
+    {
+      "id": "ask_done",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Учитель показывает, как сверить первые три фигуры с правилом. Ты самостоятельно проверяешь остальные тройки и замечаешь, что в последней вместо второго квадрата стоит круг. Одного совпадения в начале мало!",
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "ready"
+        },
+        {
+          "op": "adjust_stat",
+          "binding": "knowledge",
+          "value": 1
+        }
+      ],
+      "listener_en": "Let’s check three shapes at a time. A circle and two squares. Now you try!"
+    }
+  ],
+  "choices": [
+    {
+      "choice_id": "ask",
+      "intent_ru": "Попросить учителя показать, как проверить своё правило.",
+      "requires": [],
+      "outcome_ids": [
+        "ask_done"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "questions",
+    "target": "question_order",
+    "exercise_type": "form_practice",
+    "input_mode": "chunk_builder",
+    "objective_ru": "Собери вопрос с can, чтобы попросить учителя показать, как проверить правило.",
+    "input": {
+      "max_chunks": 3,
+      "chunks": [
+        {
+          "id": "you",
+          "text_en": "you"
+        },
+        {
+          "id": "show",
+          "text_en": "show me how to check my rule?"
+        },
+        {
+          "id": "can",
+          "text_en": "Can"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "grammar",
+        "text_ru": "Начни просьбу с модального глагола. Затем назови того, кого просишь о помощи, и добавь действие."
+      }
+    ],
+    "answers": [
+      {
+        "id": "request",
+        "selection": [
+          "can",
+          "you",
+          "show"
+        ],
+        "resolution": "correct",
+        "choice_id": "ask"
+      },
+      {
+        "id": "word_order",
+        "selection": [
+          "you",
+          "can",
+          "show"
+        ],
+        "resolution": "form_error",
+        "choice_id": "ask",
+        "correction_en": "Can you show me how to check my rule?",
+        "explanation_ru": "В обычной просьбе can ставят перед you. Порядок you can с вопросительной интонацией звучит как переспрос."
+      }
+    ]
+  }
+}

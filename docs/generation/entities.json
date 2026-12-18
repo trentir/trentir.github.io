@@ -1,0 +1,339 @@
+{
+  "age": {
+    "operations": [],
+    "min": 0,
+    "max": 120,
+    "initial": 10
+  },
+  "location_id": {
+    "operations": [],
+    "initial": "location.test"
+  },
+  "stat.health": {
+    "operations": [
+      "adjust_stat"
+    ],
+    "min": 0,
+    "max": 100,
+    "initial": 45
+  },
+  "stat.wellbeing": {
+    "operations": [
+      "adjust_stat"
+    ],
+    "min": 0,
+    "max": 100,
+    "initial": 45
+  },
+  "stat.knowledge": {
+    "operations": [
+      "adjust_stat"
+    ],
+    "min": 0,
+    "max": 100,
+    "initial": 45
+  },
+  "stat.support": {
+    "operations": [],
+    "min": 0,
+    "max": 100,
+    "initial": 45
+  },
+  "life_stage": {
+    "operations": [],
+    "values": [
+      "childhood",
+      "adolescence",
+      "early_adulthood",
+      "adulthood",
+      "later_life"
+    ],
+    "initial": "childhood"
+  },
+  "life_status": {
+    "operations": [],
+    "values": [
+      "alive",
+      "deceased"
+    ],
+    "initial": "alive"
+  },
+  "health_condition": {
+    "operations": [
+      "set_state",
+      "create_record"
+    ],
+    "fields": {
+      "status": [
+        "active",
+        "recovering",
+        "managed",
+        "resolved"
+      ],
+      "type": [
+        "temporary",
+        "chronic",
+        "injury"
+      ]
+    },
+    "initial": {
+      "status": "active",
+      "type": "temporary"
+    }
+  },
+  "load_band": {
+    "operations": [],
+    "values": [
+      "light",
+      "sustainable",
+      "high",
+      "overloaded"
+    ],
+    "initial": "light"
+  },
+  "skill_level": {
+    "operations": [
+      "set_state"
+    ],
+    "values": [
+      "none",
+      "basic",
+      "working",
+      "advanced",
+      "expert"
+    ],
+    "initial": "none"
+  },
+  "interest_state": {
+    "operations": [
+      "set_state",
+      "create_record"
+    ],
+    "values": [
+      "curious",
+      "active",
+      "paused",
+      "dropped"
+    ],
+    "initial": "curious"
+  },
+  "goal_state": {
+    "operations": [
+      "set_state",
+      "create_record"
+    ],
+    "values": [
+      "considering",
+      "preparing",
+      "active",
+      "paused",
+      "completed",
+      "cancelled",
+      "failed"
+    ],
+    "initial": "considering"
+  },
+  "commitment_state": {
+    "operations": [
+      "set_state",
+      "create_record"
+    ],
+    "values": [
+      "proposed",
+      "active",
+      "fulfilled",
+      "ended",
+      "breached"
+    ],
+    "initial": "proposed"
+  },
+  "work_engagement": {
+    "operations": [
+      "set_state",
+      "create_record"
+    ],
+    "fields": {
+      "status": [
+        "offered",
+        "active",
+        "on_leave",
+        "suspended",
+        "ended"
+      ]
+    },
+    "initial": {
+      "status": "offered"
+    }
+  },
+  "education_record": {
+    "operations": [
+      "set_state",
+      "create_record"
+    ],
+    "fields": {
+      "status": [
+        "planned",
+        "applied",
+        "enrolled",
+        "paused",
+        "completed",
+        "withdrawn",
+        "not_admitted"
+      ],
+      "type": [
+        "school_general",
+        "vocational",
+        "higher",
+        "postgraduate",
+        "continuing",
+        "apprenticeship"
+      ]
+    },
+    "initial": {
+      "status": "enrolled",
+      "type": "school_general"
+    }
+  },
+  "org_record": {
+    "operations": [
+      "set_state",
+      "create_record"
+    ],
+    "fields": {
+      "status": [
+        "forming",
+        "operating",
+        "paused",
+        "closed"
+      ]
+    },
+    "initial": {
+      "status": "forming"
+    }
+  },
+  "asset_kind": {
+    "operations": [],
+    "values": [
+      "housing",
+      "land",
+      "vehicle",
+      "equipment",
+      "workspace",
+      "organization_share",
+      "creative_rights"
+    ],
+    "initial": "housing"
+  },
+  "asset_condition": {
+    "operations": [
+      "set_state"
+    ],
+    "values": [
+      "usable",
+      "degraded",
+      "unusable",
+      "repairing"
+    ],
+    "initial": "usable"
+  },
+  "asset_use": {
+    "operations": [
+      "set_state"
+    ],
+    "values": [
+      "home",
+      "work",
+      "study",
+      "transport",
+      "recreation",
+      "provided_to_other",
+      "unused"
+    ],
+    "initial": "home"
+  },
+  "asset_right_kind": {
+    "operations": [],
+    "values": [
+      "sole_owner",
+      "joint_owner",
+      "tenant",
+      "authorized_user",
+      "licensee",
+      "temporary_custodian"
+    ],
+    "initial": "sole_owner"
+  },
+  "asset_right_status": {
+    "operations": [],
+    "values": [
+      "proposed",
+      "active",
+      "expiring",
+      "ended"
+    ],
+    "initial": "proposed"
+  },
+  "relationship_kind": {
+    "operations": [],
+    "values": [
+      "kinship",
+      "friendship",
+      "romance",
+      "work",
+      "mentorship",
+      "neighbor",
+      "shared_interest",
+      "care"
+    ],
+    "initial": "kinship"
+  },
+  "relationship_role": {
+    "operations": [],
+    "values": [
+      "parent",
+      "child",
+      "sibling",
+      "grandparent",
+      "grandchild",
+      "other_relative",
+      "guardian",
+      "ward",
+      "coworker",
+      "manager",
+      "report",
+      "mentor",
+      "mentee",
+      "business_partner",
+      "peer",
+      "rival",
+      "caregiver",
+      "care_recipient"
+    ],
+    "initial": "parent"
+  },
+  "relationship_contact": {
+    "operations": [
+      "set_state"
+    ],
+    "values": [
+      "active",
+      "occasional",
+      "remote",
+      "paused",
+      "lost"
+    ],
+    "initial": "active"
+  },
+  "relationship_closeness": {
+    "operations": [
+      "set_state"
+    ],
+    "values": [
+      "distant",
+      "familiar",
+      "close",
+      "very_close"
+    ],
+    "initial": "distant"
+  }
+}

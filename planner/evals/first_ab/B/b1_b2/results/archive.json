@@ -1,0 +1,110 @@
+{
+  "event_id": "event.pilot_b1_b2.archive",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      20,
+      29
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [],
+  "requires": [],
+  "presentation": {
+    "context_ru": "Родственник достал коробку писем. Можно разбирать их понемногу каждую неделю или выделить для этого один длинный вечер в месяц.",
+    "prompt_en": "How often should we go through the letters?"
+  },
+  "outcomes": [
+    {
+      "id": "weekly_sessions",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Вы договорились разбирать письма каждую неделю; родственник достаёт небольшую первую стопку.",
+      "effects": [],
+      "listener_en": "Let’s start with this small stack, then."
+    },
+    {
+      "id": "monthly_evening",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Вы договорились разбирать письма раз в месяц; родственник оставляет коробку закрытой до длинного вечера.",
+      "effects": [],
+      "listener_en": "I’ll keep the box closed until our monthly evening."
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": []
+  },
+  "choices": [
+    {
+      "choice_id": "weekly",
+      "intent_ru": "Разбирать понемногу каждую неделю, чтобы регулярно возвращаться к письмам.",
+      "requires": [],
+      "outcome_ids": [
+        "weekly_sessions"
+      ]
+    },
+    {
+      "choice_id": "monthly",
+      "intent_ru": "Собирать разбор в один длинный вечер, чтобы не выделять время каждую неделю.",
+      "requires": [],
+      "outcome_ids": [
+        "monthly_evening"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "b1_b2",
+    "topic": "frequency",
+    "target": "frequency",
+    "exercise_type": "meaning_choice",
+    "objective_ru": "Выбрать выражение частоты, чтобы договориться о еженедельном или ежемесячном разборе писем.",
+    "input_mode": "gap_fill",
+    "input": {
+      "template_en": "We can go through the letters {gap}.",
+      "options": [
+        {
+          "id": "once_a_week",
+          "text_en": "once a week"
+        },
+        {
+          "id": "once_a_month",
+          "text_en": "once a month"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_en": "Compare the interval between sessions: one option repeats more often than the other."
+      }
+    ],
+    "answers": [
+      {
+        "id": "weekly_answer",
+        "selection": [
+          "once_a_week"
+        ],
+        "resolution": "correct",
+        "choice_id": "weekly"
+      },
+      {
+        "id": "monthly_answer",
+        "selection": [
+          "once_a_month"
+        ],
+        "resolution": "correct",
+        "choice_id": "monthly"
+      }
+    ]
+  }
+}

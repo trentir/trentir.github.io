@@ -1,0 +1,40 @@
+{
+  "role": "worker",
+  "key": "club_signup",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "started_at": "2026-12-18T20:13:38.789877+00:00",
+  "prompt_sha256": "b67b071d20d0ed3e48fa98214ebe3c804123887b4dacfbbf91c691dac945c83b",
+  "prompt_bytes": 43009,
+  "status": "received",
+  "command": [
+    "codex",
+    "exec",
+    "--model",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--sandbox",
+    "read-only",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--cd",
+    "/var/folders/zz/zyxvpxvq6csfxvn_n003xrcm00zf35/T/languagochi-agent-lmyzgi4t",
+    "--color",
+    "never",
+    "--json",
+    "--output-last-message",
+    "/private/var/folders/zz/zyxvpxvq6csfxvn_n003xrcm00zf35/T/tmp.qbeBl1WiEO/run/attempts/worker/club_signup/0002/response.txt",
+    "-"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-18T20:14:13.019297+00:00",
+  "usage": {
+    "input_tokens": 21304,
+    "cached_input_tokens": 9600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1538,
+    "reasoning_output_tokens": 433
+  }
+}

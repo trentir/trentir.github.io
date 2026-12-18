@@ -107,8 +107,7 @@
         }
       },
       "required": [
-        "type",
-        "text_ru"
+        "type"
       ],
       "additionalProperties": false
     },
@@ -269,5 +268,48 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "a1_a2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "hints": {
+            "items": {
+              "required": [
+                "text_ru"
+              ],
+              "not": {
+                "required": [
+                  "text_en"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "hints": {
+            "items": {
+              "required": [
+                "text_en"
+              ],
+              "not": {
+                "required": [
+                  "text_ru"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

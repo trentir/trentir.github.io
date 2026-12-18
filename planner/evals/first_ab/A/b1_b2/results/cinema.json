@@ -1,0 +1,126 @@
+{
+  "event_id": "event.pilot_b1_b2.cinema",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      20,
+      29
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "wellbeing",
+      "entity": "stat.wellbeing",
+      "selector_ru": "Удовлетворённость героя"
+    },
+    {
+      "id": "load_band",
+      "entity": "load_band",
+      "selector_ru": "Текущий уровень занятости героя"
+    }
+  ],
+  "requires": [],
+  "presentation": {
+    "context_ru": "Кинотеатр закрывается на ремонт. После последнего сеанса организатор показывает тебе подписанную афишу и предлагает забрать её домой или оставить в архиве кинотеатра. Он поясняет, что оба решения подходят: афиша сохранится в любом случае."
+  },
+  "outcomes": [
+    {
+      "id": "keep_poster",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты забираешь афишу домой. Организатор бережно сворачивает её и передаёт тебе, пожелав сохранить хорошие воспоминания о кинотеатре. Подписанная афиша становится личной памятной вещью.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "archive_poster",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты просишь оставить афишу в архиве. Организатор благодарит тебя: её смогут сохранить вместе с историей кинотеатра. Ты уходишь, зная, что памятная вещь останется доступна будущим посетителям.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "light"
+          }
+        ],
+        "factor": 1.2
+      },
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "sustainable"
+          }
+        ],
+        "factor": 1
+      },
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "high"
+          }
+        ],
+        "factor": 0.8
+      },
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "overloaded"
+          }
+        ],
+        "factor": 0.6
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "take_home",
+      "intent_ru": "Забрать афишу домой, чтобы сохранить личное напоминание о последнем сеансе.",
+      "requires": [],
+      "outcome_ids": [
+        "keep_poster"
+      ]
+    },
+    {
+      "choice_id": "leave_in_archive",
+      "intent_ru": "Оставить афишу в архиве, чтобы её сохранили для истории кинотеатра и будущих посетителей.",
+      "requires": [],
+      "outcome_ids": [
+        "archive_poster"
+      ]
+    }
+  ]
+}

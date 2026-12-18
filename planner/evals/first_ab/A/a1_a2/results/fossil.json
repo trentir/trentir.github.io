@@ -1,0 +1,125 @@
+{
+  "event_id": "event.pilot_a1_a2.fossil",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      12
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "wellbeing",
+      "entity": "stat.wellbeing",
+      "selector_ru": "Удовлетворённость героя"
+    }
+  ],
+  "requires": [],
+  "presentation": {
+    "context_ru": "На открытом занятии в музее ты рассматриваешь окаменелость. Рядом лежит глина, из которой можно сделать её отпечаток. Ведущий готов показать приём и спрашивает, хочешь ли ты попробовать. Попроси его показать, как сделать отпечаток.",
+    "prompt_en": "What would you like to ask?"
+  },
+  "outcomes": [
+    {
+      "id": "demo_shown",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ведущий показывает, как аккуратно прижать окаменелость к глине. Ты делаешь собственный отпечаток и радуешься удачному занятию.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 1
+        }
+      ],
+      "listener_en": "Sure. Watch how I press it into the clay."
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "wellbeing",
+            "op": "gte",
+            "value": 65
+          }
+        ],
+        "factor": 1.25
+      },
+      {
+        "requires": [
+          {
+            "binding": "wellbeing",
+            "op": "lte",
+            "value": 25
+          }
+        ],
+        "factor": 0.75
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "ask_demo",
+      "intent_ru": "Попросить ведущего показать, как сделать отпечаток окаменелости из глины.",
+      "requires": [],
+      "outcome_ids": [
+        "demo_shown"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "questions",
+    "target": "question_order",
+    "exercise_type": "form_practice",
+    "objective_ru": "Собрать просьбу, поставив Can перед you и действием: «Can you show me…?»",
+    "input_mode": "chunk_builder",
+    "input": {
+      "max_chunks": 3,
+      "chunks": [
+        {
+          "id": "can",
+          "text_en": "Can"
+        },
+        {
+          "id": "you",
+          "text_en": "you"
+        },
+        {
+          "id": "show_how",
+          "text_en": "show me how to make a fossil print?"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "grammar",
+        "text_ru": "Это просьба к ведущему. Поставь Can перед тем, к кому обращаешься, а затем добавь действие."
+      }
+    ],
+    "answers": [
+      {
+        "id": "ask_for_demo",
+        "selection": [
+          "can",
+          "you",
+          "show_how"
+        ],
+        "resolution": "correct",
+        "choice_id": "ask_demo"
+      }
+    ]
+  }
+}

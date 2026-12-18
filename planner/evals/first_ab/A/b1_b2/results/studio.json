@@ -1,0 +1,152 @@
+{
+  "event_id": "event.pilot_b1_b2.studio",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      20,
+      29
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "hero_status",
+      "entity": "life_status",
+      "selector_ru": "статус жизни героя"
+    },
+    {
+      "id": "hero_wellbeing",
+      "entity": "stat.wellbeing",
+      "selector_ru": "удовлетворённость героя"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "hero_status",
+      "op": "eq",
+      "value": "alive"
+    }
+  ],
+  "presentation": {
+    "context_ru": "На мастер-классе готовая ваза стоит рядом с гостем, который хочет упаковать её сам. Мастер находится рядом и готов показать, как сложить коробку. Чтобы безопасно упаковать вазу, попроси показать этот приём.",
+    "prompt_en": "What would you like to ask?"
+  },
+  "outcomes": [
+    {
+      "id": "box_folding_shown",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Мастер показывает, как сложить коробку, чтобы в ней можно было безопасно разместить вазу. Герой узнаёт нужный приём и может упаковать её сам.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "hero_wellbeing",
+          "value": 1
+        }
+      ],
+      "listener_en": "Sure. Watch how I fold the box so the vase will fit securely."
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "hero_wellbeing",
+            "op": "lte",
+            "value": 40
+          }
+        ],
+        "factor": 1.25
+      },
+      {
+        "requires": [
+          {
+            "binding": "hero_wellbeing",
+            "op": "gte",
+            "value": 75
+          }
+        ],
+        "factor": 0.8
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "ask_for_demo",
+      "intent_ru": "Попросить мастера показать, как сложить коробку: так герой узнает приём и сможет сам безопасно упаковать вазу.",
+      "requires": [],
+      "outcome_ids": [
+        "box_folding_shown"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "b1_b2",
+    "topic": "questions",
+    "target": "question_order",
+    "exercise_type": "form_practice",
+    "objective_ru": "Собрать прямой вопрос-просьбу, поставив Can перед you, чтобы попросить мастера показать, как сложить коробку.",
+    "input_mode": "chunk_builder",
+    "input": {
+      "max_chunks": 3,
+      "chunks": [
+        {
+          "id": "can_you",
+          "text_en": "Can you"
+        },
+        {
+          "id": "you_can",
+          "text_en": "You can"
+        },
+        {
+          "id": "show_me",
+          "text_en": "show me"
+        },
+        {
+          "id": "how_to_fold",
+          "text_en": "how to fold the box safely?"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "grammar",
+        "text_en": "For a direct request, put the modal before the person you are asking. Which chunk should come first?"
+      }
+    ],
+    "answers": [
+      {
+        "id": "ask_demo_correct",
+        "selection": [
+          "can_you",
+          "show_me",
+          "how_to_fold"
+        ],
+        "resolution": "correct",
+        "choice_id": "ask_for_demo"
+      },
+      {
+        "id": "ask_demo_order_error",
+        "selection": [
+          "you_can",
+          "show_me",
+          "how_to_fold"
+        ],
+        "resolution": "form_error",
+        "choice_id": "ask_for_demo",
+        "correction_en": "Can you show me how to fold the box safely?",
+        "explanation_ru": "В прямом вопросе-просьбе Can ставится перед you. Вариант You can начинается как утверждение и не выражает прямую просьбу."
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "role": "review",
+  "key": "package",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "started_at": "2026-12-18T20:14:13.448245+00:00",
+  "prompt_sha256": "a9a08c0b00cdfabcbccddda4c837d8f9126adf0cbbd6c4546491966e5fcd97e4",
+  "prompt_bytes": 18743,
+  "status": "received",
+  "command": [
+    "codex",
+    "exec",
+    "--model",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--sandbox",
+    "read-only",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--cd",
+    "/var/folders/zz/zyxvpxvq6csfxvn_n003xrcm00zf35/T/languagochi-agent-9tr7zfam",
+    "--color",
+    "never",
+    "--json",
+    "--output-last-message",
+    "/private/var/folders/zz/zyxvpxvq6csfxvn_n003xrcm00zf35/T/tmp.qbeBl1WiEO/run/attempts/review/package/0001/response.txt",
+    "-"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-18T20:14:50.746607+00:00",
+  "usage": {
+    "input_tokens": 16517,
+    "cached_input_tokens": 9600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1762,
+    "reasoning_output_tokens": 1639
+  }
+}

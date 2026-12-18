@@ -1,0 +1,11 @@
+{
+  "planner_model": "gpt-6.2-sol",
+  "planner_effort": "high",
+  "worker_model": "gpt-6-luna",
+  "worker_effort": "high",
+  "parallel": 4,
+  "retries": 2,
+  "timeout": 900,
+  "codex": "codex",
+  "node": "node"
+}

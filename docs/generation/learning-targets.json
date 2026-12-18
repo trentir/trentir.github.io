@@ -1,0 +1,17 @@
+{
+  "modal_availability": "can / can't — возможность участия",
+  "negation": "утверждение и отрицание",
+  "singular_agreement": "согласование с единственным числом",
+  "group_scope": "with me / with us — состав группы",
+  "conditional_commitment": "условие принятия обязательства",
+  "object_pronouns": "объектные формы местоимений",
+  "availability": "доступность времени",
+  "preference": "выражение предпочтения",
+  "possessive_reference": "указание принадлежности",
+  "frequency": "разовая или повторяющаяся договорённость, частота встреч",
+  "question_order": "Can + подлежащее + глагол в прямой просьбе",
+  "addition_replacement": "добавить занятие или заменить другое",
+  "contact_channel": "звонок или переписка",
+  "time_order": "before / after — порядок действий",
+  "task_sharing": "поручить задачу или попросить помощи в ней"
+}

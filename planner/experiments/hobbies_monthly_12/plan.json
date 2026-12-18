@@ -1,0 +1,558 @@
+{
+  "package": "hobbies_monthly_12",
+  "size": 12,
+  "level": "a1_a2",
+  "coverage": {
+    "practice": {
+      "domain": "education",
+      "stage": "childhood",
+      "count": 6
+    },
+    "friends": {
+      "domain": "relationships",
+      "stage": "childhood",
+      "count": 2
+    },
+    "milestones": {
+      "domain": "education",
+      "stage": "childhood",
+      "count": 4
+    }
+  },
+  "education": {
+    "preference": {
+      "topic": "preferences",
+      "contrast": "draw / solve puzzles — выбор занятия на свободное время",
+      "exercise_type": "meaning_choice",
+      "count": 2,
+      "modes": [
+        "ready_replies",
+        "sentence_slots"
+      ]
+    },
+    "modal_availability": {
+      "topic": "modals",
+      "contrast": "can / can't — возможность принять участие в школьном показе или туре",
+      "exercise_type": "meaning_choice",
+      "count": 2,
+      "modes": [
+        "gap_fill",
+        "ready_replies"
+      ]
+    },
+    "group_scope": {
+      "topic": "pronouns",
+      "contrast": "with me / with us — приглашение заниматься вдвоём или с группой",
+      "exercise_type": "meaning_choice",
+      "count": 1,
+      "modes": [
+        "gap_fill"
+      ]
+    },
+    "question_order": {
+      "topic": "questions",
+      "contrast": "Can + подлежащее + глагол — порядок частей просьбы о помощи",
+      "exercise_type": "form_practice",
+      "count": 2,
+      "modes": [
+        "chunk_builder"
+      ]
+    },
+    "frequency": {
+      "topic": "time",
+      "contrast": "once a month / every week — частота совместных занятий",
+      "exercise_type": "meaning_choice",
+      "count": 1,
+      "modes": [
+        "sentence_slots"
+      ]
+    }
+  },
+  "extensions": {
+    "focus": {
+      "meaning": "Выбор основного занятия на свободное время",
+      "values": [
+        "open",
+        "drawing",
+        "puzzles"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "drawing"
+        ],
+        [
+          "open",
+          "puzzles"
+        ],
+        [
+          "drawing",
+          "puzzles"
+        ],
+        [
+          "puzzles",
+          "drawing"
+        ]
+      ]
+    },
+    "study_buddy": {
+      "meaning": "Дружба с одноклассником по общему увлечению в рамках школьных занятий",
+      "values": [
+        "unmet",
+        "classmate",
+        "partners",
+        "friends"
+      ],
+      "initial": "unmet",
+      "pairs": [
+        [
+          "unmet",
+          "classmate"
+        ],
+        [
+          "classmate",
+          "partners"
+        ],
+        [
+          "partners",
+          "friends"
+        ]
+      ]
+    },
+    "sketch_progress": {
+      "meaning": "Подготовка рисунка к школьному показу",
+      "values": [
+        "new",
+        "practiced",
+        "ready",
+        "submitted",
+        "recognized",
+        "closed"
+      ],
+      "initial": "new",
+      "pairs": [
+        [
+          "new",
+          "practiced"
+        ],
+        [
+          "practiced",
+          "ready"
+        ],
+        [
+          "ready",
+          "submitted"
+        ],
+        [
+          "ready",
+          "closed"
+        ],
+        [
+          "submitted",
+          "recognized"
+        ],
+        [
+          "submitted",
+          "closed"
+        ]
+      ]
+    },
+    "logic_progress": {
+      "meaning": "Подготовка к школьному туру по логике",
+      "values": [
+        "new",
+        "practiced",
+        "ready",
+        "registered",
+        "recognized",
+        "closed"
+      ],
+      "initial": "new",
+      "pairs": [
+        [
+          "new",
+          "practiced"
+        ],
+        [
+          "practiced",
+          "ready"
+        ],
+        [
+          "ready",
+          "registered"
+        ],
+        [
+          "ready",
+          "closed"
+        ],
+        [
+          "registered",
+          "recognized"
+        ],
+        [
+          "registered",
+          "closed"
+        ]
+      ]
+    }
+  },
+  "facts": {
+    "school": "В начальной школе на свободных занятиях доступны бумага, карандаши и листки с логическими задачами. Можно заниматься самостоятельно.",
+    "peers": "В классе есть одноклассник с похожими интересами и небольшая группа для совместных занятий.",
+    "display": "Школьные рисунки для стенда рассматривают в месяце после передачи работы.",
+    "round": "Школьный тур по логике проходит в следующем после записи месяце. Участвовать можно индивидуально."
+  },
+  "opportunities": {
+    "try_out": {
+      "cell": "practice",
+      "age": [
+        7,
+        10
+      ],
+      "goal": "Выбрать занятие для первого свободного часа и обозначить основной интерес",
+      "entities": [
+        "education_record",
+        "focus",
+        "stat.wellbeing",
+        "study_buddy"
+      ],
+      "facts": [
+        "school"
+      ]
+    },
+    "switch_tables": {
+      "cell": "practice",
+      "age": [
+        8,
+        11
+      ],
+      "goal": "Пересмотреть ранее выбранное занятие при совпадении расписаний",
+      "entities": [
+        "education_record",
+        "focus",
+        "stat.wellbeing"
+      ],
+      "facts": [
+        "school"
+      ]
+    },
+    "invite_peer": {
+      "cell": "friends",
+      "age": [
+        7,
+        11
+      ],
+      "goal": "Попробовать совместное занятие с одноклассником и найти напарника",
+      "entities": [
+        "education_record",
+        "study_buddy",
+        "stat.wellbeing"
+      ],
+      "facts": [
+        "peers",
+        "school"
+      ]
+    },
+    "regular_meetings": {
+      "cell": "friends",
+      "age": [
+        8,
+        12
+      ],
+      "goal": "Укрепить дружбу через совместную практику с уже знакомым напарником",
+      "entities": [
+        "education_record",
+        "study_buddy",
+        "stat.wellbeing"
+      ],
+      "facts": [
+        "peers"
+      ]
+    },
+    "sketch_practice": {
+      "cell": "practice",
+      "age": [
+        7,
+        11
+      ],
+      "goal": "Самостоятельно освоить набросок с натуры",
+      "entities": [
+        "education_record",
+        "sketch_progress",
+        "stat.knowledge",
+        "stat.wellbeing",
+        "focus"
+      ],
+      "facts": [
+        "school"
+      ]
+    },
+    "sketch_help": {
+      "cell": "practice",
+      "age": [
+        7,
+        11
+      ],
+      "goal": "Доработать пробный рисунок с помощью учителя",
+      "entities": [
+        "education_record",
+        "sketch_progress",
+        "stat.knowledge"
+      ],
+      "facts": [
+        "school"
+      ]
+    },
+    "sketch_offer": {
+      "cell": "milestones",
+      "age": [
+        8,
+        11
+      ],
+      "goal": "Решить, передавать ли подготовленный рисунок на отбор",
+      "entities": [
+        "education_record",
+        "sketch_progress",
+        "stat.wellbeing"
+      ],
+      "facts": [
+        "display"
+      ]
+    },
+    "sketch_review": {
+      "cell": "milestones",
+      "age": [
+        8,
+        12
+      ],
+      "goal": "Узнать оценку переданной работы и зафиксировать первое достижение при признании",
+      "entities": [
+        "education_record",
+        "sketch_progress",
+        "stat.wellbeing",
+        "stat.knowledge"
+      ],
+      "facts": [
+        "display"
+      ]
+    },
+    "logic_practice": {
+      "cell": "practice",
+      "age": [
+        7,
+        11
+      ],
+      "goal": "Самостоятельно освоить поиск закономерностей",
+      "entities": [
+        "education_record",
+        "logic_progress",
+        "stat.knowledge",
+        "stat.wellbeing",
+        "focus"
+      ],
+      "facts": [
+        "school"
+      ]
+    },
+    "logic_help": {
+      "cell": "practice",
+      "age": [
+        7,
+        11
+      ],
+      "goal": "Подготовиться к самостоятельному решению задач после разбора с учителем",
+      "entities": [
+        "education_record",
+        "logic_progress",
+        "stat.knowledge"
+      ],
+      "facts": [
+        "school"
+      ]
+    },
+    "logic_offer": {
+      "cell": "milestones",
+      "age": [
+        8,
+        11
+      ],
+      "goal": "Определиться с записью на индивидуальный тур после подготовки",
+      "entities": [
+        "education_record",
+        "logic_progress",
+        "stat.wellbeing"
+      ],
+      "facts": [
+        "round"
+      ]
+    },
+    "logic_review": {
+      "cell": "milestones",
+      "age": [
+        8,
+        12
+      ],
+      "goal": "Распорядиться возможностью выступить на туре и проверить свои силы",
+      "entities": [
+        "education_record",
+        "logic_progress",
+        "stat.wellbeing",
+        "stat.knowledge"
+      ],
+      "facts": [
+        "round"
+      ]
+    }
+  },
+  "events": {
+    "try_out": {
+      "opportunity": "try_out",
+      "purpose": "Сообщить учителю, за какой стол хочется сесть",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "preference": "ready_replies"
+      }
+    },
+    "switch_tables": {
+      "opportunity": "switch_tables",
+      "purpose": "Договориться с учителем о распределении свободного времени между двумя занятиями",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "preference": "sentence_slots"
+      }
+    },
+    "invite_peer": {
+      "opportunity": "invite_peer",
+      "purpose": "Предложить однокласснику формат совместной практики",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "group_scope": "gap_fill"
+      }
+    },
+    "regular_meetings": {
+      "opportunity": "regular_meetings",
+      "purpose": "После совместного занятия обсудить с напарником удобную частоту дальнейших встреч",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "frequency": "sentence_slots"
+      }
+    },
+    "sketch_practice": {
+      "opportunity": "sketch_practice",
+      "purpose": "Выбрать способ тренировки рисунка с чистого листа",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {}
+    },
+    "sketch_help": {
+      "opportunity": "sketch_help",
+      "purpose": "Попросить учителя показать приём штриховки для доработки наброска",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "question_order": "chunk_builder"
+      }
+    },
+    "sketch_offer": {
+      "opportunity": "sketch_offer",
+      "purpose": "Согласовать с учителем участие в показе или отказаться от него",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "modal_availability": "gap_fill"
+      }
+    },
+    "sketch_review": {
+      "opportunity": "sketch_review",
+      "purpose": "Подвести итоги отбора рисунков для стенда",
+      "origin": "scheduled",
+      "interaction": "automatic",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": "sketch_offer",
+      "fits": {}
+    },
+    "logic_practice": {
+      "opportunity": "logic_practice",
+      "purpose": "Выбрать способ проверки решения первой задачи",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {}
+    },
+    "logic_help": {
+      "opportunity": "logic_help",
+      "purpose": "Попросить учителя объяснить проверку найденного правила",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "question_order": "chunk_builder"
+      }
+    },
+    "logic_offer": {
+      "opportunity": "logic_offer",
+      "purpose": "Принять приглашение на тур или отказаться без потери освоенного навыка",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "modal_availability": "ready_replies"
+      }
+    },
+    "logic_review": {
+      "opportunity": "logic_review",
+      "purpose": "Выбрать тактику участия в туре с возможностью сняться",
+      "origin": "scheduled",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": "logic_offer",
+      "fits": {}
+    }
+  }
+}

@@ -1,119 +1,1926 @@
 {
   "bank_id": "learning_examples.seed",
-  "version": "0.2",
+  "version": "0.3",
   "examples": [
     {
       "id": "example.music.lesson_availability",
       "kind": "meaning_choice",
       "domain": "education",
-      "language_targets": ["modal_availability", "negation"],
+      "language_targets": [
+        "modal_availability",
+        "negation",
+        "availability"
+      ],
       "contrast_ru": "Can come означает, что герой готов найти время для субботнего урока. Can't come означает, что суббота недоступна.",
       "context_ru": "Мама записала тебя в музыкальную школу. Учитель скрипки спрашивает, сможешь ли ты прийти в субботу. В то же время друзья зовут играть в футбол. Ты можешь освободить субботу или сохранить свою договорённость с друзьями. Учитель может предложить ещё и воскресенье.",
-      "facts_ru": ["Есть два возможных дня для урока.", "Футбол совпадает по времени только с субботним уроком.", "Расписание ещё не подтверждено."],
-      "prompt": {"a1_a2": "Can you come on Saturday?", "b1_b2": "Would you be able to come on Saturday? We also have a Sunday slot."},
+      "facts_ru": [
+        "Есть два возможных дня для урока.",
+        "Футбол совпадает по времени только с субботним уроком.",
+        "Расписание ещё не подтверждено."
+      ],
+      "prompt": {
+        "a1_a2": "Can you come on Saturday?",
+        "b1_b2": "Would you be able to come on Saturday? We also have a Sunday slot."
+      },
       "choices": [
         {
           "choice_id": "offer_saturday",
           "intent_ru": "Сообщить, что можешь прийти в субботу.",
-          "utterances": {"a1_a2": "I can come on Saturday.", "b1_b2": "I can make time for a lesson on Saturday."},
-          "outcome": {"id": "saturday_proposed", "listener_ru": "Учитель предлагает конкретное время на субботу.", "effect_ru": "В плане учёбы появился предложенный субботний урок. Для занятия и футбола понадобится выбрать разные часы."}
+          "utterances": {
+            "a1_a2": "I can come on Saturday.",
+            "b1_b2": "I can make time for a lesson on Saturday."
+          },
+          "outcome": {
+            "id": "saturday_proposed",
+            "listener_ru": "Учитель предлагает конкретное время на субботу.",
+            "effect_ru": "Предложен субботний урок. Для подтверждения придётся решить, что делать с совпадающим футболом."
+          },
+          "listener_en": {
+            "a1_a2": "How about ten on Saturday?",
+            "b1_b2": "Would ten on Saturday work for you?"
+          }
         },
         {
           "choice_id": "rule_out_saturday",
           "intent_ru": "Сообщить, что суббота занята.",
-          "utterances": {"a1_a2": "I can't come on Saturday.", "b1_b2": "I won't be able to come on Saturday."},
-          "outcome": {"id": "sunday_proposed", "listener_ru": "Учитель предлагает воскресенье.", "effect_ru": "В плане учёбы появился предложенный воскресный урок. Субботний футбол остаётся доступен."}
+          "utterances": {
+            "a1_a2": "I can't come on Saturday.",
+            "b1_b2": "I can't make time for a lesson on Saturday."
+          },
+          "outcome": {
+            "id": "sunday_proposed",
+            "listener_ru": "Учитель предлагает воскресенье.",
+            "effect_ru": "В плане учёбы появился предложенный воскресный урок. Субботний футбол остаётся доступен."
+          },
+          "listener_en": {
+            "a1_a2": "How about Sunday?",
+            "b1_b2": "I have a free slot on Sunday instead."
+          }
         }
       ],
       "answer_cases": [
-        {"level": "a1_a2", "text": "I can to come on Saturday.", "resolution": "form_error", "choice_id": "offer_saturday", "correction": "I can come on Saturday."},
-        {"level": "a1_a2", "text": "I can't to come on Saturday.", "resolution": "form_error", "choice_id": "rule_out_saturday", "correction": "I can't come on Saturday."},
-        {"level": "a1_a2", "text": "Saturday.", "resolution": "clarify"}
-      ]
+        {
+          "level": "a1_a2",
+          "text": "I can to come on Saturday.",
+          "resolution": "form_error",
+          "choice_id": "offer_saturday",
+          "correction": "I can come on Saturday.",
+          "explanation_ru": "После can и can’t ставим глагол без to."
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can't to come on Saturday.",
+          "resolution": "form_error",
+          "choice_id": "rule_out_saturday",
+          "correction": "I can't come on Saturday.",
+          "explanation_ru": "После can и can’t ставим глагол без to."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Saturday.",
+          "resolution": "clarify",
+          "clarification_en": "Is Saturday possible for you?"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can come on Saturday.",
+          "resolution": "correct",
+          "choice_id": "offer_saturday"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can make time for a lesson on Saturday.",
+          "resolution": "correct",
+          "choice_id": "offer_saturday"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can't come on Saturday.",
+          "resolution": "correct",
+          "choice_id": "rule_out_saturday"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can't make time for a lesson on Saturday.",
+          "resolution": "correct",
+          "choice_id": "rule_out_saturday"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can't to make time for a lesson on Saturday.",
+          "resolution": "form_error",
+          "choice_id": "rule_out_saturday",
+          "correction": "I can't make time for a lesson on Saturday.",
+          "explanation_ru": "После can и can’t ставим глагол без to."
+        },
+        {
+          "level": "b1_b2",
+          "text": "About Saturday…",
+          "resolution": "clarify",
+          "clarification_en": "Is Saturday possible for you?"
+        }
+      ],
+      "speaker_ru": "Преподаватель скрипки",
+      "objective_ru": "Сообщить, подходит ли суббота, и получить подходящее предложение.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Найди в ответах короткую часть, которая меняет возможность на невозможность."
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Look at the verb before “make time”. Which reply rules out a day?"
+        }
+      }
     },
     {
       "id": "example.kindergarten.apple_owner",
       "kind": "form_practice",
       "domain": "kindergarten",
-      "language_targets": ["singular_agreement", "possessive_reference"],
+      "language_targets": [
+        "singular_agreement",
+        "possessive_reference"
+      ],
       "contrast_ru": "This is согласуется с одним предметом. Her указывает на Леру в этой сцене. Замена is на are не меняет того, чьё яблоко имеет в виду ребёнок.",
       "context_ru": "В садике Гриша показывает на одно яблоко. Ты видел, как Лера положила его на свою тарелку.",
-      "facts_ru": ["Яблоко принадлежит Лере.", "Лера уже упомянута и однозначно понятна из разговора.", "Твоя цель — помочь Грише вернуть яблоко Лере."],
-      "prompt": {"a1_a2": "Whose apple is this? Is it Lera's?", "b1_b2": "Do you know if this is Lera's apple?"},
+      "facts_ru": [
+        "Яблоко принадлежит Лере.",
+        "Лера уже упомянута и однозначно понятна из разговора.",
+        "Твоя цель — помочь Грише вернуть яблоко Лере."
+      ],
+      "prompt": {
+        "a1_a2": "Whose apple is this? Is it Lera's?",
+        "b1_b2": "Is that Lera’s apple by the window?"
+      },
       "choices": [
         {
           "choice_id": "identify_lera",
           "intent_ru": "Сказать, что яблоко Леры.",
-          "utterances": {"a1_a2": "This is her apple.", "b1_b2": "Yes, that's her apple. I saw her put it there."},
-          "outcome": {"id": "apple_returned", "listener_ru": "Гриша относит яблоко Лере.", "effect_ru": "Яблоко возвращено установленному владельцу."}
+          "utterances": {
+            "a1_a2": "This is her apple.",
+            "b1_b2": "Yes, that's her apple. I saw her put it there."
+          },
+          "outcome": {
+            "id": "apple_returned",
+            "listener_ru": "Гриша относит яблоко Лере.",
+            "effect_ru": "Яблоко возвращено установленному владельцу."
+          },
+          "listener_en": {
+            "a1_a2": "I'll take it to Lera.",
+            "b1_b2": "I'll put it back on Lera's plate."
+          }
         }
       ],
       "answer_cases": [
-        {"level": "a1_a2", "text": "This are her apple.", "resolution": "form_error", "choice_id": "identify_lera", "correction": "This is her apple."},
-        {"level": "a1_a2", "text": "This is Lera's apple.", "resolution": "correct", "choice_id": "identify_lera"}
-      ]
+        {
+          "level": "a1_a2",
+          "text": "This are her apple.",
+          "resolution": "form_error",
+          "choice_id": "identify_lera",
+          "correction": "This is her apple.",
+          "explanation_ru": "С единственным предметом this и that требуют is."
+        },
+        {
+          "level": "a1_a2",
+          "text": "This is Lera's apple.",
+          "resolution": "correct",
+          "choice_id": "identify_lera"
+        },
+        {
+          "level": "a1_a2",
+          "text": "This is her apple.",
+          "resolution": "correct",
+          "choice_id": "identify_lera"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Yes, that's her apple. I saw her put it there.",
+          "resolution": "correct",
+          "choice_id": "identify_lera"
+        },
+        {
+          "level": "a1_a2",
+          "text": "The apple?",
+          "resolution": "clarify",
+          "clarification_en": "Yes. Is it Lera's?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Yes, that are her apple. I saw her put it there.",
+          "resolution": "form_error",
+          "choice_id": "identify_lera",
+          "correction": "Yes, that's her apple. I saw her put it there.",
+          "explanation_ru": "С единственным предметом this и that требуют is."
+        },
+        {
+          "level": "b1_b2",
+          "text": "Do you mean this one?",
+          "resolution": "clarify",
+          "clarification_en": "Yes. Is it Lera's?"
+        }
+      ],
+      "speaker_ru": "Гриша",
+      "objective_ru": "Назвать установленную владелицу, согласовав глагол с одним предметом.",
+      "hints": {
+        "a1_a2": {
+          "type": "grammar",
+          "text_ru": "На тарелке одно яблоко. Какое число у слова this?"
+        },
+        "b1_b2": {
+          "type": "grammar",
+          "text_en": "Check whether the pointing word refers to one thing or several."
+        }
+      }
     },
     {
       "id": "example.kindergarten.play_groups",
       "kind": "meaning_choice",
       "domain": "relationships",
-      "language_targets": ["group_scope", "object_pronouns"],
+      "language_targets": [
+        "group_scope",
+        "object_pronouns"
+      ],
       "contrast_ru": "With us включает героя, Гришу и нового участника. With me предлагает игру с героем вдвоём.",
       "context_ru": "В садике вы с Гришей собираете пазл. Рядом стоит новый мальчик. Гриша согласен и продолжить с тобой в общей группе, и ненадолго остаться за своим пазлом. На соседнем столе есть другой пазл для двоих.",
-      "facts_ru": ["Собеседник — новый мальчик.", "Us в этой сцене означает тебя и Гришу.", "У всех остаётся возможность отказаться.", "Новый мальчик хочет поиграть и в этой версии соглашается на любое из двух приглашений."],
-      "prompt": {"a1_a2": "Can I play too?", "b1_b2": "Is there room for me to join in?"},
+      "facts_ru": [
+        "Собеседник — новый мальчик.",
+        "Us в этой сцене означает тебя и Гришу.",
+        "У всех остаётся возможность отказаться.",
+        "Новый мальчик хочет поиграть и в этой версии соглашается на любое из двух приглашений."
+      ],
+      "prompt": {
+        "a1_a2": "Can I play too?",
+        "b1_b2": "Is there room for me to join in?"
+      },
       "choices": [
         {
           "choice_id": "invite_to_group",
           "intent_ru": "Пригласить его к тебе и Грише.",
-          "utterances": {"a1_a2": "Come and play with us.", "b1_b2": "Why don't you join both of us at this table?"},
-          "outcome": {"id": "play_as_three", "listener_ru": "Мальчик присоединяется к общему пазлу.", "effect_ru": "В совместной игре участвовали герой, Гриша и новый мальчик. Это может открыть дальнейшее общение."}
+          "utterances": {
+            "a1_a2": "Come and play with us.",
+            "b1_b2": "Why don't you join both of us at this table?"
+          },
+          "outcome": {
+            "id": "play_as_three",
+            "listener_ru": "Мальчик присоединяется к общему пазлу.",
+            "effect_ru": "В совместной игре участвовали герой, Гриша и новый мальчик. Это может открыть дальнейшее общение."
+          },
+          "listener_en": {
+            "a1_a2": "I’ll find the corners!",
+            "b1_b2": "I’ll help you both find the corners."
+          }
         },
         {
           "choice_id": "invite_one_to_one",
           "intent_ru": "Предложить поиграть вдвоём за соседним столом.",
-          "utterances": {"a1_a2": "Come and play with me over there.", "b1_b2": "Let's try the other puzzle, just you and me."},
-          "outcome": {"id": "play_as_pair", "listener_ru": "Мальчик идёт с тобой к другому пазлу. Гриша остаётся за своим.", "effect_ru": "В совместной игре участвовали герой и новый мальчик. Гриша сохраняет прежнюю связь с обоими."}
+          "utterances": {
+            "a1_a2": "Come and play with me over there.",
+            "b1_b2": "Let's try the other puzzle, just you and me."
+          },
+          "outcome": {
+            "id": "play_as_pair",
+            "listener_ru": "Мальчик идёт с тобой к другому пазлу. Гриша остаётся за своим.",
+            "effect_ru": "В совместной игре участвовали герой и новый мальчик. Гриша сохраняет прежнюю связь с обоими."
+          },
+          "listener_en": {
+            "a1_a2": "I like that one!",
+            "b1_b2": "Let’s start with the other puzzle, then."
+          }
         }
       ],
       "answer_cases": [
-        {"level": "a1_a2", "text": "Play with us.", "resolution": "correct", "choice_id": "invite_to_group"},
-        {"level": "a1_a2", "text": "Let's play over there.", "resolution": "clarify"}
-      ]
+        {
+          "level": "a1_a2",
+          "text": "Play with us.",
+          "resolution": "correct",
+          "choice_id": "invite_to_group"
+        },
+        {
+          "level": "a1_a2",
+          "text": "We can play.",
+          "resolution": "clarify",
+          "clarification_en": "Just the two of us or all three?"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Come and play with us.",
+          "resolution": "correct",
+          "choice_id": "invite_to_group"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Why don't you join both of us at this table?",
+          "resolution": "correct",
+          "choice_id": "invite_to_group"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Come and play with me over there.",
+          "resolution": "correct",
+          "choice_id": "invite_one_to_one"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Let's try the other puzzle, just you and me.",
+          "resolution": "correct",
+          "choice_id": "invite_one_to_one",
+          "explanation_ru": "После with нужна объектная форма us."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Come and play with we.",
+          "resolution": "form_error",
+          "choice_id": "invite_to_group",
+          "correction": "Come and play with us.",
+          "explanation_ru": "После with нужна объектная форма us. В разговорном обороте just you and me обычно используют me."
+        },
+        {
+          "level": "b1_b2",
+          "text": "Let's tries the other puzzle, just you and me.",
+          "resolution": "form_error",
+          "choice_id": "invite_one_to_one",
+          "correction": "Let's try the other puzzle, just you and me.",
+          "explanation_ru": "После let’s глагол употребляется в начальной форме."
+        },
+        {
+          "level": "b1_b2",
+          "text": "We could play a game.",
+          "resolution": "clarify",
+          "clarification_en": "Just the two of us or all three?"
+        }
+      ],
+      "speaker_ru": "Новый мальчик",
+      "objective_ru": "Указать, кого включает приглашение за пазл.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Кого ты имеешь в виду после with? Посчитай, сколько человек уже играет за твоим столом."
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Who is included in the invitation besides the new boy?"
+        }
+      }
     },
     {
       "id": "example.work.conditional_shift",
       "kind": "meaning_choice",
       "domain": "work",
-      "language_targets": ["conditional_commitment"],
+      "language_targets": [
+        "conditional_commitment"
+      ],
       "contrast_ru": "Безусловное согласие разрешает поставить смену. Условное согласие разрешает её только при подтверждённом обмене.",
       "context_ru": "Руководитель просит выйти в пятницу. У тебя уже есть субботняя смена. Для тебя может быть важно сохранить субботу для семейной поездки. Руководитель вправе снять субботнюю смену, если найдёт замену.",
-      "facts_ru": ["Герой может взять обе смены.", "Субботнюю смену пока никто не отменил.", "Отказ и уточнение допустимы в полной игровой сцене."],
-      "prompt": {"a1_a2": "Can you work on Friday too?", "b1_b2": "Could you cover Friday as well as your usual Saturday shift?"},
+      "facts_ru": [
+        "Герой может взять обе смены.",
+        "Субботнюю смену пока никто не отменил.",
+        "Отказ и уточнение допустимы в полной игровой сцене."
+      ],
+      "prompt": {
+        "a1_a2": "Can you work on Friday too?",
+        "b1_b2": "Could you cover Friday as well as your usual Saturday shift?"
+      },
       "choices": [
         {
           "choice_id": "accept_friday",
           "intent_ru": "Согласиться на пятницу, сохранив субботнюю смену.",
-          "utterances": {"a1_a2": "Yes, I can work on Friday too.", "b1_b2": "I can cover Friday as well as Saturday."},
-          "outcome": {"id": "both_shifts_confirmed", "listener_ru": "Руководитель подтверждает обе смены.", "effect_ru": "Обязательства по пятнице и субботе активны."}
+          "utterances": {
+            "a1_a2": "Yes, I can work on Friday too.",
+            "b1_b2": "I can cover Friday as well as Saturday."
+          },
+          "outcome": {
+            "id": "both_shifts_confirmed",
+            "listener_ru": "Руководитель подтверждает обе смены.",
+            "effect_ru": "Обязательства по пятнице и субботе активны."
+          },
+          "listener_en": {
+            "a1_a2": "OK, I’ll put you down for both days.",
+            "b1_b2": "I’ll confirm both shifts now."
+          }
         },
         {
           "choice_id": "offer_swap_only",
           "intent_ru": "Предложить пятницу только вместо субботы.",
-          "utterances": {"a1_a2": "I can work on Friday if I have Saturday off.", "b1_b2": "I can cover Friday, provided I have Saturday off."},
-          "outcome": {"id": "swap_pending", "listener_ru": "Руководитель начинает искать замену на субботу.", "effect_ru": "Пятничная смена не создана. Субботнее обязательство остаётся активным до подтверждения обмена."}
+          "utterances": {
+            "a1_a2": "I can work on Friday if I have Saturday off.",
+            "b1_b2": "I can cover Friday, provided I have Saturday off."
+          },
+          "outcome": {
+            "id": "swap_pending",
+            "listener_ru": "Руководитель начинает искать замену на субботу.",
+            "effect_ru": "Пятничная смена не создана. Субботнее обязательство остаётся активным до подтверждения обмена."
+          },
+          "listener_en": {
+            "a1_a2": "Let me find someone for Saturday first.",
+            "b1_b2": "I’ll check who can take Saturday before I confirm the swap."
+          }
         }
       ],
       "answer_cases": [
-        {"level": "b1_b2", "text": "I can cover Friday if I get Saturday off.", "resolution": "correct", "choice_id": "offer_swap_only"},
-        {"level": "b1_b2", "text": "Friday might work.", "resolution": "clarify"}
-      ]
+        {
+          "level": "b1_b2",
+          "text": "I can cover Friday if I get Saturday off.",
+          "resolution": "correct",
+          "choice_id": "offer_swap_only"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Friday might work.",
+          "resolution": "clarify",
+          "clarification_en": "Can I put you down for Friday even if you have to work on Saturday?"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Yes, I can work on Friday too.",
+          "resolution": "correct",
+          "choice_id": "accept_friday"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can cover Friday as well as Saturday.",
+          "resolution": "correct",
+          "choice_id": "accept_friday"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can work on Friday if I have Saturday off.",
+          "resolution": "correct",
+          "choice_id": "offer_swap_only"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can cover Friday, provided I have Saturday off.",
+          "resolution": "correct",
+          "choice_id": "offer_swap_only"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Yes, I can to work on Friday too.",
+          "resolution": "form_error",
+          "choice_id": "accept_friday",
+          "correction": "Yes, I can work on Friday too.",
+          "explanation_ru": "После can нужен глагол без to."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Maybe Friday.",
+          "resolution": "clarify",
+          "clarification_en": "Can I put you down for Friday even if you have to work on Saturday?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can to cover Friday, provided I have Saturday off.",
+          "resolution": "form_error",
+          "choice_id": "offer_swap_only",
+          "correction": "I can cover Friday, provided I have Saturday off.",
+          "explanation_ru": "После can нужен глагол без to."
+        }
+      ],
+      "speaker_ru": "Руководитель смены",
+      "objective_ru": "Различить дополнительную смену и согласие только при обмене.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Посмотри, есть ли во фразе условие. Что должно произойти с субботой?"
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Which reply lets your manager put you on the rota immediately?"
+        }
+      }
+    },
+    {
+      "id": "example.yard.hideout",
+      "kind": "meaning_choice",
+      "domain": "relationships",
+      "language_targets": [
+        "group_scope",
+        "object_pronouns"
+      ],
+      "contrast_ru": "With me приглашает к герою за красками. With us включает и Гришу у шалаша.",
+      "context_ru": "Вы с Гришей достроили шалаш. Он натягивает крышу, а ты собираешься в сарай за красками для вывески. Соседский мальчик заглядывает во двор.",
+      "facts_ru": [
+        "Гриша готов принять помощника.",
+        "До выхода за красками ты можешь остаться закрепить крышу.",
+        "Мальчик согласен на любое дело."
+      ],
+      "prompt": {
+        "a1_a2": "Can I help?",
+        "b1_b2": "Is there anything I can help with?"
+      },
+      "choices": [
+        {
+          "choice_id": "paint",
+          "intent_ru": "Сходить за красками вдвоём.",
+          "utterances": {
+            "a1_a2": "Come with me to get the paint.",
+            "b1_b2": "Come with me and help carry the paint."
+          },
+          "outcome": {
+            "id": "paint_collected",
+            "listener_ru": "Мальчик берёт вторую банку.",
+            "effect_ru": "Вы вдвоём принесли краски. Гриша остался у крыши."
+          },
+          "listener_en": {
+            "a1_a2": "I’ll take the blue one!",
+            "b1_b2": "I’ll carry the blue tin."
+          }
+        },
+        {
+          "choice_id": "roof",
+          "intent_ru": "Вместе закрепить крышу.",
+          "utterances": {
+            "a1_a2": "Stay here with us.",
+            "b1_b2": "Stay here and help us with the roof."
+          },
+          "outcome": {
+            "id": "roof_tied",
+            "listener_ru": "Мальчик подаёт конец верёвки.",
+            "effect_ru": "Все трое закрепили крышу. Краски ещё в сарае."
+          },
+          "listener_en": {
+            "a1_a2": "Here’s the rope!",
+            "b1_b2": "I’ll hold the rope while you tie it."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "Come with me to get the paint.",
+          "resolution": "correct",
+          "choice_id": "paint"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Come with me and help carry the paint.",
+          "resolution": "correct",
+          "choice_id": "paint"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Stay here with us.",
+          "resolution": "correct",
+          "choice_id": "roof"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Stay here and help us with the roof.",
+          "resolution": "correct",
+          "choice_id": "roof"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Come with I to get the paint.",
+          "resolution": "form_error",
+          "choice_id": "paint",
+          "correction": "Come with me to get the paint.",
+          "explanation_ru": "После with и в роли дополнения help нужны формы me или us."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Come and help.",
+          "resolution": "clarify",
+          "clarification_en": "Should I go for paint or stay here?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Stay here and help we with the roof.",
+          "resolution": "form_error",
+          "choice_id": "roof",
+          "correction": "Stay here and help us with the roof.",
+          "explanation_ru": "После with и в роли дополнения help нужны формы me или us."
+        },
+        {
+          "level": "b1_b2",
+          "text": "We could use a hand.",
+          "resolution": "clarify",
+          "clarification_en": "Should I go for paint or stay here?"
+        }
+      ],
+      "speaker_ru": "Сосед",
+      "objective_ru": "Выбрать работу вдвоём или втроём.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "После with определи, к одному человеку или к группе зовут помощника."
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Who does the speaker include after “with”?"
+        }
+      }
+    },
+    {
+      "id": "example.school.last_rehearsal",
+      "kind": "meaning_choice",
+      "domain": "education",
+      "language_targets": [
+        "preference"
+      ],
+      "contrast_ru": "Alone означает соло, with him или together — дуэт. Согласование want не меняет состав.",
+      "context_ru": "На последней репетиции микрофон впервые передают тебе. Друг стоит рядом. Последние две строки можно спеть соло или так, как вы с другом учили их весь месяц.",
+      "facts_ru": [
+        "Дуэт уже подготовлен.",
+        "Друг готов уступить финал или спеть вместе.",
+        "Учительница сейчас записывает состав номера."
+      ],
+      "prompt": {
+        "a1_a2": "How do you want to sing the last two lines?",
+        "b1_b2": "How would you like to finish the song?"
+      },
+      "choices": [
+        {
+          "choice_id": "solo",
+          "intent_ru": "Попробовать соло.",
+          "utterances": {
+            "a1_a2": "I want to sing alone.",
+            "b1_b2": "I’d prefer to sing the last two lines on my own."
+          },
+          "outcome": {
+            "id": "solo_listed",
+            "listener_ru": "Учительница оставляет один микрофон.",
+            "effect_ru": "В финале запланировано соло. Концерт ещё впереди."
+          },
+          "listener_en": {
+            "a1_a2": "One microphone, then.",
+            "b1_b2": "I’ll mark the ending as a solo."
+          }
+        },
+        {
+          "choice_id": "duet",
+          "intent_ru": "Сохранить дуэт.",
+          "utterances": {
+            "a1_a2": "I want to sing with him.",
+            "b1_b2": "I’d prefer us to sing the last two lines together."
+          },
+          "outcome": {
+            "id": "duet_listed",
+            "listener_ru": "Учительница ставит рядом второй микрофон.",
+            "effect_ru": "В финале запланирован дуэт."
+          },
+          "listener_en": {
+            "a1_a2": "Here’s the second microphone.",
+            "b1_b2": "I’ll keep both microphones on for the ending."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "I want to sing alone.",
+          "resolution": "correct",
+          "choice_id": "solo"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d prefer to sing the last two lines on my own.",
+          "resolution": "correct",
+          "choice_id": "solo"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I want to sing with him.",
+          "resolution": "correct",
+          "choice_id": "duet"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d prefer us to sing the last two lines together.",
+          "resolution": "correct",
+          "choice_id": "duet"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I wants to sing alone.",
+          "resolution": "form_error",
+          "choice_id": "solo",
+          "correction": "I want to sing alone.",
+          "explanation_ru": "После I употребляем want, после would — prefer без окончания -s."
+        },
+        {
+          "level": "a1_a2",
+          "text": "I want to sing.",
+          "resolution": "clarify",
+          "clarification_en": "On your own or together?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d prefers us to sing the last two lines together.",
+          "resolution": "form_error",
+          "choice_id": "duet",
+          "correction": "I’d prefer us to sing the last two lines together.",
+          "explanation_ru": "После I употребляем want, после would — prefer без окончания -s."
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d like to sing the ending.",
+          "resolution": "clarify",
+          "clarification_en": "On your own or together?"
+        }
+      ],
+      "speaker_ru": "Учительница",
+      "objective_ru": "Выбрать соло или дуэт, сохранив форму I want.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Подумай, сколько голосов должно прозвучать в конце. Какая часть реплики это сообщает?"
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Focus on who will sing the final lines."
+        }
+      }
+    },
+    {
+      "id": "example.cafe.first_shift",
+      "kind": "meaning_choice",
+      "domain": "work",
+      "language_targets": [
+        "frequency"
+      ],
+      "contrast_ru": "This Saturday относится к одной смене. Every Saturday задаёт повторяющийся график.",
+      "context_ru": "За одну смену в кофейне хватит на билет на концерт. Несколько смен помогут накопить на гитару, но субботние репетиции придётся перенести. Хозяин открыл расписание.",
+      "facts_ru": [
+        "Пока нет подтверждённых субботних смен.",
+        "Оба режима доступны с ближайшей субботы.",
+        "В этой сцене согласуют график без выплаты."
+      ],
+      "prompt": {
+        "a1_a2": "When can you work?",
+        "b1_b2": "Which Saturdays can I put you down for?"
+      },
+      "choices": [
+        {
+          "choice_id": "once",
+          "intent_ru": "Попробовать одну смену.",
+          "utterances": {
+            "a1_a2": "I can work this Saturday.",
+            "b1_b2": "I can commit to this Saturday only."
+          },
+          "outcome": {
+            "id": "one_shift",
+            "listener_ru": "Хозяин записывает тебя один раз.",
+            "effect_ru": "Согласована только ближайшая суббота."
+          },
+          "listener_en": {
+            "a1_a2": "OK, just one shift.",
+            "b1_b2": "I’ll leave the rest of the month open."
+          }
+        },
+        {
+          "choice_id": "regular",
+          "intent_ru": "Занять субботы регулярной работой.",
+          "utterances": {
+            "a1_a2": "I can work every Saturday.",
+            "b1_b2": "I can commit to every Saturday."
+          },
+          "outcome": {
+            "id": "weekly_shift",
+            "listener_ru": "Хозяин добавляет тебя в постоянный график.",
+            "effect_ru": "Согласованы регулярные субботние смены. Зарплата ещё не получена."
+          },
+          "listener_en": {
+            "a1_a2": "Great, see you every week!",
+            "b1_b2": "I’ll put you on the regular Saturday rota."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "I can work this Saturday.",
+          "resolution": "correct",
+          "choice_id": "once"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can commit to this Saturday only.",
+          "resolution": "correct",
+          "choice_id": "once"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can work every Saturday.",
+          "resolution": "correct",
+          "choice_id": "regular"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can commit to every Saturday.",
+          "resolution": "correct",
+          "choice_id": "regular"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can works this Saturday.",
+          "resolution": "form_error",
+          "choice_id": "once",
+          "correction": "I can work this Saturday.",
+          "explanation_ru": "После can глагол не получает окончания -s."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Saturday.",
+          "resolution": "clarify",
+          "clarification_en": "Just this Saturday or every Saturday?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can commits to every Saturday.",
+          "resolution": "form_error",
+          "choice_id": "regular",
+          "correction": "I can commit to every Saturday.",
+          "explanation_ru": "После can глагол не получает окончания -s."
+        },
+        {
+          "level": "b1_b2",
+          "text": "Saturdays might work.",
+          "resolution": "clarify",
+          "clarification_en": "Just this Saturday or every Saturday?"
+        }
+      ],
+      "speaker_ru": "Владелец кофейни",
+      "objective_ru": "Различить одну смену и повторяющееся обязательство.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Сравни слова перед Saturday. Тебе нужна одна дата или правило для расписания?"
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Look at the word before Saturday. Does it identify a date or a pattern?"
+        }
+      }
+    },
+    {
+      "id": "example.study.second_path",
+      "kind": "meaning_choice",
+      "domain": "education",
+      "language_targets": [
+        "addition_replacement"
+      ],
+      "contrast_ru": "Too сохраняет прежнее занятие, instead of выражает намерение заменить его.",
+      "context_ru": "Ты учишься на юрфаке. После полугода работы над своей игрой тебе предложили вечерние курсы программирования. Отец заметил письмо и отложил газету.",
+      "facts_ru": [
+        "Учёба на юрфаке продолжается.",
+        "Курсы можно совмещать с занятиями.",
+        "Отец не принимает решения об отчислении."
+      ],
+      "prompt": {
+        "a1_a2": "What do you want to study?",
+        "b1_b2": "Where does programming fit into your plans for law school?"
+      },
+      "choices": [
+        {
+          "choice_id": "combine",
+          "intent_ru": "Совмещать два направления.",
+          "utterances": {
+            "a1_a2": "I want to study programming too.",
+            "b1_b2": "I’d like to study programming alongside law."
+          },
+          "outcome": {
+            "id": "compare_timetables",
+            "listener_ru": "Отец предлагает сверить расписания.",
+            "effect_ru": "Разговор перешёл к совмещению. Зачисления пока нет."
+          },
+          "listener_en": {
+            "a1_a2": "Let’s check your timetable.",
+            "b1_b2": "Shall we see which evenings you have free?"
+          }
+        },
+        {
+          "choice_id": "replace",
+          "intent_ru": "Обсудить смену направления.",
+          "utterances": {
+            "a1_a2": "I want to study programming instead of law.",
+            "b1_b2": "I’d like to study programming instead of law."
+          },
+          "outcome": {
+            "id": "discuss_switch",
+            "listener_ru": "Отец спрашивает о переходе.",
+            "effect_ru": "Герой сообщил о желании сменить направление. Статус студента сохранён."
+          },
+          "listener_en": {
+            "a1_a2": "Can you change courses?",
+            "b1_b2": "Have you checked what switching courses would involve?"
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "I want to study programming too.",
+          "resolution": "correct",
+          "choice_id": "combine"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d like to study programming alongside law.",
+          "resolution": "correct",
+          "choice_id": "combine"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I want to study programming instead of law.",
+          "resolution": "correct",
+          "choice_id": "replace"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d like to study programming instead of law.",
+          "resolution": "correct",
+          "choice_id": "replace"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I wants to study programming too.",
+          "resolution": "form_error",
+          "choice_id": "combine",
+          "correction": "I want to study programming too.",
+          "explanation_ru": "В этих конструкциях нужны I want to study или I’d like to study."
+        },
+        {
+          "level": "a1_a2",
+          "text": "I like programming.",
+          "resolution": "clarify",
+          "clarification_en": "Do you mean both subjects or just programming?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d like study programming instead of law.",
+          "resolution": "form_error",
+          "choice_id": "replace",
+          "correction": "I’d like to study programming instead of law.",
+          "explanation_ru": "В этих конструкциях нужны I want to study или I’d like to study."
+        },
+        {
+          "level": "b1_b2",
+          "text": "Programming is what interests me.",
+          "resolution": "clarify",
+          "clarification_en": "Do you mean both subjects or just programming?"
+        }
+      ],
+      "speaker_ru": "Отец",
+      "objective_ru": "Сообщить, хочешь ли ты добавить программирование или сменить направление.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Определи, остаётся ли право в твоих планах. Ищи выражение добавления или замены."
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Which phrase keeps your current subject in the picture?"
+        }
+      }
+    },
+    {
+      "id": "example.friends.old_photo",
+      "kind": "meaning_choice",
+      "domain": "relationships",
+      "language_targets": [
+        "contact_channel"
+      ],
+      "contrast_ru": "Call предлагает голосовой разговор, keep texting сохраняет переписку.",
+      "context_ru": "После долгого перерыва Гриша прислал фотографию вашего старого шалаша. Вы оба на снимке в огромных строительных перчатках. Гриша пишет ещё одно сообщение.",
+      "facts_ru": [
+        "Фото и совместная постройка подтверждены с тем же человеком.",
+        "После длительной паузы Гриша сам вышел на связь.",
+        "Вам доступны сообщения и звонки."
+      ],
+      "prompt": {
+        "a1_a2": "Remember this? Let’s talk!",
+        "b1_b2": "Remember how big those gloves were? I’d love to catch up."
+      },
+      "choices": [
+        {
+          "choice_id": "call",
+          "intent_ru": "Предложить созвониться.",
+          "utterances": {
+            "a1_a2": "Can I call you?",
+            "b1_b2": "Could we catch up over a call?"
+          },
+          "outcome": {
+            "id": "call_discussed",
+            "listener_ru": "Гриша спрашивает об удобном времени.",
+            "effect_ru": "Началось обсуждение звонка. Сам звонок ещё не состоялся."
+          },
+          "listener_en": {
+            "a1_a2": "Sure! When?",
+            "b1_b2": "Of course. What time works for you?"
+          }
+        },
+        {
+          "choice_id": "text",
+          "intent_ru": "Остаться в переписке.",
+          "utterances": {
+            "a1_a2": "Can we keep texting?",
+            "b1_b2": "Could we keep chatting here by text?"
+          },
+          "outcome": {
+            "id": "chat_continues",
+            "listener_ru": "Гриша отвечает ещё одним сообщением.",
+            "effect_ru": "Переписка продолжилась. Близость автоматически не меняется."
+          },
+          "listener_en": {
+            "a1_a2": "Sure! What’s new?",
+            "b1_b2": "Absolutely. What have you been up to lately?"
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "Can I call you?",
+          "resolution": "correct",
+          "choice_id": "call"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Could we catch up over a call?",
+          "resolution": "correct",
+          "choice_id": "call"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Can we keep texting?",
+          "resolution": "correct",
+          "choice_id": "text"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Could we keep chatting here by text?",
+          "resolution": "correct",
+          "choice_id": "text"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Can I calls you?",
+          "resolution": "form_error",
+          "choice_id": "call",
+          "correction": "Can I call you?",
+          "explanation_ru": "После can и could используется начальная форма глагола."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Let’s talk.",
+          "resolution": "clarify",
+          "clarification_en": "Would you rather call or text?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Could we keeps chatting here by text?",
+          "resolution": "form_error",
+          "choice_id": "text",
+          "correction": "Could we keep chatting here by text?",
+          "explanation_ru": "После can и could используется начальная форма глагола."
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d love to catch up too.",
+          "resolution": "clarify",
+          "clarification_en": "Would you rather call or text?"
+        }
+      ],
+      "speaker_ru": "Гриша",
+      "objective_ru": "Выбрать способ продолжить разговор.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "В одном варианте понадобится услышать голос. Найди слово, обозначающее способ общения."
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Which action would let you hear your friend’s voice?"
+        }
+      }
+    },
+    {
+      "id": "example.work.first_offer",
+      "kind": "meaning_choice",
+      "domain": "work",
+      "language_targets": [
+        "conditional_commitment"
+      ],
+      "contrast_ru": "Only if задаёт необходимое условие. Без него обсуждение допускает полный выход из проекта.",
+      "context_ru": "Покупатель впервые предложил приобрести твоё приложение. Его команда может продолжить работу сама или оставить тебя разработчиком. Пока решается, какой вариант сделки обсуждать.",
+      "facts_ru": [
+        "Есть предложение и право обсуждать условия.",
+        "Участие разработчика не согласовано.",
+        "Переговоры не передают права и деньги."
+      ],
+      "prompt": {
+        "a1_a2": "Can we talk about a sale? You may need to leave the team.",
+        "b1_b2": "Would you consider a sale if our team took over development entirely?"
+      },
+      "choices": [
+        {
+          "choice_id": "open",
+          "intent_ru": "Обсудить продажу даже без дальнейшего участия.",
+          "utterances": {
+            "a1_a2": "Yes, I can leave the team if we agree on a sale.",
+            "b1_b2": "I’d consider selling even if I left the team."
+          },
+          "outcome": {
+            "id": "exit_discussion",
+            "listener_ru": "Покупатель предлагает обсудить передачу разработки.",
+            "effect_ru": "Открыто обсуждение полного выхода. Сделки ещё нет."
+          },
+          "listener_en": {
+            "a1_a2": "Let’s talk about the handover.",
+            "b1_b2": "I’ll send you our proposed handover plan."
+          }
+        },
+        {
+          "choice_id": "stay",
+          "intent_ru": "Обсуждать продажу только при сохранении роли.",
+          "utterances": {
+            "a1_a2": "Only if I can stay on the team.",
+            "b1_b2": "I’d consider selling only if I could stay on the team."
+          },
+          "outcome": {
+            "id": "role_discussion",
+            "listener_ru": "Покупатель уточняет желаемую роль.",
+            "effect_ru": "Покупатель знает условие. Работа и сделка не подтверждены."
+          },
+          "listener_en": {
+            "a1_a2": "What job would you like?",
+            "b1_b2": "What role would you want after the sale?"
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "Yes, I can leave the team if we agree on a sale.",
+          "resolution": "correct",
+          "choice_id": "open"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d consider selling even if I left the team.",
+          "resolution": "correct",
+          "choice_id": "open"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Only if I can stay on the team.",
+          "resolution": "correct",
+          "choice_id": "stay"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d consider selling only if I could stay on the team.",
+          "resolution": "correct",
+          "choice_id": "stay"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Yes, I can leaves the team if we agree on a sale.",
+          "resolution": "form_error",
+          "choice_id": "open",
+          "correction": "Yes, I can leave the team if we agree on a sale.",
+          "explanation_ru": "После can нужна начальная форма глагола. После consider в значении «рассмотреть возможность» используется форма на -ing."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Maybe.",
+          "resolution": "clarify",
+          "clarification_en": "Would you consider leaving the team after a sale?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d consider to sell only if I could stay on the team.",
+          "resolution": "form_error",
+          "choice_id": "stay",
+          "correction": "I’d consider selling only if I could stay on the team.",
+          "explanation_ru": "После can нужна начальная форма глагола. После consider в значении «рассмотреть возможность» используется форма на -ing."
+        },
+        {
+          "level": "b1_b2",
+          "text": "I haven’t ruled it out.",
+          "resolution": "clarify",
+          "clarification_en": "Would you consider leaving the team after a sale?"
+        }
+      ],
+      "speaker_ru": "Покупатель",
+      "objective_ru": "Обозначить обязательное условие переговоров.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Реши, обязательно ли тебе остаться в команде. Найди часть ответа, которая ограничивает согласие."
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Which response makes your continued involvement a requirement?"
+        }
+      }
+    },
+    {
+      "id": "example.school.first_print",
+      "kind": "form_practice",
+      "domain": "education",
+      "language_targets": [
+        "question_order"
+      ],
+      "contrast_ru": "В просьбе Can you show… вспомогательный глагол стоит перед подлежащим. Цель просьбы задана.",
+      "context_ru": "Школьная выставка открывается через час. На пробном отпечатке край твоего рисунка исчез. Учитель уже исправлял такое на соседнем принтере. Попроси показать, как это сделать.",
+      "facts_ru": [
+        "Учитель у принтера и готов показать настройку.",
+        "Цель — научиться исправлять обрезку самому."
+      ],
+      "prompt": {
+        "a1_a2": "What do you need?",
+        "b1_b2": "What seems to be the problem?"
+      },
+      "choices": [
+        {
+          "choice_id": "ask_demo",
+          "intent_ru": "Попросить показать настройку.",
+          "utterances": {
+            "a1_a2": "Can you show me how to fix it?",
+            "b1_b2": "Can you show me how to fit the whole picture on the page?"
+          },
+          "outcome": {
+            "id": "setting_shown",
+            "listener_ru": "Учитель показывает предварительный просмотр.",
+            "effect_ru": "Герой увидел, как уместить рисунок на листе. Приз выставки не присуждается."
+          },
+          "listener_en": {
+            "a1_a2": "Look at this button.",
+            "b1_b2": "Select “Fit to page” and check the preview."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "Can you show me how to fix it?",
+          "resolution": "correct",
+          "choice_id": "ask_demo"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Can you show me how to fit the whole picture on the page?",
+          "resolution": "correct",
+          "choice_id": "ask_demo"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Can you me show how to fix it?",
+          "resolution": "form_error",
+          "choice_id": "ask_demo",
+          "correction": "Can you show me how to fix it?",
+          "explanation_ru": "После Can you поставь действие show, а затем укажи, кому показывают — me."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Help?",
+          "resolution": "clarify",
+          "clarification_en": "Should I fix it for you or show you how?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Can you me show how to fit the whole picture on the page?",
+          "resolution": "form_error",
+          "choice_id": "ask_demo",
+          "correction": "Can you show me how to fit the whole picture on the page?",
+          "explanation_ru": "После Can you поставь действие show, а затем укажи, кому показывают — me."
+        },
+        {
+          "level": "b1_b2",
+          "text": "Could you help with the print?",
+          "resolution": "clarify",
+          "clarification_en": "Should I fix it for you or show you how?"
+        }
+      ],
+      "speaker_ru": "Учитель",
+      "objective_ru": "Собрать вопрос-просьбу, поставив can перед подлежащим.",
+      "hints": {
+        "a1_a2": {
+          "type": "grammar",
+          "text_ru": "Найди того, к кому обращена просьба. Где в вопросе должен стоять can относительно этого слова?"
+        },
+        "b1_b2": {
+          "type": "grammar",
+          "text_en": "Find the subject of your request. Which verb comes before it in a direct question?"
+        }
+      }
+    },
+    {
+      "id": "example.school.secret_sounds",
+      "kind": "meaning_choice",
+      "domain": "education",
+      "language_targets": [
+        "frequency"
+      ],
+      "contrast_ru": "Every week и once a month определяют интервал встреч, а не качество дружбы.",
+      "context_ru": "Вы с одноклассницей записали, как скрипит дверь школьного зала. В записи скрип похож на крик чайки. Вы хотите собрать звуки школы. Частые короткие выпуски и один большой выпуск в месяц требуют разного ритма встреч.",
+      "facts_ru": [
+        "Вы выбрали совместный проект.",
+        "Оба графика осуществимы.",
+        "Вопрос касается только встреч."
+      ],
+      "prompt": {
+        "a1_a2": "How often should we meet?",
+        "b1_b2": "How often should we get together to record new sounds?"
+      },
+      "choices": [
+        {
+          "choice_id": "weekly",
+          "intent_ru": "Собирать звуки каждую неделю.",
+          "utterances": {
+            "a1_a2": "Let’s meet every week.",
+            "b1_b2": "Let’s get together once a week."
+          },
+          "outcome": {
+            "id": "weekly_plan",
+            "listener_ru": "Напарница предлагает начать с коридора.",
+            "effect_ru": "Вы договорились встречаться еженедельно."
+          },
+          "listener_en": {
+            "a1_a2": "Great! Let’s start in the hall.",
+            "b1_b2": "Let’s pick a different room each week."
+          }
+        },
+        {
+          "choice_id": "monthly",
+          "intent_ru": "Собираться раз в месяц.",
+          "utterances": {
+            "a1_a2": "Let’s meet once a month.",
+            "b1_b2": "Let’s get together once a month."
+          },
+          "outcome": {
+            "id": "monthly_plan",
+            "listener_ru": "Напарница предлагает заранее собирать идеи.",
+            "effect_ru": "Вы договорились встречаться ежемесячно."
+          },
+          "listener_en": {
+            "a1_a2": "OK! I’ll make a list.",
+            "b1_b2": "We can collect ideas between sessions."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "Let’s meet every week.",
+          "resolution": "correct",
+          "choice_id": "weekly"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Let’s get together once a week.",
+          "resolution": "correct",
+          "choice_id": "weekly"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Let’s meet once a month.",
+          "resolution": "correct",
+          "choice_id": "monthly"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Let’s get together once a month.",
+          "resolution": "correct",
+          "choice_id": "monthly"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Let’s meets every week.",
+          "resolution": "form_error",
+          "choice_id": "weekly",
+          "correction": "Let’s meet every week.",
+          "explanation_ru": "После let’s нужен глагол в начальной форме."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Let’s meet.",
+          "resolution": "clarify",
+          "clarification_en": "Do you mean weekly or monthly?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Let’s getting together once a month.",
+          "resolution": "form_error",
+          "choice_id": "monthly",
+          "correction": "Let’s get together once a month.",
+          "explanation_ru": "После let’s нужен глагол в начальной форме."
+        },
+        {
+          "level": "b1_b2",
+          "text": "Let’s meet regularly.",
+          "resolution": "clarify",
+          "clarification_en": "Do you mean weekly or monthly?"
+        }
+      ],
+      "speaker_ru": "Одноклассница",
+      "objective_ru": "Выбрать частоту встреч для записей.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Найди единицу времени в каждом ответе. Сколько встреч окажется в одном месяце?"
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Compare the length of the interval between sessions."
+        }
+      }
+    },
+    {
+      "id": "example.friends.city_lights",
+      "kind": "meaning_choice",
+      "domain": "relationships",
+      "language_targets": [
+        "time_order"
+      ],
+      "contrast_ru": "Before ставит прогулку раньше тренировки, after позже.",
+      "context_ru": "Друг зовёт на смотровую площадку. До тренировки оттуда видно реку, а после зажигают огни на мосту. Дважды подняться вы не успеете.",
+      "facts_ru": [
+        "Оба окна свободны у обоих.",
+        "Тренировка состоится в любом случае.",
+        "Сегодня возможна одна прогулка."
+      ],
+      "prompt": {
+        "a1_a2": "When shall we go?",
+        "b1_b2": "When would you like to head up there?"
+      },
+      "choices": [
+        {
+          "choice_id": "early",
+          "intent_ru": "Увидеть реку при свете дня.",
+          "utterances": {
+            "a1_a2": "Let’s go before practice.",
+            "b1_b2": "I’d like to go before practice starts."
+          },
+          "outcome": {
+            "id": "day_view",
+            "listener_ru": "Друг предлагает встретиться сейчас.",
+            "effect_ru": "Вы идёте на площадку до тренировки."
+          },
+          "listener_en": {
+            "a1_a2": "Let’s go now!",
+            "b1_b2": "We’ve got time to walk there now."
+          }
+        },
+        {
+          "choice_id": "late",
+          "intent_ru": "Увидеть мост с подсветкой.",
+          "utterances": {
+            "a1_a2": "Let’s go after practice.",
+            "b1_b2": "I’d like to go after practice ends."
+          },
+          "outcome": {
+            "id": "night_plan",
+            "listener_ru": "Друг обещает ждать у выхода.",
+            "effect_ru": "Вы договорились встретиться после тренировки."
+          },
+          "listener_en": {
+            "a1_a2": "I’ll wait outside.",
+            "b1_b2": "I’ll meet you outside the gym afterwards."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "Let’s go before practice.",
+          "resolution": "correct",
+          "choice_id": "early"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d like to go before practice starts.",
+          "resolution": "correct",
+          "choice_id": "early"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Let’s go after practice.",
+          "resolution": "correct",
+          "choice_id": "late"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d like to go after practice ends.",
+          "resolution": "correct",
+          "choice_id": "late"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Let’s goes before practice.",
+          "resolution": "form_error",
+          "choice_id": "early",
+          "correction": "Let’s go before practice.",
+          "explanation_ru": "После let’s ставим go. В придаточном с practice нужна форма ends."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Today.",
+          "resolution": "clarify",
+          "clarification_en": "Before or after practice?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d like to go after practice end.",
+          "resolution": "form_error",
+          "choice_id": "late",
+          "correction": "I’d like to go after practice ends.",
+          "explanation_ru": "После let’s ставим go. В придаточном с practice нужна форма ends."
+        },
+        {
+          "level": "b1_b2",
+          "text": "Let’s fit it in today.",
+          "resolution": "clarify",
+          "clarification_en": "Before or after practice?"
+        }
+      ],
+      "speaker_ru": "Друг",
+      "objective_ru": "Определить порядок двух дел относительно тренировки.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Тренировка — точка отсчёта. Что должно произойти первым?"
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Use practice as your reference point. Which activity comes first?"
+        }
+      }
+    },
+    {
+      "id": "example.school.project_roles",
+      "kind": "meaning_choice",
+      "domain": "education",
+      "language_targets": [
+        "task_sharing"
+      ],
+      "contrast_ru": "Make the slides передаёт задачу. Help me make сохраняет совместную работу.",
+      "context_ru": "Завтра вы показываете классу модель вулкана. Текст готов, но ещё нужны слайды и проверка самой модели. Напарник закончил свою часть раньше.",
+      "facts_ru": [
+        "Напарник умеет делать слайды и согласен взять их целиком или помочь.",
+        "Передача слайдов освободит время на проверку модели.",
+        "Совместная работа позволит выбрать фотографии вместе."
+      ],
+      "prompt": {
+        "a1_a2": "What can I do?",
+        "b1_b2": "What would you like me to take care of?"
+      },
+      "choices": [
+        {
+          "choice_id": "delegate",
+          "intent_ru": "Поручить слайды напарнику.",
+          "utterances": {
+            "a1_a2": "Can you make the slides?",
+            "b1_b2": "Could you put the slides together?"
+          },
+          "outcome": {
+            "id": "peer_leads",
+            "listener_ru": "Напарник забирает материалы.",
+            "effect_ru": "Слайды поручены напарнику. Они ещё не готовы."
+          },
+          "listener_en": {
+            "a1_a2": "Sure. You can test the model.",
+            "b1_b2": "I’ll handle the slides while you test the model."
+          }
+        },
+        {
+          "choice_id": "share",
+          "intent_ru": "Сделать слайды вместе.",
+          "utterances": {
+            "a1_a2": "Can you help me make the slides?",
+            "b1_b2": "Could you help me put the slides together?"
+          },
+          "outcome": {
+            "id": "shared_task",
+            "listener_ru": "Напарник садится рядом.",
+            "effect_ru": "Вы начали вместе отбирать фотографии."
+          },
+          "listener_en": {
+            "a1_a2": "Which photo goes first?",
+            "b1_b2": "Let’s pick the opening photo together."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "Can you make the slides?",
+          "resolution": "correct",
+          "choice_id": "delegate"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Could you put the slides together?",
+          "resolution": "correct",
+          "choice_id": "delegate"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Can you help me make the slides?",
+          "resolution": "correct",
+          "choice_id": "share"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Could you help me put the slides together?",
+          "resolution": "correct",
+          "choice_id": "share"
+        },
+        {
+          "level": "a1_a2",
+          "text": "Can you makes the slides?",
+          "resolution": "form_error",
+          "choice_id": "delegate",
+          "correction": "Can you make the slides?",
+          "explanation_ru": "После can и could используем глагол без окончания -s."
+        },
+        {
+          "level": "a1_a2",
+          "text": "The slides.",
+          "resolution": "clarify",
+          "clarification_en": "Should I do them myself or help you?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "Could you helps me put the slides together?",
+          "resolution": "form_error",
+          "choice_id": "share",
+          "correction": "Could you help me put the slides together?",
+          "explanation_ru": "После can и could используем глагол без окончания -s."
+        },
+        {
+          "level": "b1_b2",
+          "text": "It’s the slides I’m worried about.",
+          "resolution": "clarify",
+          "clarification_en": "Should I do them myself or help you?"
+        }
+      ],
+      "speaker_ru": "Напарник",
+      "objective_ru": "Указать, кому предстоит делать слайды.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Попробуй найти, где ты остаёшься одним из исполнителей задачи."
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Look for the phrase that keeps you involved in making the slides."
+        }
+      }
+    },
+    {
+      "id": "example.travel.last_ferry",
+      "kind": "meaning_choice",
+      "domain": "travel",
+      "language_targets": [
+        "modal_availability",
+        "negation"
+      ],
+      "contrast_ru": "Can и can’t сообщают, доступен ли вечерний рейс для героя.",
+      "context_ru": "После командировки коллега предлагает вернуться на последнем пароме. Можно успеть домой к завтраку или задержаться до утра ради встречи с местным фотографом. Коллега сейчас бронирует места.",
+      "facts_ru": [
+        "Бронь предварительная.",
+        "Герой вправе выделить вечер на дорогу или на встречу.",
+        "Утренний рейс тоже доступен."
+      ],
+      "prompt": {
+        "a1_a2": "Can you take the ferry tonight?",
+        "b1_b2": "Can you make the last ferry tonight?"
+      },
+      "choices": [
+        {
+          "choice_id": "tonight",
+          "intent_ru": "Отправиться вечером.",
+          "utterances": {
+            "a1_a2": "I can go tonight.",
+            "b1_b2": "I can make the last ferry tonight."
+          },
+          "outcome": {
+            "id": "evening_hold",
+            "listener_ru": "Коллега резервирует два места.",
+            "effect_ru": "Для героя предварительно оставлено место вечером. Поездка ещё не состоялась."
+          },
+          "listener_en": {
+            "a1_a2": "I’ll save you a seat.",
+            "b1_b2": "I’ll reserve two seats for tonight."
+          }
+        },
+        {
+          "choice_id": "morning",
+          "intent_ru": "Оставить вечер для встречи.",
+          "utterances": {
+            "a1_a2": "I can’t go tonight.",
+            "b1_b2": "I can’t make the last ferry tonight."
+          },
+          "outcome": {
+            "id": "morning_option",
+            "listener_ru": "Коллега присылает утреннее расписание.",
+            "effect_ru": "На вечер место герою не бронируют. Утренний рейс ещё можно выбрать."
+          },
+          "listener_en": {
+            "a1_a2": "How about tomorrow morning?",
+            "b1_b2": "I’ll send you the morning timetable."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "I can go tonight.",
+          "resolution": "correct",
+          "choice_id": "tonight"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can make the last ferry tonight.",
+          "resolution": "correct",
+          "choice_id": "tonight"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can’t go tonight.",
+          "resolution": "correct",
+          "choice_id": "morning"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can’t make the last ferry tonight.",
+          "resolution": "correct",
+          "choice_id": "morning"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I can to go tonight.",
+          "resolution": "form_error",
+          "choice_id": "tonight",
+          "correction": "I can go tonight.",
+          "explanation_ru": "После can или can’t глагол употребляется без to."
+        },
+        {
+          "level": "a1_a2",
+          "text": "Tonight?",
+          "resolution": "clarify",
+          "clarification_en": "Should I save you a seat tonight?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I can’t to make the last ferry tonight.",
+          "resolution": "form_error",
+          "choice_id": "morning",
+          "correction": "I can’t make the last ferry tonight.",
+          "explanation_ru": "После can или can’t глагол употребляется без to."
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’m not sure about tonight.",
+          "resolution": "clarify",
+          "clarification_en": "Should I save you a seat tonight?"
+        }
+      ],
+      "speaker_ru": "Коллега",
+      "objective_ru": "Сообщить, можно ли рассчитывать на тебя вечером.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "В обеих репликах один и тот же рейс. Что меняет ответ с согласия на отказ?"
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Look for the small change in the verb that rules out tonight."
+        }
+      }
+    },
+    {
+      "id": "example.home.first_recording",
+      "kind": "meaning_choice",
+      "domain": "relationships",
+      "language_targets": [
+        "preference"
+      ],
+      "contrast_ru": "I prefer указывает, какую запись герой хочет услышать. Оба варианта относятся к одному выступлению.",
+      "context_ru": "После твоего первого концерта сестра нашла две записи. На одной хорошо слышна гитара, на другой — как зал впервые подхватил припев. В автобусе связь прерывается. Пока можно переслать только одну запись.",
+      "facts_ru": [
+        "Обе записи существуют и различимы по звуку.",
+        "Сестра может отправить любую первой.",
+        "Вторая останется у неё."
+      ],
+      "prompt": {
+        "a1_a2": "Which one do you want first?",
+        "b1_b2": "Which recording should I send first?"
+      },
+      "choices": [
+        {
+          "choice_id": "guitar",
+          "intent_ru": "Сначала послушать свою партию.",
+          "utterances": {
+            "a1_a2": "I prefer the one with the guitar.",
+            "b1_b2": "I’d prefer the one where the guitar comes through clearly."
+          },
+          "outcome": {
+            "id": "guitar_sent",
+            "listener_ru": "Сестра пересылает запись с гитарой.",
+            "effect_ru": "Первой отправлена запись с отчётливой партией гитары."
+          },
+          "listener_en": {
+            "a1_a2": "Listen to your solo!",
+            "b1_b2": "You can hear every note of your solo on this one."
+          }
+        },
+        {
+          "choice_id": "crowd",
+          "intent_ru": "Сначала послушать зал.",
+          "utterances": {
+            "a1_a2": "I prefer the one with the crowd.",
+            "b1_b2": "I’d prefer the one where you can hear the crowd singing."
+          },
+          "outcome": {
+            "id": "crowd_sent",
+            "listener_ru": "Сестра пересылает запись из зала.",
+            "effect_ru": "Первой отправлена запись с голосами слушателей."
+          },
+          "listener_en": {
+            "a1_a2": "Listen to them sing!",
+            "b1_b2": "Wait until you hear everyone join in on the chorus."
+          }
+        }
+      ],
+      "answer_cases": [
+        {
+          "level": "a1_a2",
+          "text": "I prefer the one with the guitar.",
+          "resolution": "correct",
+          "choice_id": "guitar"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d prefer the one where the guitar comes through clearly.",
+          "resolution": "correct",
+          "choice_id": "guitar"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I prefer the one with the crowd.",
+          "resolution": "correct",
+          "choice_id": "crowd"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d prefer the one where you can hear the crowd singing.",
+          "resolution": "correct",
+          "choice_id": "crowd"
+        },
+        {
+          "level": "a1_a2",
+          "text": "I prefers the one with the guitar.",
+          "resolution": "form_error",
+          "choice_id": "guitar",
+          "correction": "I prefer the one with the guitar.",
+          "explanation_ru": "С I используем prefer. После would тоже нужна начальная форма."
+        },
+        {
+          "level": "a1_a2",
+          "text": "The concert.",
+          "resolution": "clarify",
+          "clarification_en": "The one with the guitar or the one with the crowd?"
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d prefers the one where you can hear the crowd singing.",
+          "resolution": "form_error",
+          "choice_id": "crowd",
+          "correction": "I’d prefer the one where you can hear the crowd singing.",
+          "explanation_ru": "С I используем prefer. После would тоже нужна начальная форма."
+        },
+        {
+          "level": "b1_b2",
+          "text": "I’d love to hear the chorus.",
+          "resolution": "clarify",
+          "clarification_en": "The one with the guitar or the one with the crowd?"
+        }
+      ],
+      "speaker_ru": "Сестра",
+      "objective_ru": "Выразить предпочтение между звучанием инструмента и голосами зала.",
+      "hints": {
+        "a1_a2": {
+          "type": "meaning",
+          "text_ru": "Обрати внимание на то, что слышно в каждой записи. Какой звук хочется услышать первым?"
+        },
+        "b1_b2": {
+          "type": "meaning",
+          "text_en": "Which sound do you want to hear most clearly on the first recording?"
+        }
+      }
     },
     {
       "id": "example.anti.unrelated_music_answers",
       "kind": "anti_pattern",
       "domain": "education",
-      "language_targets": ["availability", "preference"],
+      "language_targets": [
+        "availability",
+        "preference"
+      ],
       "anti_pattern": {
         "input": "What is your time for classes? → I have some time for it / I don't have any time for it / Football is interesting to me / I tell my mum and stop classes.",
         "problem_ru": "Вопрос о расписании сформулирован неестественно. Варианты смешивают доступность, интерес и прекращение занятий. Противоположный смысл первых двух реплик создаёт отрицание, а some и any здесь сопровождают его.",
@@ -125,7 +1932,9 @@
       "id": "example.anti.apple_ownership_changes",
       "kind": "anti_pattern",
       "domain": "kindergarten",
-      "language_targets": ["possessive_reference"],
+      "language_targets": [
+        "possessive_reference"
+      ],
       "anti_pattern": {
         "input": "Whose apple is this? → This is my apple / This is his apple / This is her apple.",
         "problem_ru": "Местоимения могут выражать разные утверждения, а у конкретного яблока уже есть владелец. Реплика сама по себе не передаёт право собственности. Без контекста игроку может быть неясно, о ком his или her.",
@@ -137,12 +1946,85 @@
       "id": "example.anti.friendship_created_by_possessive",
       "kind": "anti_pattern",
       "domain": "relationships",
-      "language_targets": ["possessive_reference", "singular_agreement"],
+      "language_targets": [
+        "possessive_reference",
+        "singular_agreement"
+      ],
       "anti_pattern": {
         "input": "This is your new friend → трое подружились. This is my new friend → один человек исключён.",
         "problem_ru": "My описывает связь говорящего с мальчиком и не исключает собеседника. Your в этом контексте само по себе не создаёт общую дружбу. This is и This are представляют отдельную задачу на форму.",
         "repair_ru": "Если задача — познакомить, использовать правдивое представление. Если выбор о составе игры, дать явно пригласить человека к группе или предложить игру вдвоём. В исходе зафиксировать приглашение и совместное занятие при согласии.",
         "related_example_id": "example.kindergarten.play_groups"
+      }
+    },
+    {
+      "id": "example.anti.lost_friend",
+      "kind": "anti_pattern",
+      "domain": "education",
+      "language_targets": [
+        "question_order"
+      ],
+      "anti_pattern": {
+        "input": "Can you me show how to do it? → друг перестал общаться.",
+        "problem_ru": "Ошибка порядка слов не объясняет разрыв отношений.",
+        "repair_ru": "Если просьба ясна, показать исправленный вопрос и ту же помощь. При неясной задаче уточнить её.",
+        "related_example_id": "example.school.first_print"
+      }
+    },
+    {
+      "id": "example.anti.forgotten_schedule",
+      "kind": "anti_pattern",
+      "domain": "work",
+      "language_targets": [
+        "frequency"
+      ],
+      "anti_pattern": {
+        "input": "This Saturday / every Saturday → в обоих случаях бессрочная работа.",
+        "problem_ru": "Однократное согласие превращено в постоянное обязательство.",
+        "repair_ru": "Сохранить разные договорённости либо ограничиться реакцией о планах без обещания работающего календаря.",
+        "related_example_id": "example.cafe.first_shift"
+      }
+    },
+    {
+      "id": "example.anti.invented_photo",
+      "kind": "anti_pattern",
+      "domain": "relationships",
+      "language_targets": [
+        "contact_channel"
+      ],
+      "anti_pattern": {
+        "input": "Любой знакомый присылает фото вашего шалаша.",
+        "problem_ru": "Статус друга не подтверждает совместную постройку и наличие фотографии.",
+        "repair_ru": "Проверить того же участника и фотографию либо дать нейтральное сообщение.",
+        "related_example_id": "example.friends.old_photo"
+      }
+    },
+    {
+      "id": "example.anti.instant_sale",
+      "kind": "anti_pattern",
+      "domain": "work",
+      "language_targets": [
+        "conditional_commitment"
+      ],
+      "anti_pattern": {
+        "input": "I’d consider selling only if I could stay. → приложение продано.",
+        "problem_ru": "Условие ещё не принято, продажа только обсуждается.",
+        "repair_ru": "Покупатель уточняет роль. Передача прав требует отдельной сделки.",
+        "related_example_id": "example.work.first_offer"
+      }
+    },
+    {
+      "id": "example.anti.punished_solo",
+      "kind": "anti_pattern",
+      "domain": "education",
+      "language_targets": [
+        "preference"
+      ],
+      "anti_pattern": {
+        "input": "I wants to sing alone. → друг обиделся, номер отменён.",
+        "problem_ru": "Понятная ошибка согласования не отменяет выступление. Друг уже согласен на оба состава.",
+        "repair_ru": "Исправить wants на want и оставить выбранное соло.",
+        "related_example_id": "example.school.last_rehearsal"
       }
     }
   ]

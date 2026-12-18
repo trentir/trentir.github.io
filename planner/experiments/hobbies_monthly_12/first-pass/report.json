@@ -1,0 +1,50 @@
+{
+  "coverage": {
+    "practice": {
+      "domain": "education",
+      "stage": "childhood",
+      "count": 6
+    },
+    "friends": {
+      "domain": "relationships",
+      "stage": "childhood",
+      "count": 2
+    },
+    "milestones": {
+      "domain": "education",
+      "stage": "childhood",
+      "count": 4
+    }
+  },
+  "assigned": {
+    "try_out": "preference",
+    "switch_tables": "preference",
+    "invite_peer": "group_scope",
+    "regular_meetings": "frequency",
+    "sketch_help": "question_order",
+    "sketch_offer": "modal_availability",
+    "logic_help": "question_order",
+    "logic_offer": "modal_availability"
+  },
+  "counts": {
+    "preference": 2,
+    "group_scope": 1,
+    "frequency": 1,
+    "question_order": 2,
+    "modal_availability": 2
+  },
+  "files": {
+    "try_out": 35269,
+    "switch_tables": 37445,
+    "invite_peer": 36699,
+    "regular_meetings": 36153,
+    "sketch_practice": 16845,
+    "sketch_help": 36480,
+    "sketch_offer": 37814,
+    "sketch_review": 17418,
+    "logic_practice": 16846,
+    "logic_help": 36512,
+    "logic_offer": 37779,
+    "logic_review": 17645
+  }
+}

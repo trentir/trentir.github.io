@@ -1,5 +1,6 @@
 """Compile one package plan into isolated event prompts. Python 3.9+."""
 import argparse
+import context
 import json
 import re
 import tempfile
@@ -11,6 +12,7 @@ DOCS = HERE.parent / "docs"
 GAME = DOCS / "game-design"
 GEN = DOCS / "generation"
 MODES = GEN / "input-modes"
+ENTITY_TYPES = json.loads((GEN / "entities.json").read_text(encoding="utf-8"))
 STAGES = dict(childhood=(0, 12), adolescence=(13, 17), early_adulthood=(18, 29),
               adulthood=(30, 59), later_life=(60, 120))
 FORMATS = ("ready_replies", "gap_fill", "sentence_slots", "chunk_builder")
@@ -193,7 +195,13 @@ def validate(p):
                   f"{key}.fits {target}/{mode}")
     check(set(ops) == {e["opportunity"] for e in events.values()}, "Лишние opportunities")
     check(counts == {k:v["count"] for k,v in cells.items()}, f"coverage расходится с {dict(counts)}")
-    for key in events:
+    for key, event in events.items():
+        if event["after"]:
+            parent = events[event["after"]]
+            start, end = ops[parent["opportunity"]]["age"]
+            low, high = ops[event["opportunity"]]["age"]
+            check(low <= start and end + 1 <= high,
+                  f"{key}: окно продолжения должно покрывать {start}–{end+1} (+1 месяц, включая декабрь)")
         node, seen, latest = key, set(), 120
         while node:
             check(node not in seen, key + " — цикл after")
@@ -226,15 +234,9 @@ def scope(p, op, records):
         if name in p["extensions"]:
             result[name] = dict(p["extensions"][name], write="set_state только по pairs")
             continue
-        write = "set_state для конкретной записи в пределах перечисленных значений"
-        if name not in BASE or name in {"load_band", "location_id", "stat.support"}:
-            write = None
-        elif name.startswith("stat."):
-            write = "adjust_stat, итог 0..100"
-        elif name in {"commitment_state", "goal_state", "education_record", "work_engagement",
-                      "interest_state", "org_record", "health_condition"}:
-            write += " или create_record с привязкой к участнику"
-        result[name] = {"read": records[name], "write": write}
+        spec = ENTITY_TYPES[name]
+        result[name] = {"read": records[name], "write": " | ".join(spec["operations"]) or None,
+                        "type": {k:v for k,v in spec.items() if k not in ("initial", "operations")}}
     return result
 
 
@@ -265,7 +267,9 @@ def examples(bank, edu, domain):
             if kind == "anti_pattern":
                 out.append(row)
                 continue
-            item = {k:v for k,v in row.items() if k != "answer_cases"}
+            item = {k:v for k,v in row.items() if k not in ("answer_cases", "hints")}
+            if "hints" in row:
+                item["hints"] = [row["hints"][edu["level"]]]
             item["prompt"] = row["prompt"][edu["level"]]
             item["choices"] = [{k:(v[edu["level"]] if isinstance(v, dict) and edu["level"] in v else v)
                                 for k,v in c.items()} for c in row["choices"]]
@@ -302,7 +306,19 @@ def output(event, entities, learning):
         layout["learning"] = "объект по схеме input_mode_rules"
         layout["presentation"]["prompt_en"] = "реплика"
         layout["outcomes"][0]["listener_en"] = "реакция"
-    return ("""Шаблон planner_v1. Замени описания и числа примерами данных самой сцены.
+    schema = json.loads(read(GEN / "planner_v1.schema.json"))
+    # Keep only the selected input contract in this isolated prompt.
+    if learning:
+        schema["properties"]["learning"] = {"type":"object"}
+        schema["required"].append("learning")
+    else:
+        del schema["properties"]["learning"]
+    return ("""Шаблон planner_v1. Соблюдай схему игровой части. Для learning действует отдельная схема задания.
+Используй локальные ID на английском в snake_case, включая исходы. Все binding, даже для статов,
+ссылаются только на bindings[].id. Значения из values передавай строкой. Для fields передавай
+объект с указанными свойствами. create_record для перечисления принимает объект с полем state.
+Учитывай, на какой ветке уместно продолжение. Проверь, что эффекты ветки совместимы с условиями продолжения.
+В шаблоне со слотами указывай каждый маркер ровно один раз в порядке slots.
 Массивы расширяй по необходимости. requires — все проверки одновременно, [] означает всегда.
 has_record проверяет наличие (value boolean), eq равенство, gte/lte числовые границы.
 Для составного поля value — объект с проверяемыми свойствами. Все ссылки локальны.
@@ -310,20 +326,22 @@ has_record проверяет наличие (value boolean), eq равенст�
 effects — массив объектов {op,binding,value}. Для adjust_stat value — целая дельта,
 для set_state новое значение, для create_record объект записи. write=null только чтение.
 Для каждого next предусмотрен хотя бы один эффект {op,event_id} с указанной операцией.
+Для scheduled или chain_step, если отмена требует смены локального статуса, укажи on_cancel с binding, from и to.
+from должен проверяться в requires события через eq, пара from → to разрешена в pairs.
 Не назначай других продолжений. У каждого выбора или прямого перехода есть достижимый исход.
 Разрешённые операции по полям и шаблон объекта:
-""" + dump({"operations": ops, "transitions": links, "template": layout}))
+""" + dump({"operations": ops, "transitions": links, "template": layout}) + "\n" +
+            json.dumps(schema, ensure_ascii=False, separators=(",",":")))
 
 
-def prompts(p, assigned):
+def prompts(p, assigned, design=None):
     records = registry()
     task = read(GEN / "event-packet.md").split("```xml")[1].split("```")[0].strip()
     bank = json.loads(read(GAME / "09-learning-example-bank.json"))["examples"]
-    method = read(GAME / "08-learning-examples.md").split("## Основное правило")[1].split("Отрицательные примеры")[0]
-    contract = read(GAME / "06-events-contract.md")
-    rules = contract.split("## Условия и эффекты")[1].split("Если в реплике")[0].strip()
-    rules += "\nОбещание и выполнение" + contract.split("Обещание и выполнение")[1].split("\n\n")[0]
-    rules += "\nУкажи причину каждого изменения. Привяжи участников к записям. Проверяй предпосылки заново при продолжении. Вычисляемые поля доступны только для чтения."
+    method = context.fragment("game-design/08-learning-examples.md","method")
+    rules = context.fragment("game-design/06-events-contract.md","effects")
+    rules += "\nПроверяй факты до выбора. Обоснуй изменения. Для каждого варианта дай причину его выбрать."
+    rules += "\n" + context.runtime()
     events = p["events"]
 
     def link(key):
@@ -340,8 +358,16 @@ def prompts(p, assigned):
         event["next"] = [dict(link(k), op="schedule_event" if v["origin"] == "scheduled" else "advance_chain")
                          for k,v in events.items() if v["after"] == key]
         entities = scope(p, op, records)
+        if design:
+            edges = [key] if e["after"] else []
+            edges.extend(k for k,v in events.items() if v["after"] == key)
+            if edges:
+                event["contracts"] = {k:design["links"][k] for k in edges}
         world = dict(id="world.standard_russia", era="современность", genre="реалистичный симулятор жизни",
                      facts={k:p["facts"][k] for k in op["facts"]})
+        world["rules"] = context.domain_documents(entities=entities)
+        if "location_id" in entities:
+            world["geography"] = context.fragment("game-design/02-world-russia.md","world")
         blocks = dict(world=world, event=event, available_entities=entities)
         if key in assigned:
             target = assigned[key]
@@ -350,11 +376,15 @@ def prompts(p, assigned):
             edu = dict(level=p["level"], target=target, input_mode=mode,
                        **{k:goal[k] for k in ("topic","contrast","exercise_type")})
             edu["context_language"], edu["hint_language"] = (
-                ("ru","ru") if p["level"] == "a1_a2" else ("en с пояснениями ru","ru, допустим text_en"))
+                ("ru","ru") if p["level"] == "a1_a2" else ("ru, вопрос и ответ en","en"))
             guidance = ("Скопируй level, topic, target, exercise_type, input_mode из education. "
                         "contrast поясняет цель. Не добавляй его в learning. "
                         "Не меняй вероятности из-за ошибок формы. При clarify эффекты ждут ответа. "
-                        "Подсказки объясняют правило и оставляют часть работы ученику.")
+                        "Для a1_a2 только text_ru, для b1_b2 только text_en в hints. Подсказки объясняют правило и оставляют часть работы ученику.")
+            column = 2 if p["level"] == "a1_a2" else 3
+            rows = context.fragment("game-design/07-language-variants.md","levels").splitlines()
+            guidance += "\n" + "\n".join(row.split("|")[1].strip()+" — "+row.split("|")[column].strip()
+                                for row in rows if row.startswith("| ") and "Поверхность" not in row)
             blocks.update(education=edu, rules=rules+"\n"+method+guidance, input_mode_rules=mode_rules(mode))
             samples = examples(bank, edu, cell["domain"])
             if samples:
@@ -369,9 +399,11 @@ def prompts(p, assigned):
         yield key, "\n\n".join(parts)+"\n"
 
 
-def build(p, destination=None):
+def build(p, destination=None, design=None):
     assigned = validate(p)
-    files = dict(prompts(p, assigned))
+    if design is not None:
+        context.validate_design(p, design)
+    files = dict(prompts(p, assigned, design))
     destination = (destination or HERE / "runs" / p["package"]).resolve()
     check(not destination.exists(), f"Папка уже существует: {destination}. Выбери другой --out")
     destination.parent.mkdir(parents=True, exist_ok=True)

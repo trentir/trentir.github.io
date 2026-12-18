@@ -1,0 +1,170 @@
+{
+  "event_id": "event.school_life.club_signup",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "player_initiated",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "hero_age",
+      "entity": "age",
+      "selector_ru": "возраст героя"
+    },
+    {
+      "id": "hero_status",
+      "entity": "life_status",
+      "selector_ru": "статус жизни героя"
+    },
+    {
+      "id": "school_record",
+      "entity": "education_record",
+      "selector_ru": "запись об обучении героя в школе"
+    },
+    {
+      "id": "club_application",
+      "entity": "club_application",
+      "selector_ru": "статус заявки героя в школьный кружок"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "hero_age",
+      "op": "gte",
+      "value": 9
+    },
+    {
+      "binding": "hero_age",
+      "op": "lte",
+      "value": 11
+    },
+    {
+      "binding": "hero_status",
+      "op": "eq",
+      "value": "alive"
+    },
+    {
+      "binding": "school_record",
+      "op": "eq",
+      "value": {
+        "type": "school_general",
+        "status": "enrolled"
+      }
+    },
+    {
+      "binding": "club_application",
+      "op": "eq",
+      "value": "not_submitted"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Организатор школьного кружка рассказывает, что занятия проходят по вторникам после уроков. Заявки рассматривают в следующем месяце. Он спрашивает, подходит ли тебе это время.",
+    "prompt_en": "Can you come on Tuesdays after school?"
+  },
+  "outcomes": [
+    {
+      "id": "time_works",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Организатор принимает заявку на предложенное время. Она будет рассмотрена в следующем месяце.",
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "club_application",
+          "value": "pending"
+        },
+        {
+          "op": "schedule_event",
+          "event_id": "event.school_life.club_notice"
+        }
+      ],
+      "listener_en": "Great. I’ll take your application."
+    },
+    {
+      "id": "time_does_not_work",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Организатор узнаёт, что вторники тебе не подходят, и спрашивает, какое время было бы удобнее. Заявка пока не подана.",
+      "effects": [],
+      "listener_en": "What time works better for you?"
+    }
+  ],
+  "choices": [
+    {
+      "choice_id": "can_attend",
+      "intent_ru": "Сообщить, что ты можешь приходить по вторникам после уроков.",
+      "requires": [],
+      "outcome_ids": [
+        "time_works"
+      ]
+    },
+    {
+      "choice_id": "cannot_attend",
+      "intent_ru": "Сообщить, что ты не можешь приходить по вторникам после уроков.",
+      "requires": [],
+      "outcome_ids": [
+        "time_does_not_work"
+      ]
+    }
+  ],
+  "on_cancel": {
+    "binding": "club_application",
+    "from": "pending",
+    "to": "cancelled"
+  },
+  "learning": {
+    "level": "a1_a2",
+    "topic": "modals",
+    "target": "modal_availability",
+    "exercise_type": "meaning_choice",
+    "objective_ru": "Выбрать реплику, которая сообщает организатору, доступно ли герою предложенное время занятий.",
+    "input_mode": "ready_replies",
+    "input": {
+      "options": [
+        {
+          "id": "can_come",
+          "text_en": "I can come on Tuesdays after school."
+        },
+        {
+          "id": "cant_come",
+          "text_en": "I can't come on Tuesdays after school."
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Can сообщает, что ты можешь прийти в это время. Can't сообщает, что прийти не получится."
+      }
+    ],
+    "answers": [
+      {
+        "id": "answer_can_come",
+        "selection": [
+          "can_come"
+        ],
+        "resolution": "correct",
+        "choice_id": "can_attend"
+      },
+      {
+        "id": "answer_cant_come",
+        "selection": [
+          "cant_come"
+        ],
+        "resolution": "correct",
+        "choice_id": "cannot_attend"
+      }
+    ]
+  }
+}

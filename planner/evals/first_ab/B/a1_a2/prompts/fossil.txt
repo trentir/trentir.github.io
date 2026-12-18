@@ -1,0 +1,769 @@
+<task>
+Сгенерируй один JSON-объект события по output_format.
+Спроектируй сцену перед записью JSON. Не выводи ход работы.
+
+1. Начни с момента, когда герой ещё может что-то решить. Покажи одну
+конкретную деталь, из-за которой ему может быть важно, что случится
+дальше. В 1–3 коротких фразах дай игроку факты для решения. Не диктуй
+ему чувства и не пересказывай задание. В автоматической сцене покажи
+состоявшееся изменение без выдуманного выбора.
+2. Для разных намерений найди причину предпочесть каждое. Дай игроку
+предвидеть существенную разницу до ответа. Не подсказывай лучшую кнопку
+моральной оценкой. В form_practice оставь одно намерение, если оно задано.
+3. Собеседник говорит коротко, со своей целью. Вынеси его вопрос в
+prompt_en для учебной сцены. В каждом исходе покажи ответное действие
+или конкретную перемену, которую игрок заметит сразу. Не дублируй
+выбранную фразу в итоге. Соблюдай границы согласия: просьба, обещание
+и выполненное дело имеют разные последствия.
+4. Сверь прошлое, условия и эффекты с event, world и available_entities.
+Не придумывай прежнюю дружбу, достижения, долги или будущие выплаты.
+Самостоятельно выбери проверяемые условия. Зависимости вероятностей
+нужны только при понятной причине. Не требуй труднодоступного состояния
+ради колорита. Не награждай статами за реплику. Для локальной развязки
+достаточно реакции без эффекта. Учитывай обещанные переходы цепочки.
+5. Если передана education, соблюдай input_mode_rules. Для meaning_choice
+сначала сформулируй мысли на одном понятном основании. Проверь, что
+именно заданное слово или конструкция помогает выбрать нужное развитие,
+а посторонняя деталь не выдаёт вариант. Используй свой сюжет. Не переноси
+в него персонажей и факты examples. Для form_practice тренируй форму
+нужной мысли без штрафа. При понятной ошибке сохрани её choice_id.
+6. Проверь все доступные ответы и их последствия. Подсказка направляет
+внимание на различие или даёт аналогию, оставляя выбор и часть языковой
+работы ученику. Убери перевод готового ответа и лишние подсказки.
+Возвращай исключительно JSON.
+</task>
+
+<world>
+{
+  "id": "world.standard_russia",
+  "era": "современность",
+  "genre": "реалистичный симулятор жизни",
+  "facts": {
+    "fossil": "На открытом занятии в музее можно сделать копию окаменелости из глины. Ведущий готов показать приём."
+  },
+  "rules": {}
+}
+</world>
+
+<event>
+{
+  "event_id": "event.pilot_a1_a2.fossil",
+  "purpose": "Музейная находка",
+  "origin": "ambient",
+  "age": [
+    9,
+    12
+  ],
+  "domain": "education",
+  "life_stage": "childhood",
+  "goal": "Попросить научить снимать отпечаток",
+  "repeat": "once_per_life",
+  "subject": null,
+  "interaction": "choice",
+  "significance": "normal",
+  "after": null,
+  "next": []
+}
+</event>
+
+<available_entities>
+{
+  "age": {
+    "read": "Возраст в полных годах, 0..120",
+    "write": null,
+    "type": {
+      "min": 0,
+      "max": 120
+    }
+  },
+  "life_stage": {
+    "read": "Вычисляется: `childhood`, `adolescence`, `early_adulthood`, `adulthood`, `later_life` | Широкая настройка событий по этапу жизни. Точное возрастное ограничение проверяется по возрасту.",
+    "write": null,
+    "type": {
+      "values": [
+        "childhood",
+        "adolescence",
+        "early_adulthood",
+        "adulthood",
+        "later_life"
+      ]
+    }
+  },
+  "life_status": {
+    "read": "`alive`, `deceased` | Завершение жизни при смерти. Плановый финал прохождения может наступить при `alive`.",
+    "write": null,
+    "type": {
+      "values": [
+        "alive",
+        "deceased"
+      ]
+    }
+  },
+  "stat.wellbeing": {
+    "read": "Удовлетворённость | Увлечения, комфорт, отношения и значимые изменения в жизни | Веса событий о привычках, поиске поддержки, переоценке планов и образа жизни.",
+    "write": "adjust_stat",
+    "type": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  "load_band": {
+    "read": "`light`, `sustainable`, `high`, `overloaded` | Вычисляется из фоновой занятости, планов и обязательств. Накопленная нагрузка позволяет отличать короткий напряжённый период от долгого.",
+    "write": null,
+    "type": {
+      "values": [
+        "light",
+        "sustainable",
+        "high",
+        "overloaded"
+      ]
+    }
+  }
+}
+</available_entities>
+
+<education>
+{
+  "level": "a1_a2",
+  "target": "question_order",
+  "input_mode": "chunk_builder",
+  "topic": "questions",
+  "contrast": "Порядок Can + подлежащее + глагол в просьбе показать приём",
+  "exercise_type": "form_practice",
+  "context_language": "ru",
+  "hint_language": "ru"
+}
+</education>
+
+<rules>
+Возраст, роль героя, действующие связи и доступность занятия проверяются до выборки. Фокус и город влияют на вес уже допустимого события. Если в реплике упомянут тренер, у сцены есть привязка к конкретной секции героя и тренеру, а конфликт расписания задан состоянием. При наступлении срока продолжение снова проверяет актуальность привязок и условий.
+
+Обещание и выполнение имеют разные эффекты. Договорённость создаёт обязательство или ставит эпизод в очередь. Практика, знания и выполнение обязательства меняются после соответствующего действия.
+Проверяй факты до выбора. Обоснуй изменения. Для каждого варианта дай причину его выбрать.
+Шаг игры — месяц. Новая жизнь начинается в январе в 5 лет, возраст растёт в январе, основной горизонт до 85. schedule_event и advance_chain происходят через месяц. Если родитель доступен с 9 до 11 лет, потомок должен покрывать 9–12 лет, включая переход через декабрь. При необходимости выдели отдельную возможность с другим окном. Условия продолжения проверяются заново. Предусмотри осмысленное состояние при отмене. Не обещай встречу завтра через месячный переход. cooldown_days проверяется ежемесячно. Для повторяемых занятий выбирай паузу в несколько месяцев, чтобы одно занятие не занимало каждую сцену.
+Состояния пакетов локальны, общие статы связаны с биографией. Начальное школьное обучение доступно в 7–17 лет. Работа, друг, жильё и машина зависят от биографии. Для значимой связи проверяй доступность записи. selector_ru описывает роль, движок не ищет по этому тексту конкретного человека. Одна запись каждого типа на пакет с упрощёнными локальными привязками. Не полагайся на автоматический выбор нескольких людей и точный повтор по каждому человеку.
+**Игрок выбирает, какую мысль передать. Знание языка помогает выразить её точно. Сюжет реагирует на то, что собеседник понял и может сделать в этой ситуации.**
+
+При проектировании события выясни смысл сцены и выбора на русском без грамматических терминов. Должно быть понятно, зачем игроку выбирать каждый вариант, какой информацией располагает собеседник и каким действием он отреагирует. Проверь, что языковое различие из учебного заказа естественно выражает этот выбор. Если тема фиксирована заказом, придумай подходящую ей ситуацию. Например, признак совместности в `with us` расширяет приглашение на уже существующую группу, а `my friend` просто сообщает о связи говорящего с человеком.
+
+Цепочка проектирования: **ситуация → цели игрока → смысл реплики → реакция собеседника → игровой эффект**. У эффекта должна быть наблюдаемая причина. Одно приглашение даёт возможность пойти вместе. Дружба может укрепиться позже через совместное занятие и реакцию участников.
+
+### Два вида учебных примеров
+
+| Тип | Когда подходит | Результат |
+|---|---|---|
+| `meaning_choice` | Игрок может разумно хотеть передать разные мысли, и в этой сцене различие влияет на действие собеседника. | Минимум два намерения и две разные реакции. Грамматически допустимые формулировки должны быть у каждого намерения. |
+| `form_practice` | Смысл уже определён ситуацией. Игрок практикует, как его выразить, например согласование `This is`. | Понятная ошибка даёт подсказку. Сюжетный эффект совпадает с эффектом правильной формы. Эту практику можно показывать короткой репликой внутри сцены или в необязательном эпизоде. |Скопируй level, topic, target, exercise_type, input_mode из education. contrast поясняет цель. Не добавляй его в learning. Не меняй вероятности из-за ошибок формы. При clarify эффекты ждут ответа. Для a1_a2 только text_ru, для b1_b2 только text_en в hints. Подсказки объясняют правило и оставляют часть работы ученику.
+Карточка, фокус, планы, имущество, навигация — Русские названия, статусы и условия.
+Лента жизни — Русский игровой итог.
+Контекст диалога — Преимущественно по-русски, с необходимыми фактами до ответа.
+Реплика собеседника и ответ — Короткие естественные английские фразы, доступная лексика.
+Подсказка по запросу — По-русски, помогает со значением или построением реплики.
+После отправки — Реакция собеседника по-английски, игровой итог по-русски, исправленная фраза и краткое пояснение.
+</rules>
+
+<input_mode_rules>
+
+<learning_rules>
+Сформируй learning по переданной схеме.
+Определи конкретное учебное действие в objective_ru.
+Каждому игровому намерению дай хотя бы одну естественную
+грамматически корректную реплику.
+Для meaning_choice у намерений разные осмысленные игровые исходы.
+Для form_practice достаточно одного намерения, если смысл уже задан.
+Языковые ошибки и противоположные намерения размечай отдельно.
+Понятная ошибка формы сохраняет choice_id и получает исправление.
+Неоднозначная реплика получает уточняющий вопрос.
+Подсказки объясняют значение или правило по запросу игрока.
+Размечай все предложенные готовые реплики и естественные полные
+сочетания, доступные в конструкторе по данному заданию.
+Размер набора частей выбирай минимальным для учебной цели.
+</learning_rules>
+
+
+Для пропуска, слотов и крупных блоков неполная сборка остаётся в редакторе. Если отправлена полная комбинация, которой нет в answers, сохранить сборку и предложить нейтрально уточнить или доработать ответ. Игровые эффекты, случайный бросок и ход времени ждут разрешения реплики. Текст подсказки для этого случая задаётся интерфейсом. Уточняющий вопрос собеседника используется для явно размеченного `clarify`.
+
+Неразмеченную естественную реплику следует считать проблемой качества данных. Варианты, которые игрок не может отличить по отображаемому тексту, должны иметь одинаковый смысл и обработку. По возможности убрать дубликаты из набора элементов.
+
+# Конструктор крупных блоков — chunk_builder
+
+Цель — самостоятельно построить фразу из коротких смысловых частей. Включает практику порядка слов при небольшом числе вариантов.
+
+## Инструкция для генерации
+
+```xml
+<input_mode id="chunk_builder">
+Создай общий набор крупных блоков из слов и коротких словосочетаний.
+Деление должно проверять целевую конструкцию и оставлять слова,
+которые образуют устойчивую смысловую часть, в одном блоке.
+Для A1–A2 рекомендуются 2–3 блока на ответ и небольшой общий набор.
+Не используй готовую целую реплику как единственный блок ответа.
+Игрок выбирает блоки в собственном порядке, видит полную сборку,
+может удалить или переставить часть и отдельно отправляет реплику.
+Разметь selection как последовательность ID используемых блоков,
+включая все естественные реплики для предусмотренных намерений
+и полезные учебные ошибки. Каждый экземпляр блока используется
+не более одного раза. Укажи max_chunks, достаточный для всех ответов.
+</input_mode>
+```
+
+## Структура
+
+Схема chunk_builder.schema.json. `input.chunks[]` содержит ID и текст части фразы. `input.max_chunks` ограничивает длину сборки. Части соединяются через пробел. Конечная пунктуация содержится в последнем блоке, а для разных типов реплик возможны разные конечные блоки. Если одно слово требуется повторно, создаются отдельные экземпляры блока с разными ID.
+
+Фрагмент learning. Использованы те же четыре игровых намерения, что в примере слотов.
+
+```json
+{
+  "input_mode": "chunk_builder",
+  "input": {
+    "max_chunks": 2,
+    "chunks": [
+      {"id": "promise", "text_en": "I will"},
+      {"id": "maybe", "text_en": "I might"},
+      {"id": "kite", "text_en": "bring a kite."},
+      {"id": "game", "text_en": "bring a board game."},
+      {"id": "kite_error", "text_en": "brings a kite."}
+    ]
+  },
+  "answers": [
+    {"id": "a1", "selection": ["promise", "kite"], "resolution": "correct", "choice_id": "promise_kite"},
+    {"id": "a2", "selection": ["maybe", "kite"], "resolution": "correct", "choice_id": "maybe_kite"},
+    {"id": "a3", "selection": ["promise", "game"], "resolution": "correct", "choice_id": "promise_game"},
+    {"id": "a4", "selection": ["maybe", "game"], "resolution": "correct", "choice_id": "maybe_game"},
+    {"id": "a5", "selection": ["promise", "kite_error"], "resolution": "form_error", "choice_id": "promise_kite", "correction_en": "I will bring a kite.", "explanation_ru": "После will глагол употребляется без окончания -s."},
+    {"id": "a6", "selection": ["maybe", "kite_error"], "resolution": "form_error", "choice_id": "maybe_kite", "correction_en": "I might bring a kite.", "explanation_ru": "После might глагол употребляется без окончания -s."}
+  ]
+}
+```
+
+Проверка формата — все ID существуют, повторное использование отсутствует, длина не превосходит max_chunks. Корректная или исправляемая реплика состоит минимум из двух блоков. Уточнение может состоять из одного. Перебрать короткие последовательности и проверить, что все естественные реплики размечены. Некорректный порядок частей может остаться неразмеченным, если он не служит конкретной учебной задаче. В таком случае реплика остаётся в редакторе.
+
+Схема learning (JSON Schema 2020-12)
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Languagochi learning — chunk_builder",
+  "allOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Languagochi learning — common",
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "a1_a2",
+            "b1_b2"
+          ]
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exercise_type": {
+          "enum": [
+            "meaning_choice",
+            "form_practice"
+          ]
+        },
+        "objective_ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_mode": {
+          "const": "chunk_builder"
+        },
+        "input": {
+          "type": "object"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hint"
+          },
+          "minItems": 0
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/answer"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "level",
+        "topic",
+        "target",
+        "exercise_type",
+        "objective_ru",
+        "input_mode",
+        "input",
+        "hints",
+        "answers"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "const": "a1_a2"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "hints": {
+                "items": {
+                  "required": [
+                    "text_ru"
+                  ],
+                  "not": {
+                    "required": [
+                      "text_en"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "hints": {
+                "items": {
+                  "required": [
+                    "text_en"
+                  ],
+                  "not": {
+                    "required": [
+                      "text_ru"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "properties": {
+        "input_mode": {
+          "const": "chunk_builder"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "max_chunks": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "chunks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/element"
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "max_chunks",
+            "chunks"
+          ],
+          "additionalProperties": false
+        },
+        "answers": {
+          "items": {
+            "properties": {
+              "selection": {
+                "minItems": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "resolution": {
+                      "enum": [
+                        "correct",
+                        "form_error"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "selection": {
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "element": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "text_en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "text_en"
+      ],
+      "additionalProperties": false
+    },
+    "hint": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "meaning",
+            "grammar"
+          ]
+        },
+        "text_ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "selection": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "resolution": {
+          "enum": [
+            "correct",
+            "form_error",
+            "clarify"
+          ]
+        },
+        "choice_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "correction_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation_ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clarification_en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "selection",
+        "resolution",
+        "choice_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "resolution": {
+                "const": "clarify"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "choice_id": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "clarification_en"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "correction_en"
+                  ]
+                },
+                {
+                  "required": [
+                    "explanation_ru"
+                  ]
+                },
+                {
+                  "required": [
+                    "explanation_en"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "properties": {
+              "choice_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
+            },
+            "not": {
+              "required": [
+                "clarification_en"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "resolution": {
+                "const": "form_error"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "correction_en",
+              "explanation_ru"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "resolution": {
+                "const": "correct"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "correction_en"
+                  ]
+                },
+                {
+                  "required": [
+                    "explanation_ru"
+                  ]
+                },
+                {
+                  "required": [
+                    "explanation_en"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+</input_mode_rules>
+
+<examples>
+Только иллюстрации. Не копируй факты. anti_pattern — ошибка.
+[
+  {
+    "id": "example.school.first_print",
+    "kind": "form_practice",
+    "domain": "education",
+    "language_targets": [
+      "question_order"
+    ],
+    "contrast_ru": "В просьбе Can you show… вспомогательный глагол стоит перед подлежащим. Цель просьбы задана.",
+    "context_ru": "Школьная выставка открывается через час. На пробном отпечатке край твоего рисунка исчез. Учитель уже исправлял такое на соседнем принтере. Попроси показать, как это сделать.",
+    "facts_ru": [
+      "Учитель у принтера и готов показать настройку.",
+      "Цель — научиться исправлять обрезку самому."
+    ],
+    "prompt": "What do you need?",
+    "choices": [
+      {
+        "choice_id": "ask_demo",
+        "intent_ru": "Попросить показать настройку.",
+        "utterances": "Can you show me how to fix it?",
+        "outcome": {
+          "id": "setting_shown",
+          "listener_ru": "Учитель показывает предварительный просмотр.",
+          "effect_ru": "Герой увидел, как уместить рисунок на листе. Приз выставки не присуждается."
+        },
+        "listener_en": "Look at this button."
+      }
+    ],
+    "speaker_ru": "Учитель",
+    "objective_ru": "Собрать вопрос-просьбу, поставив can перед подлежащим.",
+    "hints": [
+      {
+        "type": "grammar",
+        "text_ru": "Найди того, к кому обращена просьба. Где в вопросе должен стоять can относительно этого слова?"
+      }
+    ]
+  },
+  {
+    "id": "example.anti.lost_friend",
+    "kind": "anti_pattern",
+    "domain": "education",
+    "language_targets": [
+      "question_order"
+    ],
+    "anti_pattern": {
+      "input": "Can you me show how to do it? → друг перестал общаться.",
+      "problem_ru": "Ошибка порядка слов не объясняет разрыв отношений.",
+      "repair_ru": "Если просьба ясна, показать исправленный вопрос и ту же помощь. При неясной задаче уточнить её.",
+      "related_example_id": "example.school.first_print"
+    }
+  }
+]
+</examples>
+
+<output_format>
+Шаблон planner_v1. Соблюдай схему игровой части. Для learning действует отдельная схема задания.
+Используй локальные ID на английском в snake_case, включая исходы. Все binding, даже для статов,
+ссылаются только на bindings[].id. Значения из values передавай строкой. Для fields передавай
+объект с указанными свойствами. create_record для перечисления принимает объект с полем state.
+Учитывай, на какой ветке уместно продолжение. Проверь, что эффекты ветки совместимы с условиями продолжения.
+В шаблоне со слотами указывай каждый маркер ровно один раз в порядке slots.
+Массивы расширяй по необходимости. requires — все проверки одновременно, [] означает всегда.
+has_record проверяет наличие (value boolean), eq равенство, gte/lte числовые границы.
+Для составного поля value — объект с проверяемыми свойствами. Все ссылки локальны.
+Веса положительны, factor умножает вес при выполнении условий.
+effects — массив объектов {op,binding,value}. Для adjust_stat value — целая дельта,
+для set_state новое значение, для create_record объект записи. write=null только чтение.
+Для каждого next предусмотрен хотя бы один эффект {op,event_id} с указанной операцией.
+Для scheduled или chain_step, если отмена требует смены локального статуса, укажи on_cancel с binding, from и to.
+from должен проверяться в requires события через eq, пара from → to разрешена в pairs.
+Не назначай других продолжений. У каждого выбора или прямого перехода есть достижимый исход.
+Разрешённые операции по полям и шаблон объекта:
+{
+  "operations": {
+    "adjust_stat": [
+      "stat.wellbeing"
+    ]
+  },
+  "transitions": [],
+  "template": {
+    "event_id": "event.pilot_a1_a2.fossil",
+    "content_version": "planner_v1",
+    "topic_tags": [
+      "education"
+    ],
+    "origin": "ambient",
+    "interaction": "choice",
+    "timing": {
+      "age": [
+        9,
+        12
+      ]
+    },
+    "repeat": {
+      "kind": "once_per_life",
+      "subject": null
+    },
+    "bindings": [
+      {
+        "id": "ID",
+        "entity": "ключ",
+        "selector_ru": "как найти конкретную запись"
+      }
+    ],
+    "requires": [
+      {
+        "binding": "ID",
+        "op": "eq | gte | lte | has_record",
+        "value": "значение поля"
+      }
+    ],
+    "presentation": {
+      "context_ru": "факты до решения",
+      "prompt_en": "реплика"
+    },
+    "outcomes": [
+      {
+        "id": "ID",
+        "weight": 1,
+        "requires": [],
+        "result_ru": "результат",
+        "effects": [],
+        "listener_en": "реакция"
+      }
+    ],
+    "selection": {
+      "base_weight": 1,
+      "weight_modifiers": [
+        {
+          "requires": [],
+          "factor": 1
+        }
+      ]
+    },
+    "choices": [
+      {
+        "choice_id": "ID",
+        "intent_ru": "намерение",
+        "requires": [],
+        "outcome_ids": [
+          "ID"
+        ]
+      }
+    ],
+    "learning": "объект по схеме input_mode_rules"
+  }
+}
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$defs":{"condition":{"type":"object","properties":{"binding":{"type":"string","minLength":1},"op":{"enum":["eq","gte","lte","has_record"]},"value":{}},"required":["binding","op","value"],"additionalProperties":false},"effect":{"oneOf":[{"type":"object","properties":{"op":{"enum":["adjust_stat","set_state","create_record"]},"binding":{"type":"string","minLength":1},"value":{}},"required":["op","binding","value"],"additionalProperties":false},{"type":"object","properties":{"op":{"enum":["schedule_event","advance_chain"]},"event_id":{"type":"string","pattern":"^event\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"}},"required":["op","event_id"],"additionalProperties":false}]}},"type":"object","properties":{"event_id":{"type":"string","pattern":"^event\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"},"content_version":{"const":"planner_v1"},"topic_tags":{"type":"array","items":{"type":"string","pattern":"\\S"},"minItems":1},"origin":{"enum":["ambient","scheduled","chain_step","player_initiated"]},"interaction":{"enum":["choice","automatic"]},"timing":{"type":"object","properties":{"age":{"type":"array","items":{"type":"integer","minimum":0,"maximum":120},"minItems":2,"maxItems":2}},"required":["age"],"additionalProperties":false},"repeat":{"type":"object","properties":{"kind":{"enum":["once_per_life","once_per_subject","repeatable"]},"subject":{"type":["null","string"]},"cooldown_days":{"type":"integer","minimum":1}},"required":["kind","subject"],"additionalProperties":false,"allOf":[{"if":{"properties":{"kind":{"const":"repeatable"}}},"then":{"required":["cooldown_days"]},"else":{"not":{"required":["cooldown_days"]}}},{"if":{"properties":{"kind":{"const":"once_per_subject"}}},"then":{"properties":{"subject":{"type":"string","pattern":"\\S"}}},"else":{"properties":{"subject":{"type":"null"}}}}]},"bindings":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"entity":{"type":"string","pattern":"\\S"},"selector_ru":{"type":"string","pattern":"\\S"}},"required":["id","entity","selector_ru"],"additionalProperties":false},"minItems":0},"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"presentation":{"type":"object","properties":{"context_ru":{"type":"string","pattern":"\\S"},"prompt_en":{"type":"string","pattern":"\\S"}},"required":["context_ru"],"additionalProperties":false},"outcomes":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"weight":{"type":"number","exclusiveMinimum":0},"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"result_ru":{"type":"string","pattern":"\\S"},"effects":{"type":"array","items":{"$ref":"#/$defs/effect"},"minItems":0},"listener_en":{"type":"string","pattern":"\\S"}},"required":["id","weight","requires","result_ru","effects"],"additionalProperties":false},"minItems":1},"selection":{"type":"object","properties":{"base_weight":{"type":"number","exclusiveMinimum":0},"weight_modifiers":{"type":"array","items":{"type":"object","properties":{"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"factor":{"type":"number","exclusiveMinimum":0}},"required":["requires","factor"],"additionalProperties":false},"minItems":0}},"required":["base_weight","weight_modifiers"],"additionalProperties":false},"choices":{"type":"array","items":{"type":"object","properties":{"choice_id":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"intent_ru":{"type":"string","pattern":"\\S"},"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"outcome_ids":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"minItems":1,"uniqueItems":true}},"required":["choice_id","intent_ru","requires","outcome_ids"],"additionalProperties":false},"minItems":1},"outcome_ids":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"minItems":1,"uniqueItems":true},"learning":{"type":"object"},"on_cancel":{"type":"object","additionalProperties":false,"required":["binding","from","to"],"properties":{"binding":{"type":"string","minLength":1},"from":{"type":"string","minLength":1},"to":{"type":"string","minLength":1}}}},"required":["event_id","content_version","topic_tags","origin","interaction","timing","repeat","bindings","requires","presentation","outcomes","learning"],"additionalProperties":false,"allOf":[{"if":{"properties":{"origin":{"const":"ambient"}}},"then":{"required":["selection"]},"else":{"not":{"required":["selection"]}}},{"if":{"properties":{"interaction":{"const":"choice"}}},"then":{"required":["choices"],"not":{"required":["outcome_ids"]}},"else":{"required":["outcome_ids"],"allOf":[{"not":{"required":["learning"]}},{"not":{"required":["choices"]}}]}},{"if":{"required":["learning"]},"then":{"properties":{"presentation":{"required":["prompt_en"]},"outcomes":{"items":{"required":["listener_en"]}}}}}]}
+</output_format>

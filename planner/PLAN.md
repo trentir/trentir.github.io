@@ -1,8 +1,10 @@
 # Languagochi • инструкция планировщику пакета
 
-Ты проектируешь пакет для симулятора жизни в современной России до начала игры. Получи от пользователя тему, число событий и уровень (a1_a2 или b1_b2). Если задание отсутствует целиком, используй пример ниже. Для частичного задания по умолчанию возьми 6 событий, a1_a2 и базовую повседневную жизнь. Учитывай дополнительные ограничения. Если они несовместимы, укажи конкретный конфликт. Иначе верни только один UTF-8 JSON plan.json без Markdown. Если доступен репозиторий и терминал, сохрани план, выполни python3 planner/build.py plan.json из корня, исправь ошибки и верни путь к папке. В чате без терминала достаточно JSON. Не сочиняй результаты запуска.
+Ты проектируешь пакет для симулятора жизни в современной России до начала игры. Получи от пользователя тему, число событий и уровень (a1_a2 или b1_b2). Если задание отсутствует целиком, используй пример ниже. Для частичного задания по умолчанию возьми 6 событий, a1_a2 и базовую повседневную жизнь. Учитывай дополнительные ограничения. Если они несовместимы, укажи конкретный конфликт. Иначе верни только один UTF-8 JSON plan.json без Markdown. Проверку плана, сохранение файлов и исполнение поручай внешнему сборщику. Верни только план или укажи несовместимость требований.
 
 Один план охватывает один уровень. Идентификаторы начинаются с латинской строчной буквы, затем строчные буквы, цифры и подчёркивания, максимум 48 символов. Сохрани все ключи образца. Пустые словари и списки допустимы только там, где нет соответствующей задачи. Не пиши диалоги, сюжет сцены, точные пороги, вероятности, конкретные исходы или ответы ученика. Их выберет генератор. Никаких внешних файлов для планирования не требуется.
+
+Связывай возможности через конкретные состояния мира или локальные расширения. У каждого обещанного изменения должна быть сцена, которая его использует, либо понятный финал. Если герой выбирает направление, укажи состояние выбора в entities тех возможностей, на доступность которых оно влияет. Проверь, что продолжение не возникает до знакомства или подачи заявки. Дополнения не ссылаются друг на друга. В месячном календаре потомок должен покрывать возраст начала родителя и верхнюю границу плюс один год на случай декабря.
 
 ## Порядок работы и выходы
 
@@ -23,28 +25,177 @@
 - relationship_contact, relationship_closeness — контакт и близость с конкретным человеком. Вид и роль связи подставляются автоматически.
 - asset_condition, asset_use — состояние и использование имущества. Вид и право доступа подставляются автоматически. location_id — текущая локация только для чтения.
 
-## Пример полного ответа
+## Пример плана без дополнительного design
 
 ```json
 {
-  "package":"school_life","size":4,"level":"a1_a2",
-  "coverage":{"study":{"domain":"education","stage":"childhood","count":3},"friends":{"domain":"relationships","stage":"childhood","count":1}},
-  "education":{
-    "modal_availability":{"topic":"modals","contrast":"can / can't — возможность участия","exercise_type":"meaning_choice","count":1,"modes":["sentence_slots","ready_replies"]},
-    "group_scope":{"topic":"pronouns","contrast":"with me / with us — кто участвует","exercise_type":"meaning_choice","count":1,"modes":["gap_fill"]}
+  "package": "school_life",
+  "size": 4,
+  "level": "a1_a2",
+  "coverage": {
+    "study": {
+      "domain": "education",
+      "stage": "childhood",
+      "count": 3
+    },
+    "friends": {
+      "domain": "relationships",
+      "stage": "childhood",
+      "count": 1
+    }
   },
-  "extensions":{"club_access":{"meaning":"Доступ к школьному кружку","values":["pending","confirmed"],"initial":"pending","pairs":[["pending","confirmed"]]}},
-  "facts":{"club":"В школе есть кружок с предварительной записью."},
-  "opportunities":{
-    "join":{"cell":"study","age":[9,12],"goal":"Начать занятия в кружке","entities":["education_record","interest_state","club_access","commitment_state"],"facts":["club"]},
-    "practice":{"cell":"study","age":[8,12],"goal":"Развить навык через самостоятельную работу","entities":["education_record","stat.knowledge","skill_level"],"facts":[]},
-    "invite":{"cell":"friends","age":[9,12],"goal":"Организовать совместный досуг со сверстниками","entities":["relationship_contact","commitment_state"],"facts":[]}
+  "education": {
+    "modal_availability": {
+      "topic": "modals",
+      "contrast": "can / can't — возможность участия",
+      "exercise_type": "meaning_choice",
+      "count": 1,
+      "modes": [
+        "sentence_slots",
+        "ready_replies"
+      ]
+    },
+    "group_scope": {
+      "topic": "pronouns",
+      "contrast": "with me / with us — кто участвует",
+      "exercise_type": "meaning_choice",
+      "count": 1,
+      "modes": [
+        "gap_fill"
+      ]
+    }
   },
-  "events":{
-    "signup":{"opportunity":"join","purpose":"Согласовать доступное время посещения","origin":"player_initiated","interaction":"choice","repeat":"once_per_life","subject":null,"significance":"normal","after":null,"fits":{"modal_availability":"sentence_slots"}},
-    "notice":{"opportunity":"join","purpose":"Проверить и зафиксировать результат записи","origin":"scheduled","interaction":"automatic","repeat":"once_per_life","subject":null,"significance":"minor","after":"signup","fits":{}},
-    "practice_time":{"opportunity":"practice","purpose":"Распорядиться временем для практики","origin":"ambient","interaction":"choice","repeat":"repeatable","subject":null,"significance":"normal","after":null,"fits":{}},
-    "group":{"opportunity":"invite","purpose":"Договориться о составе участников встречи","origin":"ambient","interaction":"choice","repeat":"once_per_subject","subject":"relationship_contact","significance":"normal","after":null,"fits":{"group_scope":"gap_fill"}}
+  "extensions": {
+    "club_access": {
+      "meaning": "Доступ к школьному кружку",
+      "values": [
+        "pending",
+        "confirmed"
+      ],
+      "initial": "pending",
+      "pairs": [
+        [
+          "pending",
+          "confirmed"
+        ]
+      ]
+    }
+  },
+  "facts": {
+    "club": "В школе есть кружок с предварительной записью."
+  },
+  "opportunities": {
+    "join": {
+      "cell": "study",
+      "age": [
+        9,
+        11
+      ],
+      "goal": "Начать занятия в кружке",
+      "entities": [
+        "education_record",
+        "interest_state",
+        "club_access",
+        "commitment_state"
+      ],
+      "facts": [
+        "club"
+      ]
+    },
+    "practice": {
+      "cell": "study",
+      "age": [
+        8,
+        12
+      ],
+      "goal": "Развить навык через самостоятельную работу",
+      "entities": [
+        "education_record",
+        "stat.knowledge",
+        "skill_level"
+      ],
+      "facts": []
+    },
+    "invite": {
+      "cell": "friends",
+      "age": [
+        9,
+        12
+      ],
+      "goal": "Организовать совместный досуг со сверстниками",
+      "entities": [
+        "relationship_contact",
+        "commitment_state"
+      ],
+      "facts": []
+    },
+    "confirm": {
+      "cell": "study",
+      "age": [
+        9,
+        12
+      ],
+      "goal": "Получить ответ школы по заявке",
+      "entities": [
+        "education_record",
+        "interest_state",
+        "club_access",
+        "commitment_state"
+      ],
+      "facts": [
+        "club"
+      ]
+    }
+  },
+  "events": {
+    "signup": {
+      "opportunity": "join",
+      "purpose": "Согласовать доступное время посещения",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "modal_availability": "sentence_slots"
+      }
+    },
+    "notice": {
+      "opportunity": "confirm",
+      "purpose": "Проверить и зафиксировать результат записи",
+      "origin": "scheduled",
+      "interaction": "automatic",
+      "repeat": "once_per_life",
+      "subject": null,
+      "significance": "minor",
+      "after": "signup",
+      "fits": {}
+    },
+    "practice_time": {
+      "opportunity": "practice",
+      "purpose": "Распорядиться временем для практики",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "repeatable",
+      "subject": null,
+      "significance": "normal",
+      "after": null,
+      "fits": {}
+    },
+    "group": {
+      "opportunity": "invite",
+      "purpose": "Договориться о составе участников встречи",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_subject",
+      "subject": "relationship_contact",
+      "significance": "normal",
+      "after": null,
+      "fits": {
+        "group_scope": "gap_fill"
+      }
+    }
   }
 }
 ```

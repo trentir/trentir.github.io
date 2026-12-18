@@ -1,0 +1,161 @@
+{
+  "event_id": "event.hobbies_monthly_12.sketch_help",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "player_initiated",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      7,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "stage",
+      "entity": "life_stage",
+      "selector_ru": "Этап жизни героя"
+    },
+    {
+      "id": "status",
+      "entity": "life_status",
+      "selector_ru": "Состояние жизни героя"
+    },
+    {
+      "id": "school",
+      "entity": "education_record",
+      "selector_ru": "Запись об обучении героя в школе"
+    },
+    {
+      "id": "drawing",
+      "entity": "sketch_progress",
+      "selector_ru": "Подготовка рисунка к школьному показу"
+    },
+    {
+      "id": "knowledge",
+      "entity": "stat.knowledge",
+      "selector_ru": "Знания героя"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "stage",
+      "value": "childhood",
+      "op": "eq"
+    },
+    {
+      "binding": "status",
+      "value": "alive",
+      "op": "eq"
+    },
+    {
+      "binding": "school",
+      "value": {
+        "type": "school_general",
+        "status": "enrolled"
+      },
+      "op": "eq"
+    },
+    {
+      "binding": "drawing",
+      "value": "practiced",
+      "op": "eq"
+    }
+  ],
+  "presentation": {
+    "context_ru": "На школьном занятии ты показываешь учителю набросок стаканчика с карандашами. На парте один бок стаканчика в тени, а на рисунке оба одинаково светлые. Хочется увидеть, как учитель наносит штрихи.",
+    "prompt_en": "What do you need help with?"
+  },
+  "outcomes": [
+    {
+      "id": "shade",
+      "result_ru": "Учитель показывает на отдельном листе, как сближать штрихи. Ты пробуешь этот приём на теневой стороне стаканчика. Теперь он выглядит круглым, и рисунок готов к школьному показу.",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "binding": "drawing",
+          "value": "ready",
+          "op": "set_state"
+        },
+        {
+          "binding": "knowledge",
+          "value": 1,
+          "op": "adjust_stat"
+        }
+      ],
+      "listener_en": "Sure! Watch how I draw the lines closer together on this side."
+    }
+  ],
+  "choices": [
+    {
+      "choice_id": "ask",
+      "intent_ru": "Попросить учителя показать, как заштриховать стаканчик.",
+      "requires": [],
+      "outcome_ids": [
+        "shade"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "questions",
+    "target": "question_order",
+    "exercise_type": "form_practice",
+    "objective_ru": "Собери вопрос с Can, чтобы попросить учителя показать, как заштриховать стаканчик.",
+    "input_mode": "chunk_builder",
+    "input": {
+      "max_chunks": 3,
+      "chunks": [
+        {
+          "id": "you",
+          "text_en": "you"
+        },
+        {
+          "id": "show",
+          "text_en": "show me how to shade the cup?"
+        },
+        {
+          "id": "can",
+          "text_en": "Can"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "grammar",
+        "text_ru": "Начни вопрос с Can. Затем назови того, кого просишь о помощи, и укажи действие."
+      }
+    ],
+    "answers": [
+      {
+        "id": "request",
+        "selection": [
+          "can",
+          "you",
+          "show"
+        ],
+        "resolution": "correct",
+        "choice_id": "ask"
+      },
+      {
+        "id": "statement_order",
+        "selection": [
+          "you",
+          "can",
+          "show"
+        ],
+        "resolution": "form_error",
+        "choice_id": "ask",
+        "correction_en": "Can you show me how to shade the cup?",
+        "explanation_ru": "В обычной просьбе поставь Can перед you. Порядок you can звучит как утверждение или удивлённый переспрос."
+      }
+    ]
+  }
+}

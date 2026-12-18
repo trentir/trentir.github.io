@@ -1,0 +1,269 @@
+<task>
+Сгенерируй один JSON-объект события по output_format.
+Условия, сюжет, намерения, реакции собеседника и эффекты должны
+соответствовать event, world и available_entities.
+Используй только разрешённые сущности, значения и операции.
+Самостоятельно выбери проверяемые условия и причинно обоснованные
+зависимости вероятности от состояния героя.
+Если передана education, создай учебную часть по input_mode_rules.
+Возвращай исключительно JSON.
+</task>
+
+<world>
+{
+  "id": "world.standard_russia",
+  "era": "современность",
+  "genre": "реалистичный симулятор жизни",
+  "facts": {
+    "display": "Школьные рисунки для стенда рассматривают в месяце после передачи работы."
+  },
+  "rules": {
+    "03-careers": "Карьерный трек — сеть ролей и переходов. Герой может углубить специализацию, руководить людьми, работать параллельно в нескольких ролях или уйти в другую отрасль. Этапы ниже — игровые возможности для генерации, а не обязательные последовательности сцен."
+  }
+}
+</world>
+
+<event>
+{
+  "event_id": "event.hobbies_monthly_12.sketch_review",
+  "purpose": "Подвести итоги отбора рисунков для стенда",
+  "origin": "scheduled",
+  "age": [
+    8,
+    12
+  ],
+  "domain": "education",
+  "life_stage": "childhood",
+  "goal": "Узнать оценку переданной работы и зафиксировать первое достижение при признании",
+  "repeat": "once_per_life",
+  "subject": null,
+  "interaction": "automatic",
+  "significance": "normal",
+  "after": {
+    "event_id": "event.hobbies_monthly_12.sketch_offer",
+    "purpose": "Согласовать с учителем участие в показе или отказаться от него",
+    "origin": "ambient",
+    "age": [
+      8,
+      11
+    ]
+  },
+  "next": [],
+  "contracts": {
+    "sketch_review": {
+      "trigger": "В следующем месяце при продолжающейся учёбе в школе и sketch_progress = submitted после передачи рисунка",
+      "handoff": "sketch_progress = submitted, рисунок передан на рассмотрение",
+      "on_cancel": "При отмене sketch_progress переходит в closed, достижение не присуждается, знания сохраняются."
+    }
+  }
+}
+</event>
+
+<available_entities>
+{
+  "age": {
+    "read": "Возраст в полных годах, 0..120",
+    "write": null,
+    "type": {
+      "min": 0,
+      "max": 120
+    }
+  },
+  "life_stage": {
+    "read": "Вычисляется: `childhood`, `adolescence`, `early_adulthood`, `adulthood`, `later_life` | Широкая настройка событий по этапу жизни. Точное возрастное ограничение проверяется по возрасту.",
+    "write": null,
+    "type": {
+      "values": [
+        "childhood",
+        "adolescence",
+        "early_adulthood",
+        "adulthood",
+        "later_life"
+      ]
+    }
+  },
+  "life_status": {
+    "read": "`alive`, `deceased` | Завершение жизни при смерти. Плановый финал прохождения может наступить при `alive`.",
+    "write": null,
+    "type": {
+      "values": [
+        "alive",
+        "deceased"
+      ]
+    }
+  },
+  "education_record": {
+    "read": "Тип: `school_general`, `vocational`, `higher`, `postgraduate`, `continuing`, `apprenticeship`. Статус: `planned`, `applied`, `enrolled`, `paused`, `completed`, `withdrawn`, `not_admitted`.",
+    "write": "set_state | create_record",
+    "type": {
+      "fields": {
+        "status": [
+          "planned",
+          "applied",
+          "enrolled",
+          "paused",
+          "completed",
+          "withdrawn",
+          "not_admitted"
+        ],
+        "type": [
+          "school_general",
+          "vocational",
+          "higher",
+          "postgraduate",
+          "continuing",
+          "apprenticeship"
+        ]
+      }
+    }
+  },
+  "sketch_progress": {
+    "meaning": "Подготовка рисунка к школьному показу",
+    "values": [
+      "new",
+      "practiced",
+      "ready",
+      "submitted",
+      "recognized",
+      "closed"
+    ],
+    "initial": "new",
+    "pairs": [
+      [
+        "new",
+        "practiced"
+      ],
+      [
+        "practiced",
+        "ready"
+      ],
+      [
+        "ready",
+        "submitted"
+      ],
+      [
+        "ready",
+        "closed"
+      ],
+      [
+        "submitted",
+        "recognized"
+      ],
+      [
+        "submitted",
+        "closed"
+      ]
+    ],
+    "write": "set_state только по pairs"
+  },
+  "stat.wellbeing": {
+    "read": "Удовлетворённость | Увлечения, комфорт, отношения и значимые изменения в жизни | Веса событий о привычках, поиске поддержки, переоценке планов и образа жизни.",
+    "write": "adjust_stat",
+    "type": {
+      "min": 0,
+      "max": 100
+    }
+  },
+  "stat.knowledge": {
+    "read": "Знания | Учёба, практика мышления, самообразование | Помогает осваивать новое и проходить учебные отборы. Профессия проверяет ещё профильные навыки и квалификации.",
+    "write": "adjust_stat",
+    "type": {
+      "min": 0,
+      "max": 100
+    }
+  }
+}
+</available_entities>
+
+<rules>
+Возраст, роль героя, действующие связи и доступность занятия проверяются до выборки. Фокус и город влияют на вес уже допустимого события. Если в реплике упомянут тренер, у сцены есть привязка к конкретной секции героя и тренеру, а конфликт расписания задан состоянием. При наступлении срока продолжение снова проверяет актуальность привязок и условий.
+
+Обещание и выполнение имеют разные эффекты. Договорённость создаёт обязательство или ставит эпизод в очередь. Практика, знания и выполнение обязательства меняются после соответствующего действия.
+Проверяй факты до выбора. Обоснуй изменения. Для каждого варианта дай причину его выбрать.
+Шаг игры — месяц. Новая жизнь начинается в январе в 5 лет, возраст растёт в январе, основной горизонт до 85. schedule_event и advance_chain происходят через месяц. Если родитель доступен с 9 до 11 лет, потомок должен покрывать 9–12 лет, включая переход через декабрь. При необходимости выдели отдельную возможность с другим окном. Условия продолжения проверяются заново. Предусмотри осмысленное состояние при отмене. Не обещай встречу завтра через месячный переход. cooldown_days проверяется ежемесячно. Для повторяемых занятий выбирай паузу в несколько месяцев, чтобы одно занятие не занимало каждую сцену.
+Состояния пакетов локальны, общие статы связаны с биографией. Начальное школьное обучение доступно в 7–17 лет. Работа, друг, жильё и машина зависят от биографии. Для значимой связи проверяй доступность записи. selector_ru описывает роль, движок не ищет по этому тексту конкретного человека. Одна запись каждого типа на пакет с упрощёнными локальными привязками. Не полагайся на автоматический выбор нескольких людей и точный повтор по каждому человеку.
+Без learning. Все игровые тексты на русском.
+</rules>
+
+<output_format>
+Шаблон planner_v1. Соблюдай схему игровой части. Для learning действует отдельная схема задания.
+Используй локальные ID на английском в snake_case, включая исходы. Все binding, даже для статов,
+ссылаются только на bindings[].id. Значения из values передавай строкой. Для fields передавай
+объект с указанными свойствами. create_record для перечисления принимает объект с полем state.
+Учитывай, на какой ветке уместно продолжение. Проверь, что эффекты ветки совместимы с условиями продолжения.
+В шаблоне со слотами указывай каждый маркер ровно один раз в порядке slots.
+Массивы расширяй по необходимости. requires — все проверки одновременно, [] означает всегда.
+has_record проверяет наличие (value boolean), eq равенство, gte/lte числовые границы.
+Для составного поля value — объект с проверяемыми свойствами. Все ссылки локальны.
+Веса положительны, factor умножает вес при выполнении условий.
+effects — массив объектов {op,binding,value}. Для adjust_stat value — целая дельта,
+для set_state новое значение, для create_record объект записи. write=null только чтение.
+Для каждого next предусмотрен хотя бы один эффект {op,event_id} с указанной операцией.
+Не назначай других продолжений. У каждого выбора или прямого перехода есть достижимый исход.
+Разрешённые операции по полям и шаблон объекта:
+{
+  "operations": {
+    "set_state": [
+      "education_record",
+      "sketch_progress"
+    ],
+    "create_record": [
+      "education_record"
+    ],
+    "adjust_stat": [
+      "stat.wellbeing",
+      "stat.knowledge"
+    ]
+  },
+  "transitions": [],
+  "template": {
+    "event_id": "event.hobbies_monthly_12.sketch_review",
+    "content_version": "planner_v1",
+    "topic_tags": [
+      "education"
+    ],
+    "origin": "scheduled",
+    "interaction": "automatic",
+    "timing": {
+      "age": [
+        8,
+        12
+      ]
+    },
+    "repeat": {
+      "kind": "once_per_life",
+      "subject": null
+    },
+    "bindings": [
+      {
+        "id": "ID",
+        "entity": "ключ",
+        "selector_ru": "как найти конкретную запись"
+      }
+    ],
+    "requires": [
+      {
+        "binding": "ID",
+        "op": "eq | gte | lte | has_record",
+        "value": "значение поля"
+      }
+    ],
+    "presentation": {
+      "context_ru": "факты до решения"
+    },
+    "outcomes": [
+      {
+        "id": "ID",
+        "weight": 1,
+        "requires": [],
+        "result_ru": "результат",
+        "effects": []
+      }
+    ],
+    "outcome_ids": [
+      "ID"
+    ]
+  }
+}
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$defs":{"condition":{"type":"object","properties":{"binding":{"type":"string","minLength":1},"op":{"enum":["eq","gte","lte","has_record"]},"value":{}},"required":["binding","op","value"],"additionalProperties":false},"effect":{"oneOf":[{"type":"object","properties":{"op":{"enum":["adjust_stat","set_state","create_record"]},"binding":{"type":"string","minLength":1},"value":{}},"required":["op","binding","value"],"additionalProperties":false},{"type":"object","properties":{"op":{"enum":["schedule_event","advance_chain"]},"event_id":{"type":"string","pattern":"^event\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"}},"required":["op","event_id"],"additionalProperties":false}]}},"type":"object","properties":{"event_id":{"type":"string","pattern":"^event\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"},"content_version":{"const":"planner_v1"},"topic_tags":{"type":"array","items":{"type":"string","pattern":"\\S"},"minItems":1},"origin":{"enum":["ambient","scheduled","chain_step","player_initiated"]},"interaction":{"enum":["choice","automatic"]},"timing":{"type":"object","properties":{"age":{"type":"array","items":{"type":"integer","minimum":0,"maximum":120},"minItems":2,"maxItems":2}},"required":["age"],"additionalProperties":false},"repeat":{"type":"object","properties":{"kind":{"enum":["once_per_life","once_per_subject","repeatable"]},"subject":{"type":["null","string"]},"cooldown_days":{"type":"integer","minimum":1}},"required":["kind","subject"],"additionalProperties":false,"allOf":[{"if":{"properties":{"kind":{"const":"repeatable"}}},"then":{"required":["cooldown_days"]},"else":{"not":{"required":["cooldown_days"]}}},{"if":{"properties":{"kind":{"const":"once_per_subject"}}},"then":{"properties":{"subject":{"type":"string","pattern":"\\S"}}},"else":{"properties":{"subject":{"type":"null"}}}}]},"bindings":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"entity":{"type":"string","pattern":"\\S"},"selector_ru":{"type":"string","pattern":"\\S"}},"required":["id","entity","selector_ru"],"additionalProperties":false},"minItems":0},"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"presentation":{"type":"object","properties":{"context_ru":{"type":"string","pattern":"\\S"},"prompt_en":{"type":"string","pattern":"\\S"}},"required":["context_ru"],"additionalProperties":false},"outcomes":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"weight":{"type":"number","exclusiveMinimum":0},"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"result_ru":{"type":"string","pattern":"\\S"},"effects":{"type":"array","items":{"$ref":"#/$defs/effect"},"minItems":0},"listener_en":{"type":"string","pattern":"\\S"}},"required":["id","weight","requires","result_ru","effects"],"additionalProperties":false},"minItems":1},"selection":{"type":"object","properties":{"base_weight":{"type":"number","exclusiveMinimum":0},"weight_modifiers":{"type":"array","items":{"type":"object","properties":{"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"factor":{"type":"number","exclusiveMinimum":0}},"required":["requires","factor"],"additionalProperties":false},"minItems":0}},"required":["base_weight","weight_modifiers"],"additionalProperties":false},"choices":{"type":"array","items":{"type":"object","properties":{"choice_id":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"intent_ru":{"type":"string","pattern":"\\S"},"requires":{"type":"array","items":{"$ref":"#/$defs/condition"},"minItems":0},"outcome_ids":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"minItems":1,"uniqueItems":true}},"required":["choice_id","intent_ru","requires","outcome_ids"],"additionalProperties":false},"minItems":1},"outcome_ids":{"type":"array","items":{"type":"string","pattern":"^[a-z][a-z0-9_]*$"},"minItems":1,"uniqueItems":true}},"required":["event_id","content_version","topic_tags","origin","interaction","timing","repeat","bindings","requires","presentation","outcomes"],"additionalProperties":false,"allOf":[{"if":{"properties":{"origin":{"const":"ambient"}}},"then":{"required":["selection"]},"else":{"not":{"required":["selection"]}}},{"if":{"properties":{"interaction":{"const":"choice"}}},"then":{"required":["choices"],"not":{"required":["outcome_ids"]}},"else":{"required":["outcome_ids"],"allOf":[{"not":{"required":["learning"]}},{"not":{"required":["choices"]}}]}},{"if":{"required":["learning"]},"then":{"properties":{"presentation":{"required":["prompt_en"]},"outcomes":{"items":{"required":["listener_en"]}}}}}]}
+</output_format>

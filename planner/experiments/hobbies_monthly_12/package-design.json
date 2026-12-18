@@ -1,0 +1,43 @@
+{
+  "purpose": "Школьник пробует рисование и логические задачи, выбирает, чему посвятить свободное время, и может получить первое признание или подружиться с одноклассником.",
+  "paths": [
+    {
+      "goal": "Подготовить рисунок для школьного стенда",
+      "events": [
+        "try_out",
+        "switch_tables",
+        "sketch_practice",
+        "invite_peer",
+        "regular_meetings",
+        "sketch_help",
+        "sketch_offer",
+        "sketch_review"
+      ]
+    },
+    {
+      "goal": "Освоить логические задачи и испытать себя на школьном туре",
+      "events": [
+        "try_out",
+        "switch_tables",
+        "logic_practice",
+        "invite_peer",
+        "regular_meetings",
+        "logic_help",
+        "logic_offer",
+        "logic_review"
+      ]
+    }
+  ],
+  "links": {
+    "sketch_review": {
+      "trigger": "В следующем месяце при продолжающейся учёбе в школе и sketch_progress = submitted после передачи рисунка",
+      "handoff": "sketch_progress = submitted, рисунок передан на рассмотрение",
+      "on_cancel": "При отмене sketch_progress переходит в closed, достижение не присуждается, знания сохраняются."
+    },
+    "logic_review": {
+      "trigger": "В следующем месяце при продолжающейся учёбе в школе и logic_progress = registered после добровольной записи",
+      "handoff": "logic_progress = registered, место на туре заказано, участие ещё не состоялось",
+      "on_cancel": "При отмене logic_progress переходит в closed, достижение не присуждается, знания сохраняются."
+    }
+  }
+}

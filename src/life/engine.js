@@ -18,8 +18,8 @@ const focuses = {
 const flagsRU = {friend:'Дружба',partner:'Партнёрство',child:'Родительство',car:'Машина',degree:'Диплом',job:'Работа',home:'Своё жильё',project:'Проект',lead:'Руководство',network:'Сеть мастерских'};
 const byId = Object.fromEntries(events.map(e=>[e.id,e]));
 const has = flag=>s.flags.includes(flag);
-function fresh(city,level,seed) {
-  return {city,level,seed,age:5,focus:'balance',flags:[],seen:[],queue:[],history:[],study:[],
+function fresh(city,level,seed,packages=[],baseEnabled=true) {
+  return {city,level,seed,packages,baseEnabled,packageRecords:{},packageSeen:{},packageQueue:[],packageCurrent:null,age:5,month:0,focus:'balance',flags:[],seen:[],queue:[],history:[],study:[],
     stats:{health:85,happiness:70,knowledge:8,support:56,load:1,skill:0,money:3},plan:null,phase:'flow'};
 }
 function random(){
@@ -27,7 +27,7 @@ function random(){
   return s.seed/4294967296;
 }
 function note(title,text,changes=''){
-  s.history.unshift({age:s.age,title,text,changes});
+  s.history.unshift({age:s.age,month:s.month??0,title,text,changes});
 }
 function apply(action){
   const changes=[];
@@ -72,6 +72,11 @@ function plans(){
   for(const city of Object.keys(cities)) if(city!==s.city) list.push(['move'+city,'Переехать · '+city,1,cities[city][1],ready(s.age>=18&&p.money>=2,'С 18 лет · запас 2'),{city,effect:{money:-2}}]);
   return list;
 }
+const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function monthIndex(){return s.age*12+(s.month??0)}
+function monthDay(index){
+  return Math.floor(index/12)*365+[0,31,59,90,120,151,181,212,243,273,304,334][index%12];
+}
 function year(){
   s.age++;
   const annual={...focuses[s.focus][2]};
@@ -84,7 +89,9 @@ function year(){
   }
   const changes=apply({effect:annual});
   if(changes) note(focuses[s.focus][0],s.stats.load>=7?'Высокая нагрузка. Выдели время на восстановление.':'',changes);
-  if(s.plan&&s.plan.due<=s.age){
+}
+function settlePlan(){
+  if(s.plan&&(s.plan.dueMonth??s.plan.due*12)<=monthIndex()){
     const plan=plans().find(p=>p[0]===s.plan.id);
     s.plan=null;
     if(!plan||plan[4]) note('План остановлен',plan?.[4]||'Условия изменились.');
@@ -96,21 +103,28 @@ function year(){
   }
 }
 function nextEvent(){
+  const next=packagePending();
+  if(next)return next;
   const pending=s.queue.find(x=>x.due<=s.age);
   if(pending){
     s.queue=s.queue.filter(x=>x!==pending);
     return byId[pending.id];
   }
-  const pool=events.filter(e=>!e.scheduled&&!s.seen.includes(e.id)&&s.age>=e.age[0]&&s.age<=e.age[1]&&(e.requires||[]).every(has));
+  const pool=(s.baseEnabled===false||s.month!==0?[]:events).filter(e=>!e.scheduled&&!s.seen.includes(e.id)&&s.age>=e.age[0]&&s.age<=e.age[1]&&(e.requires||[]).every(has));
   const weights=pool.map(e=>(e.topic===s.focus?3:1)*(e.topic===cities[s.city][0]?1.7:1)*(e.requires?.length?5:1));
+  for(const entry of packagePool()){pool.push(entry);weights.push(packageCore.weight(entry.event,packageBindingState(entry)));}
   let roll=random()*weights.reduce((a,b)=>a+b,0);
   return pool.find((_,i)=>(roll-=weights[i])<0);
 }
 function advance(){
-  if(s.age>=85&&!s.queue.length){s.phase='end';return}
-  year();
+  if(s.age>=85&&!s.queue.length&&!s.packageQueue?.length){s.phase='end';return}
+  s.month=((s.month??0)+1)%12;
+  if(s.month===0)year();
+  settlePlan();
   const e=nextEvent();
   if(!e) return;
+  if(e.model){packageStart(e.key);return}
+  s.packageCurrent=null;
   s.seen.push(e.id);
   if(!e.choices){note(e.title,e.story+' '+e.result,apply(e));return}
   s.current=e.id;

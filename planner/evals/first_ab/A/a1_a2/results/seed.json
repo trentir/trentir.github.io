@@ -1,0 +1,103 @@
+{
+  "event_id": "event.pilot_a1_a2.seed",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education",
+    "school",
+    "choice"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      12
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "wellbeing",
+      "entity": "stat.wellbeing",
+      "selector_ru": "Общая удовлетворённость героя"
+    }
+  ],
+  "requires": [],
+  "presentation": {
+    "context_ru": "На школьной ярмарке остался один пакет редких семян. Соседний класс тоже хотел бы посадить их, а у окна вашего класса есть место для небольшой клумбы."
+  },
+  "outcomes": [
+    {
+      "id": "share_seeds",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты относишь пакет соседнему классу. Ребята благодарят тебя и обещают посадить семена вместе; у своего окна вы пока оставляете место для другой клумбы.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "plant_seeds",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты решаешь посадить семена у окна своего класса. Одноклассники помогают подготовить землю, и вы договариваетесь вместе ухаживать за будущими ростками.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "wellbeing",
+            "op": "lte",
+            "value": 35
+          }
+        ],
+        "factor": 1.2
+      },
+      {
+        "requires": [
+          {
+            "binding": "wellbeing",
+            "op": "gte",
+            "value": 70
+          }
+        ],
+        "factor": 0.9
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "give_to_neighbors",
+      "intent_ru": "Поделиться редкими семенами с соседним классом, чтобы порадовать ребят и посадить их вместе.",
+      "requires": [],
+      "outcome_ids": [
+        "share_seeds"
+      ]
+    },
+    {
+      "choice_id": "plant_by_window",
+      "intent_ru": "Посадить семена у окна своего класса, чтобы вырастить клумбу, за которой можно ухаживать вместе.",
+      "requires": [],
+      "outcome_ids": [
+        "plant_seeds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "event_id": "event.pilot_b1_b2.voice",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      20,
+      29
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "life_status",
+      "entity": "life_status",
+      "selector_ru": "Статус жизни героя"
+    },
+    {
+      "id": "load_band",
+      "entity": "load_band",
+      "selector_ru": "Текущий уровень занятости героя"
+    },
+    {
+      "id": "wellbeing",
+      "entity": "stat.wellbeing",
+      "selector_ru": "Удовлетворённость героя"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "life_status",
+      "op": "eq",
+      "value": "alive"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Режиссёр независимого фильма предлагает тебе озвучить роль. Условия ещё не обсуждали: можно сразу согласиться на роль или сказать, что согласишься только при условии, что твоего имени не будет в титрах. Режиссёр готов обсудить анонимность.",
+    "prompt_en": "We'd like you to voice a character in our independent film. Would you do it?"
+  },
+  "outcomes": [
+    {
+      "id": "role_accepted",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты без условий соглашаешься на роль. Режиссёр принимает согласие и переходит к обсуждению записи.",
+      "effects": [
+        {
+          "op": "adjust_stat",
+          "binding": "wellbeing",
+          "value": 2
+        }
+      ],
+      "listener_en": "Great, we’d love to have you. Let’s talk about the recording."
+    },
+    {
+      "id": "anonymity_discussion",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Ты соглашаешься только при условии анонимности. Режиссёр готов обсудить титры, но роль пока не подтверждена.",
+      "effects": [],
+      "listener_en": "We can discuss keeping your name off the credits. Let me check what we can agree with the distributor."
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "light"
+          }
+        ],
+        "factor": 1.1
+      },
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "sustainable"
+          }
+        ],
+        "factor": 1
+      },
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "high"
+          }
+        ],
+        "factor": 0.85
+      },
+      {
+        "requires": [
+          {
+            "binding": "load_band",
+            "op": "eq",
+            "value": "overloaded"
+          }
+        ],
+        "factor": 0.6
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "accept_role",
+      "intent_ru": "Сразу согласиться на роль, не ставя условий.",
+      "requires": [],
+      "outcome_ids": [
+        "role_accepted"
+      ]
+    },
+    {
+      "choice_id": "require_anonymity",
+      "intent_ru": "Согласиться только при условии, что имя останется за титрами.",
+      "requires": [],
+      "outcome_ids": [
+        "anonymity_discussion"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "b1_b2",
+    "topic": "conditional_commitment",
+    "target": "conditional_commitment",
+    "exercise_type": "meaning_choice",
+    "objective_ru": "Выбрать реплику, которая передаёт безусловное согласие на роль или согласие только при условии анонимности.",
+    "input_mode": "ready_replies",
+    "input": {
+      "options": [
+        {
+          "id": "unconditional_yes",
+          "text_en": "I’ll take the role."
+        },
+        {
+          "id": "only_if_anonymous",
+          "text_en": "I’ll take the role only if my name stays off the credits."
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_en": "Which reply lets the director count on your participation without discussing a condition?"
+      }
+    ],
+    "answers": [
+      {
+        "id": "answer_unconditional_yes",
+        "selection": [
+          "unconditional_yes"
+        ],
+        "resolution": "correct",
+        "choice_id": "accept_role"
+      },
+      {
+        "id": "answer_only_if_anonymous",
+        "selection": [
+          "only_if_anonymous"
+        ],
+        "resolution": "correct",
+        "choice_id": "require_anonymity"
+      }
+    ]
+  }
+}

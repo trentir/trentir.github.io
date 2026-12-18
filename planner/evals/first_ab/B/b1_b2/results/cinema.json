@@ -1,0 +1,62 @@
+{
+  "event_id": "event.pilot_b1_b2.cinema",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      20,
+      29
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [],
+  "requires": [],
+  "presentation": {
+    "context_ru": "Организатор придерживает подписанную афишу: кинотеатр закрывается на ремонт, и сейчас её можно забрать или оставить в архиве."
+  },
+  "outcomes": [
+    {
+      "id": "take_poster",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Организатор снимает афишу и передаёт её тебе.",
+      "effects": []
+    },
+    {
+      "id": "archive_poster",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Организатор помещает афишу в папку архива кинотеатра.",
+      "effects": []
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": []
+  },
+  "choices": [
+    {
+      "choice_id": "keep_at_home",
+      "intent_ru": "Забрать афишу, чтобы самому хранить подписанный экземпляр.",
+      "requires": [],
+      "outcome_ids": [
+        "take_poster"
+      ]
+    },
+    {
+      "choice_id": "leave_in_archive",
+      "intent_ru": "Оставить афишу в архиве, чтобы она сохранилась в коллекции кинотеатра.",
+      "requires": [],
+      "outcome_ids": [
+        "archive_poster"
+      ]
+    }
+  ]
+}

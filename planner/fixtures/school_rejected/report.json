@@ -1,0 +1,28 @@
+{
+  "coverage": {
+    "study": {
+      "domain": "education",
+      "stage": "childhood",
+      "count": 3
+    },
+    "friends": {
+      "domain": "relationships",
+      "stage": "childhood",
+      "count": 1
+    }
+  },
+  "assigned": {
+    "signup": "modal_availability",
+    "group": "group_scope"
+  },
+  "counts": {
+    "modal_availability": 1,
+    "group_scope": 1
+  },
+  "files": {
+    "signup": 28415,
+    "notice": 7612,
+    "practice_time": 7252,
+    "group": 25700
+  }
+}

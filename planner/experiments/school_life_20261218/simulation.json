@@ -1,0 +1,15 @@
+{
+  "runs": 48,
+  "seen": {
+    "club_signup": 48,
+    "club_notice": 26,
+    "classroom_practice": 48
+  },
+  "unseen": [],
+  "outcomes": {
+    "club_application=\"declined\"": 12,
+    "club_application=\"confirmed\"": 14
+  },
+  "failures": [],
+  "cancelled": []
+}

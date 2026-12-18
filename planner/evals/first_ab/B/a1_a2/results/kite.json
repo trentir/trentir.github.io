@@ -1,0 +1,110 @@
+{
+  "event_id": "event.pilot_a1_a2.kite",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      12
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [],
+  "requires": [],
+  "presentation": {
+    "context_ru": "Самодельный змей готов к запуску. До обеда можно успеть на общую фотографию, а после обеда площадка почти пустая.",
+    "prompt_en": "When should we fly it?"
+  },
+  "outcomes": [
+    {
+      "id": "photo_first",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Вы запускаете змея до обеда и успеваете присоединиться к общей фотографии.",
+      "effects": [],
+      "listener_en": "The others are ready for the photo. Let’s go!"
+    },
+    {
+      "id": "quiet_test",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "После обеда вы запускаете змея на почти пустой площадке.",
+      "effects": [],
+      "listener_en": "There’s room now. Let’s test it!"
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": []
+  },
+  "choices": [
+    {
+      "choice_id": "before_lunch",
+      "intent_ru": "Запустить змея до обеда, чтобы успеть на общую фотографию.",
+      "requires": [],
+      "outcome_ids": [
+        "photo_first"
+      ]
+    },
+    {
+      "choice_id": "after_lunch",
+      "intent_ru": "Запустить змея после обеда, когда площадка почти пустая.",
+      "requires": [],
+      "outcome_ids": [
+        "quiet_test"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "time_order",
+    "target": "time_order",
+    "exercise_type": "meaning_choice",
+    "objective_ru": "Выбрать, запускать змея до обеда или после него.",
+    "input_mode": "gap_fill",
+    "input": {
+      "template_en": "Let's fly the kite {gap} lunch.",
+      "options": [
+        {
+          "id": "before",
+          "text_en": "before"
+        },
+        {
+          "id": "after",
+          "text_en": "after"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Представь обед как отметку на линии времени. Выбери слово для нужной стороны этой отметки."
+      }
+    ],
+    "answers": [
+      {
+        "id": "a1",
+        "selection": [
+          "before"
+        ],
+        "resolution": "correct",
+        "choice_id": "before_lunch"
+      },
+      {
+        "id": "a2",
+        "selection": [
+          "after"
+        ],
+        "resolution": "correct",
+        "choice_id": "after_lunch"
+      }
+    ]
+  }
+}

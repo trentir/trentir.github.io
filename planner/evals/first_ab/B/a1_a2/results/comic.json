@@ -1,0 +1,148 @@
+{
+  "event_id": "event.pilot_a1_a2.comic",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      12
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [],
+  "requires": [],
+  "presentation": {
+    "context_ru": "До сдачи комикса осталось одно занятие; последний кадр пока пуст, а подпись под ним ты ещё не закончил. Если соавтор нарисует кадр сам, у тебя останется время на подпись; если вы будете рисовать вместе, вы выберете композицию вдвоём.",
+    "prompt_en": "What should I do with the last panel?"
+  },
+  "outcomes": [
+    {
+      "id": "delegate_panel",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Соавтор забирает лист и начинает набрасывать кадр; ты возвращаешься к подписи.",
+      "effects": [],
+      "listener_en": "I’ll start the sketch."
+    },
+    {
+      "id": "draw_together",
+      "weight": 1,
+      "requires": [],
+      "result_ru": "Соавтор придвигает лист, и вы вместе намечаете композицию кадра.",
+      "effects": [],
+      "listener_en": "Where should we start?"
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": []
+  },
+  "choices": [
+    {
+      "choice_id": "delegate",
+      "intent_ru": "Поручить соавтору нарисовать кадр самому.",
+      "requires": [],
+      "outcome_ids": [
+        "delegate_panel"
+      ]
+    },
+    {
+      "choice_id": "draw_together",
+      "intent_ru": "Предложить соавтору рисовать кадр вместе.",
+      "requires": [],
+      "outcome_ids": [
+        "draw_together"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "task_sharing",
+    "target": "task_sharing",
+    "exercise_type": "meaning_choice",
+    "objective_ru": "Выбрать, поручаешь ли ты кадр соавтору или предлагаешь рисовать его вместе.",
+    "input_mode": "sentence_slots",
+    "input": {
+      "template_en": "I want you to {action} the last panel, {polite}.",
+      "slots": [
+        {
+          "id": "action",
+          "options": [
+            {
+              "id": "draw",
+              "text_en": "draw"
+            },
+            {
+              "id": "help_me_draw",
+              "text_en": "help me draw"
+            }
+          ]
+        },
+        {
+          "id": "polite",
+          "options": [
+            {
+              "id": "please",
+              "text_en": "please"
+            },
+            {
+              "id": "if_you_can",
+              "text_en": "if you can"
+            }
+          ]
+        }
+      ]
+    },
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Сравни, кто будет рисовать один и в какой фразе ты тоже присоединяешься к рисунку."
+      }
+    ],
+    "answers": [
+      {
+        "id": "delegate_please",
+        "selection": [
+          "draw",
+          "please"
+        ],
+        "resolution": "correct",
+        "choice_id": "delegate"
+      },
+      {
+        "id": "delegate_if_you_can",
+        "selection": [
+          "draw",
+          "if_you_can"
+        ],
+        "resolution": "correct",
+        "choice_id": "delegate"
+      },
+      {
+        "id": "together_please",
+        "selection": [
+          "help_me_draw",
+          "please"
+        ],
+        "resolution": "correct",
+        "choice_id": "draw_together"
+      },
+      {
+        "id": "together_if_you_can",
+        "selection": [
+          "help_me_draw",
+          "if_you_can"
+        ],
+        "resolution": "correct",
+        "choice_id": "draw_together"
+      }
+    ]
+  }
+}

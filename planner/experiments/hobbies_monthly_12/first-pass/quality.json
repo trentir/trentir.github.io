@@ -1,0 +1,15 @@
+{
+  "warnings": [
+    "logic_offer: другие сцены не проверяют logic_progress=closed",
+    "logic_review: другие сцены не проверяют logic_progress=closed",
+    "logic_review: другие сцены не проверяют logic_progress=recognized",
+    "regular_meetings: другие сцены не проверяют study_buddy=friends",
+    "sketch_offer: другие сцены не проверяют sketch_progress=closed",
+    "sketch_review: другие сцены не проверяют sketch_progress=closed",
+    "sketch_review: другие сцены не проверяют sketch_progress=recognized",
+    "switch_tables: другие сцены не проверяют focus=drawing",
+    "switch_tables: другие сцены не проверяют focus=puzzles"
+  ],
+  "reviewed": false,
+  "issues": []
+}

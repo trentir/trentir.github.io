@@ -1,0 +1,181 @@
+{
+  "event_id": "event.hobbies_monthly_12.logic_offer",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "education"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      8,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "life",
+      "entity": "life_status",
+      "selector_ru": "Статус жизни героя"
+    },
+    {
+      "id": "school",
+      "entity": "education_record",
+      "selector_ru": "Запись героя об обучении в общеобразовательной школе"
+    },
+    {
+      "id": "progress",
+      "entity": "logic_progress",
+      "selector_ru": "Подготовка героя к школьному туру по логике"
+    },
+    {
+      "id": "mood",
+      "entity": "stat.wellbeing",
+      "selector_ru": "Удовлетворённость героя"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "life",
+      "value": "alive",
+      "op": "eq"
+    },
+    {
+      "binding": "school",
+      "value": true,
+      "op": "has_record"
+    },
+    {
+      "binding": "school",
+      "value": {
+        "type": "school_general",
+        "status": "enrolled"
+      },
+      "op": "eq"
+    },
+    {
+      "binding": "progress",
+      "value": "ready",
+      "op": "eq"
+    }
+  ],
+  "presentation": {
+    "context_ru": "После тренировки ты замечаешь лист записи на школьный тур по логике. Тур пройдёт в следующем месяце после уроков. Каждый решает задачи сам. Можно выделить на тур целый вечер или оставить его свободным. Учитель запишет тебя, если ты сможешь прийти.",
+    "prompt_en": "Can you come to the logic contest next month?"
+  },
+  "outcomes": [
+    {
+      "id": "reserved",
+      "result_ru": "Учитель вписал твоё имя в список. Место на туре в следующем месяце за тобой.",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "binding": "progress",
+          "value": "registered",
+          "op": "set_state"
+        },
+        {
+          "op": "schedule_event",
+          "event_id": "event.hobbies_monthly_12.logic_review"
+        }
+      ],
+      "listener_en": "Great! You're on the list."
+    },
+    {
+      "id": "passed",
+      "result_ru": "Учитель убрал лист записи. Вечер остаётся свободным, а знакомые приёмы решения пригодятся и в других задачах.",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "binding": "progress",
+          "value": "closed",
+          "op": "set_state"
+        }
+      ],
+      "listener_en": "That's OK. I'll leave your name off the list."
+    }
+  ],
+  "selection": {
+    "base_weight": 1,
+    "weight_modifiers": [
+      {
+        "requires": [
+          {
+            "binding": "mood",
+            "value": 65,
+            "op": "gte"
+          }
+        ],
+        "factor": 1.2
+      }
+    ]
+  },
+  "choices": [
+    {
+      "choice_id": "join",
+      "intent_ru": "Выделить вечер на тур и записаться",
+      "requires": [],
+      "outcome_ids": [
+        "reserved"
+      ]
+    },
+    {
+      "choice_id": "decline",
+      "intent_ru": "Отказаться и сохранить свободный вечер",
+      "requires": [],
+      "outcome_ids": [
+        "passed"
+      ]
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "modals",
+    "target": "modal_availability",
+    "exercise_type": "meaning_choice",
+    "input_mode": "ready_replies",
+    "objective_ru": "По словам can и can’t выбери ответ, который сообщит учителю, сможешь ли ты прийти на тур.",
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Can означает «могу». В сокращении can’t прячется отрицание not."
+      }
+    ],
+    "input": {
+      "options": [
+        {
+          "id": "available",
+          "text_en": "I can come next month."
+        },
+        {
+          "id": "unavailable",
+          "text_en": "I can't come next month."
+        }
+      ]
+    },
+    "answers": [
+      {
+        "id": "reply_available",
+        "selection": [
+          "available"
+        ],
+        "resolution": "correct",
+        "choice_id": "join"
+      },
+      {
+        "id": "reply_unavailable",
+        "selection": [
+          "unavailable"
+        ],
+        "resolution": "correct",
+        "choice_id": "decline"
+      }
+    ]
+  }
+}
