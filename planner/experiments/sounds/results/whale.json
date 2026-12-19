@@ -1,0 +1,74 @@
+{
+  "event_id": "event.sounds.whale",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "yard_route",
+      "selector_ru": "Звуки двора"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "first"
+    }
+  ],
+  "presentation": {
+    "context_ru": "У твоей записи на школьной карте уже семь комментариев. Шестеро уверены, что во дворе завёлся кит. Седьмой спрашивает, где купить билет."
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Показать, какие ворота так поют",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Оставить загадку",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "У ворот выстраивается очередь. Кто-то даже принёс масло, но его просят пока не смазывать петли."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Под записью появляется восьмой комментарий. Кто-то нарисовал кита, который спит между многоэтажками."
+    }
+  ],
+  "selection": {
+    "base_weight": 2,
+    "weight_modifiers": []
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "event_id": "event.sounds.river",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "player_initiated",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      21,
+      26
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [],
+  "requires": [],
+  "presentation": {
+    "context_ru": "Если отплыть до заката, увидишь под мостом старые номера на опорах. После заката расходятся шумные катера, и лодочник обещает показать место, где эхо возвращается трижды.",
+    "prompt_en": "When shall we go?"
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Увидеть мост при свете",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Послушать эхо в тишине",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Ты выходишь на лодке до заката и видишь пролёты над собой.",
+      "listener_en": "We’ll go while the bridge is still in the light."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Ты отправляешься после заката; под мостом слышно, как эхо возвращает слова.",
+      "listener_en": "We’ll go after sunset, when the noisy boats are gone."
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "time",
+    "target": "time_order",
+    "objective_ru": "before / after — порядок действий",
+    "exercise_type": "meaning_choice",
+    "input_mode": "gap_fill",
+    "input": {
+      "template_en": "Let’s go {gap} sunset.",
+      "options": [
+        {
+          "id": "word0",
+          "text_en": "before"
+        },
+        {
+          "id": "word1",
+          "text_en": "after"
+        }
+      ]
+    },
+    "answers": [
+      {
+        "id": "answer_0",
+        "choice_id": "pick_0",
+        "selection": [
+          "word0"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_1",
+        "choice_id": "pick_1",
+        "selection": [
+          "word1"
+        ],
+        "resolution": "correct"
+      }
+    ],
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Мысленно поставь два дела на линию времени. Где на ней окажется твоё действие относительно второго?"
+      }
+    ]
+  }
+}

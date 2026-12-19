@@ -338,9 +338,7 @@ def prompts(p, assigned, design=None):
     records = registry()
     task = read(GEN / "event-packet.md").split("```xml")[1].split("```")[0].strip()
     bank = json.loads(read(GAME / "09-learning-example-bank.json"))["examples"]
-    method = context.fragment("game-design/08-learning-examples.md","method")
     rules = context.fragment("game-design/06-events-contract.md","effects")
-    rules += "\nПроверяй факты до выбора. Обоснуй изменения. Для каждого варианта дай причину его выбрать."
     rules += "\n" + context.runtime()
     events = p["events"]
 
@@ -377,7 +375,9 @@ def prompts(p, assigned, design=None):
                        **{k:goal[k] for k in ("topic","contrast","exercise_type")})
             edu["context_language"], edu["hint_language"] = (
                 ("ru","ru") if p["level"] == "a1_a2" else ("ru, вопрос и ответ en","en"))
-            guidance = ("Скопируй level, topic, target, exercise_type, input_mode из education. "
+            method = context.fragment("game-design/08-learning-examples.md",edu["exercise_type"])
+            guidance = ("Соблюдай input_mode_rules. Реплику собеседника вынеси в prompt_en. "
+                        "Скопируй level, topic, target, exercise_type, input_mode из education. "
                         "contrast поясняет цель. Не добавляй его в learning. "
                         "Не меняй вероятности из-за ошибок формы. При clarify эффекты ждут ответа. "
                         "Для a1_a2 только text_ru, для b1_b2 только text_en в hints. Подсказки объясняют правило и оставляют часть работы ученику.")
@@ -385,12 +385,14 @@ def prompts(p, assigned, design=None):
             rows = context.fragment("game-design/07-language-variants.md","levels").splitlines()
             guidance += "\n" + "\n".join(row.split("|")[1].strip()+" — "+row.split("|")[column].strip()
                                 for row in rows if row.startswith("| ") and "Поверхность" not in row)
-            blocks.update(education=edu, rules=rules+"\n"+method+guidance, input_mode_rules=mode_rules(mode))
+            blocks.update(education=edu, rules=rules+"\n"+method+"\n"+guidance, input_mode_rules=mode_rules(mode))
             samples = examples(bank, edu, cell["domain"])
             if samples:
                 blocks["examples"] = "Только иллюстрации. Не копируй факты. anti_pattern — ошибка.\n"+dump(samples)
         else:
-            blocks["rules"] = rules+"\nБез learning. Все игровые тексты на русском."
+            instruction = ("Покажи произошедшее изменение без выбора." if e["interaction"] == "automatic"
+                           else "Дай понятные действия. Покажи важные условия до выбора и результат после.")
+            blocks["rules"] = rules+"\nБез learning. Все игровые тексты на русском. "+instruction
         blocks["output_format"] = output(event, entities, key in assigned)
         parts = [task]
         for tag, value in blocks.items():

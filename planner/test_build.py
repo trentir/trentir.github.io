@@ -34,6 +34,16 @@ class Pipeline(unittest.TestCase):
                     for tag in ("education", "input_mode_rules", "examples"):
                         self.assertNotIn(f"<{tag}>", outputs[key])
 
+    def test_only_selected_task(self):
+        prompts = dict(b.prompts(self.p, b.validate(self.p)))
+        self.assertIn("без выбора", prompts["notice"])
+        self.assertIn("понятные действия", prompts["practice_time"])
+        self.assertIn("минимум два намерения", prompts["signup"])
+        self.p["education"]["modal_availability"]["exercise_type"] = "form_practice"
+        prompt = dict(b.prompts(self.p, b.validate(self.p)))["signup"]
+        self.assertIn("Одного намерения достаточно", prompt)
+        self.assertNotIn("минимум два намерения", prompt)
+
     def test_bank(self):
         bank = json.loads(b.read(b.GAME / "09-learning-example-bank.json"))["examples"]
         ex = b.examples(bank, dict(level="a1_a2", target="singular_agreement",

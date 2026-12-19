@@ -1,0 +1,1011 @@
+{
+  "package": "sounds",
+  "size": 26,
+  "level": "a1_a2",
+  "coverage": {
+    "culture_childhood": {
+      "stage": "childhood",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_adolescence": {
+      "stage": "adolescence",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_early_adulthood": {
+      "stage": "early_adulthood",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_adulthood": {
+      "stage": "adulthood",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_later_life": {
+      "stage": "later_life",
+      "domain": "culture",
+      "count": 2
+    }
+  },
+  "education": {
+    "preference": {
+      "topic": "preferences",
+      "contrast": "I prefer — выразить предпочтение",
+      "exercise_type": "meaning_choice",
+      "modes": [
+        "ready_replies"
+      ],
+      "count": 5
+    },
+    "group_scope": {
+      "topic": "pronouns",
+      "contrast": "with — выбрать партнёра или группу",
+      "exercise_type": "meaning_choice",
+      "modes": [
+        "ready_replies"
+      ],
+      "count": 1
+    },
+    "question_order": {
+      "topic": "questions",
+      "contrast": "Собрать прямую просьбу с Can",
+      "exercise_type": "form_practice",
+      "modes": [
+        "chunk_builder"
+      ],
+      "count": 3
+    },
+    "modal_availability": {
+      "topic": "modals",
+      "contrast": "can / can’t — подтвердить или исключить участие",
+      "exercise_type": "meaning_choice",
+      "modes": [
+        "sentence_slots"
+      ],
+      "count": 3
+    },
+    "time_order": {
+      "topic": "time",
+      "contrast": "before / after — порядок действий",
+      "exercise_type": "meaning_choice",
+      "modes": [
+        "gap_fill"
+      ],
+      "count": 2
+    },
+    "frequency": {
+      "topic": "time",
+      "contrast": "Различить интервалы или разовое и регулярное занятие",
+      "exercise_type": "meaning_choice",
+      "modes": [
+        "gap_fill"
+      ],
+      "count": 2
+    },
+    "task_sharing": {
+      "topic": "requests",
+      "contrast": "Поручить дело или попросить помощи",
+      "exercise_type": "meaning_choice",
+      "modes": [
+        "sentence_slots"
+      ],
+      "count": 3
+    }
+  },
+  "extensions": {
+    "yard_route": {
+      "meaning": "Звуки двора",
+      "values": [
+        "open",
+        "first",
+        "second"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "first"
+        ],
+        [
+          "open",
+          "second"
+        ]
+      ]
+    },
+    "yard_offer": {
+      "meaning": "Ночная птица",
+      "values": [
+        "open",
+        "pending",
+        "declined",
+        "done",
+        "cancelled"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "pending"
+        ],
+        [
+          "open",
+          "declined"
+        ],
+        [
+          "pending",
+          "done"
+        ],
+        [
+          "pending",
+          "cancelled"
+        ]
+      ]
+    },
+    "band_route": {
+      "meaning": "Группа в гараже",
+      "values": [
+        "open",
+        "once",
+        "regular"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "once"
+        ],
+        [
+          "open",
+          "regular"
+        ]
+      ]
+    },
+    "band_offer": {
+      "meaning": "Кино без звука",
+      "values": [
+        "open",
+        "pending",
+        "declined",
+        "done",
+        "cancelled"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "pending"
+        ],
+        [
+          "open",
+          "declined"
+        ],
+        [
+          "pending",
+          "done"
+        ],
+        [
+          "pending",
+          "cancelled"
+        ]
+      ]
+    },
+    "museum_route": {
+      "meaning": "Два перрона",
+      "values": [
+        "open",
+        "first",
+        "second"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "first"
+        ],
+        [
+          "open",
+          "second"
+        ]
+      ]
+    },
+    "museum_offer": {
+      "meaning": "Письмо из будущего",
+      "values": [
+        "open",
+        "pending",
+        "declined",
+        "done",
+        "cancelled"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "pending"
+        ],
+        [
+          "open",
+          "declined"
+        ],
+        [
+          "pending",
+          "done"
+        ],
+        [
+          "pending",
+          "cancelled"
+        ]
+      ]
+    },
+    "hall_route": {
+      "meaning": "Тихий зал",
+      "values": [
+        "open",
+        "once",
+        "regular"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "once"
+        ],
+        [
+          "open",
+          "regular"
+        ]
+      ]
+    },
+    "hall_offer": {
+      "meaning": "Город на минуту",
+      "values": [
+        "open",
+        "pending",
+        "declined",
+        "done",
+        "cancelled"
+      ],
+      "initial": "open",
+      "pairs": [
+        [
+          "open",
+          "pending"
+        ],
+        [
+          "open",
+          "declined"
+        ],
+        [
+          "pending",
+          "done"
+        ],
+        [
+          "pending",
+          "cancelled"
+        ]
+      ]
+    }
+  },
+  "facts": {
+    "yard": "В школе собирают звуковую карту двора. На диктофоне осталось место для одной записи. Ворота скрипят как кит, у ребят во дворе свой футбольный клич. Выбор сохраняется.",
+    "whale": "Раньше записали скрип ворот для звуковой карты. Соседи приняли его за кита. Реши, раскрывать ли секрет записи.",
+    "chant": "Для карты двора записан футбольный клич. Капитан зовёт исполнить его на школьной игре вместе с ним вдвоём или с командой.",
+    "rain": "В открытой студии шумов мастер учит делать звук дождя из гороха и коробки. Попроси показать приём.",
+    "owl": "На школьном радио нужна запись совы. Можно самому изобразить её голос или пропустить пробу. При согласии запись сейчас уходит на монтаж, готовый выпуск будет через месяц.",
+    "hoot": "Месяц назад ты записал голос совы. Выпуск готов. В ответ на твою сову в записи вдруг слышно настоящее уханье. Выбери, когда послушать премьеру с редактором.",
+    "band": "Группа из соседнего гаража ищет гостя для записи песни. Можно принести один звук на пробу или стать постоянным участником субботних репетиций.",
+    "guest": "После одной гостевой репетиции группа просит выбрать подпись к твоей единственной строчке на обложке.",
+    "regular": "Герой регулярно репетирует в гараже. Принесли ключ и новый пульт. Нужно решить, кто проверит пульт перед записью.",
+    "loop": "На бесплатной встрече музыкантов ты слышишь ритм, повторяющийся без барабанщика. Попроси ведущую показать, как это записать.",
+    "screen": "Киноклуб ищет человека, который сыграет шум шагов на показе немой комедии через месяц. Для этого нужны твои старые ботинки. Согласие подтверждает участие, отказ оставляет вечер свободным.",
+    "shoes": "Подтверждено участие в озвучке шагов. Через месяц на показе комедии на сцене твои ботинки и пара огромных ласт. Выбери звук для походки сыщика.",
+    "station": "Музей транспорта просит выбрать звук для входа в имитацию ночного поезда. Есть запись объявления и запись колёс. Можно включить только одну.",
+    "names": "Для входа в вагон музея выбрано объявление. Диктор предлагает тебе придумать название последней станции вымышленного маршрута.",
+    "beat": "Для музейного вагона выбрана запись колёс. Она сбивается на стыке. Звукорежиссёр может починить запись один или научить тебя в процессе.",
+    "river": "На открытой прогулке у моста лодочник готов провести тебя туда, где эхо повторяет слова. До заката видны пролёты, после него уходят шумные катера.",
+    "letter": "Городская библиотека принимает аудиописьма самому себе. Можно записать и отправить своё на месяц вперёд или уйти с пустой кассетой.",
+    "answer": "Библиотекарь вернул твоё аудиописьмо через месяц. Рядом есть кабина для прослушивания. Предложи включить его сейчас или забрать домой.",
+    "hall": "В старом зале предлагают провести встречу для новичков. Разово в эту субботу или каждую субботу. Есть желание и время, но регулярный формат займёт выходные.",
+    "once": "Герой согласился только на разовую встречу в старом зале. Участница просит оставить группе один простой способ показать ритм без инструментов.",
+    "course": "Ты ведёшь регулярные встречи в старом зале. Участники впервые хотят выступить. Выбери, кому составить программу.",
+    "tape": "В мастерской реставрации можно освоить починку старых кассет. Мастер дал карандаш и учебную кассету с вытянутой лентой.",
+    "tower": "Редакция городского радио приглашает тебя выбрать минуту звука для ночного эфира через месяц. При согласии участие подтверждено, при отказе эфир ведёт редактор.",
+    "quiet": "Ты согласился на ночной эфир. Месяц спустя у микрофона нужно выбрать между записью первого утреннего трамвая и минутой тишины в городе после снегопада.",
+    "reunion": "В детстве герой записал скрип ворот для карты двора.",
+    "chorus": "В детстве герой записал клич дворовой команды."
+  },
+  "opportunities": {
+    "yard": {
+      "cell": "culture_childhood",
+      "age": [
+        9,
+        9
+      ],
+      "goal": "В школе собирают звуковую карту двора. На диктофоне осталось место для одной записи. Ворота скрипят как кит, у ребят во дворе свой футбольный клич. Выбор сохраняется.",
+      "entities": [
+        "yard_route"
+      ],
+      "facts": [
+        "yard"
+      ]
+    },
+    "whale": {
+      "cell": "culture_childhood",
+      "age": [
+        9,
+        11
+      ],
+      "goal": "Раньше записали скрип ворот для звуковой карты. Соседи приняли его за кита. Реши, раскрывать ли секрет записи.",
+      "entities": [
+        "yard_route"
+      ],
+      "facts": [
+        "whale"
+      ]
+    },
+    "chant": {
+      "cell": "culture_childhood",
+      "age": [
+        9,
+        11
+      ],
+      "goal": "Для карты двора записан футбольный клич. Капитан зовёт исполнить его на школьной игре вместе с ним вдвоём или с командой.",
+      "entities": [
+        "yard_route"
+      ],
+      "facts": [
+        "chant"
+      ]
+    },
+    "rain": {
+      "cell": "culture_childhood",
+      "age": [
+        9,
+        11
+      ],
+      "goal": "В открытой студии шумов мастер учит делать звук дождя из гороха и коробки. Попроси показать приём.",
+      "entities": [
+        "stat.knowledge"
+      ],
+      "facts": [
+        "rain"
+      ]
+    },
+    "owl": {
+      "cell": "culture_childhood",
+      "age": [
+        11,
+        11
+      ],
+      "goal": "На школьном радио нужна запись совы. Можно самому изобразить её голос или пропустить пробу. При согласии запись сейчас уходит на монтаж, готовый выпуск будет через месяц.",
+      "entities": [
+        "yard_offer"
+      ],
+      "facts": [
+        "owl"
+      ]
+    },
+    "hoot": {
+      "cell": "culture_childhood",
+      "age": [
+        11,
+        12
+      ],
+      "goal": "Месяц назад ты записал голос совы. Выпуск готов. В ответ на твою сову в записи вдруг слышно настоящее уханье. Выбери, когда послушать премьеру с редактором.",
+      "entities": [
+        "yard_offer"
+      ],
+      "facts": [
+        "hoot"
+      ]
+    },
+    "band": {
+      "cell": "culture_adolescence",
+      "age": [
+        14,
+        14
+      ],
+      "goal": "Группа из соседнего гаража ищет гостя для записи песни. Можно принести один звук на пробу или стать постоянным участником субботних репетиций.",
+      "entities": [
+        "band_route"
+      ],
+      "facts": [
+        "band"
+      ]
+    },
+    "guest": {
+      "cell": "culture_adolescence",
+      "age": [
+        14,
+        16
+      ],
+      "goal": "После одной гостевой репетиции группа просит выбрать подпись к твоей единственной строчке на обложке.",
+      "entities": [
+        "band_route"
+      ],
+      "facts": [
+        "guest"
+      ]
+    },
+    "regular": {
+      "cell": "culture_adolescence",
+      "age": [
+        14,
+        16
+      ],
+      "goal": "Герой регулярно репетирует в гараже. Принесли ключ и новый пульт. Нужно решить, кто проверит пульт перед записью.",
+      "entities": [
+        "band_route"
+      ],
+      "facts": [
+        "regular"
+      ]
+    },
+    "loop": {
+      "cell": "culture_adolescence",
+      "age": [
+        14,
+        16
+      ],
+      "goal": "На бесплатной встрече музыкантов ты слышишь ритм, повторяющийся без барабанщика. Попроси ведущую показать, как это записать.",
+      "entities": [
+        "stat.knowledge"
+      ],
+      "facts": [
+        "loop"
+      ]
+    },
+    "screen": {
+      "cell": "culture_adolescence",
+      "age": [
+        16,
+        16
+      ],
+      "goal": "Киноклуб ищет человека, который сыграет шум шагов на показе немой комедии через месяц. Для этого нужны твои старые ботинки. Согласие подтверждает участие, отказ оставляет вечер свободным.",
+      "entities": [
+        "band_offer"
+      ],
+      "facts": [
+        "screen"
+      ]
+    },
+    "shoes": {
+      "cell": "culture_adolescence",
+      "age": [
+        16,
+        17
+      ],
+      "goal": "Подтверждено участие в озвучке шагов. Через месяц на показе комедии на сцене твои ботинки и пара огромных ласт. Выбери звук для походки сыщика.",
+      "entities": [
+        "band_offer"
+      ],
+      "facts": [
+        "shoes"
+      ]
+    },
+    "station": {
+      "cell": "culture_early_adulthood",
+      "age": [
+        21,
+        21
+      ],
+      "goal": "Музей транспорта просит выбрать звук для входа в имитацию ночного поезда. Есть запись объявления и запись колёс. Можно включить только одну.",
+      "entities": [
+        "museum_route"
+      ],
+      "facts": [
+        "station"
+      ]
+    },
+    "names": {
+      "cell": "culture_early_adulthood",
+      "age": [
+        21,
+        26
+      ],
+      "goal": "Для входа в вагон музея выбрано объявление. Диктор предлагает тебе придумать название последней станции вымышленного маршрута.",
+      "entities": [
+        "museum_route"
+      ],
+      "facts": [
+        "names"
+      ]
+    },
+    "beat": {
+      "cell": "culture_early_adulthood",
+      "age": [
+        21,
+        26
+      ],
+      "goal": "Для музейного вагона выбрана запись колёс. Она сбивается на стыке. Звукорежиссёр может починить запись один или научить тебя в процессе.",
+      "entities": [
+        "museum_route"
+      ],
+      "facts": [
+        "beat"
+      ]
+    },
+    "river": {
+      "cell": "culture_early_adulthood",
+      "age": [
+        21,
+        26
+      ],
+      "goal": "На открытой прогулке у моста лодочник готов провести тебя туда, где эхо повторяет слова. До заката видны пролёты, после него уходят шумные катера.",
+      "entities": [
+        "load_band"
+      ],
+      "facts": [
+        "river"
+      ]
+    },
+    "letter": {
+      "cell": "culture_early_adulthood",
+      "age": [
+        26,
+        26
+      ],
+      "goal": "Городская библиотека принимает аудиописьма самому себе. Можно записать и отправить своё на месяц вперёд или уйти с пустой кассетой.",
+      "entities": [
+        "museum_offer"
+      ],
+      "facts": [
+        "letter"
+      ]
+    },
+    "answer": {
+      "cell": "culture_early_adulthood",
+      "age": [
+        26,
+        27
+      ],
+      "goal": "Библиотекарь вернул твоё аудиописьмо через месяц. Рядом есть кабина для прослушивания. Предложи включить его сейчас или забрать домой.",
+      "entities": [
+        "museum_offer"
+      ],
+      "facts": [
+        "answer"
+      ]
+    },
+    "hall": {
+      "cell": "culture_adulthood",
+      "age": [
+        48,
+        48
+      ],
+      "goal": "В старом зале предлагают провести встречу для новичков. Разово в эту субботу или каждую субботу. Есть желание и время, но регулярный формат займёт выходные.",
+      "entities": [
+        "hall_route"
+      ],
+      "facts": [
+        "hall"
+      ]
+    },
+    "once": {
+      "cell": "culture_adulthood",
+      "age": [
+        48,
+        56
+      ],
+      "goal": "Герой согласился только на разовую встречу в старом зале. Участница просит оставить группе один простой способ показать ритм без инструментов.",
+      "entities": [
+        "hall_route"
+      ],
+      "facts": [
+        "once"
+      ]
+    },
+    "course": {
+      "cell": "culture_adulthood",
+      "age": [
+        48,
+        56
+      ],
+      "goal": "Ты ведёшь регулярные встречи в старом зале. Участники впервые хотят выступить. Выбери, кому составить программу.",
+      "entities": [
+        "hall_route"
+      ],
+      "facts": [
+        "course"
+      ]
+    },
+    "tape": {
+      "cell": "culture_adulthood",
+      "age": [
+        48,
+        56
+      ],
+      "goal": "В мастерской реставрации можно освоить починку старых кассет. Мастер дал карандаш и учебную кассету с вытянутой лентой.",
+      "entities": [
+        "stat.knowledge"
+      ],
+      "facts": [
+        "tape"
+      ]
+    },
+    "tower": {
+      "cell": "culture_adulthood",
+      "age": [
+        56,
+        56
+      ],
+      "goal": "Редакция городского радио приглашает тебя выбрать минуту звука для ночного эфира через месяц. При согласии участие подтверждено, при отказе эфир ведёт редактор.",
+      "entities": [
+        "hall_offer"
+      ],
+      "facts": [
+        "tower"
+      ]
+    },
+    "quiet": {
+      "cell": "culture_adulthood",
+      "age": [
+        56,
+        57
+      ],
+      "goal": "Ты согласился на ночной эфир. Месяц спустя у микрофона нужно выбрать между записью первого утреннего трамвая и минутой тишины в городе после снегопада.",
+      "entities": [
+        "hall_offer"
+      ],
+      "facts": [
+        "quiet"
+      ]
+    },
+    "reunion": {
+      "cell": "culture_later_life",
+      "age": [
+        67,
+        72
+      ],
+      "goal": "В детстве герой записал скрип ворот для карты двора.",
+      "entities": [
+        "yard_route"
+      ],
+      "facts": [
+        "reunion"
+      ]
+    },
+    "chorus": {
+      "cell": "culture_later_life",
+      "age": [
+        67,
+        72
+      ],
+      "goal": "В детстве герой записал клич дворовой команды.",
+      "entities": [
+        "yard_route"
+      ],
+      "facts": [
+        "chorus"
+      ]
+    }
+  },
+  "events": {
+    "yard": {
+      "opportunity": "yard",
+      "purpose": "Звуки двора",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "major",
+      "fits": {
+        "preference": "ready_replies"
+      }
+    },
+    "whale": {
+      "opportunity": "whale",
+      "purpose": "Кит у подъезда",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {}
+    },
+    "chant": {
+      "opportunity": "chant",
+      "purpose": "Голос трибуны",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {
+        "group_scope": "ready_replies"
+      }
+    },
+    "rain": {
+      "opportunity": "rain",
+      "purpose": "Дождь в коробке",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "minor",
+      "fits": {
+        "question_order": "chunk_builder"
+      }
+    },
+    "owl": {
+      "opportunity": "owl",
+      "purpose": "Ночная птица",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {
+        "modal_availability": "sentence_slots"
+      }
+    },
+    "hoot": {
+      "opportunity": "hoot",
+      "purpose": "Второй голос",
+      "origin": "scheduled",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": "owl",
+      "significance": "normal",
+      "fits": {
+        "time_order": "gap_fill"
+      }
+    },
+    "band": {
+      "opportunity": "band",
+      "purpose": "Группа в гараже",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "major",
+      "fits": {
+        "frequency": "gap_fill"
+      }
+    },
+    "guest": {
+      "opportunity": "guest",
+      "purpose": "Одна строчка",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {}
+    },
+    "regular": {
+      "opportunity": "regular",
+      "purpose": "Ключ от гаража",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {
+        "task_sharing": "sentence_slots"
+      }
+    },
+    "loop": {
+      "opportunity": "loop",
+      "purpose": "Бесконечный такт",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "minor",
+      "fits": {
+        "question_order": "chunk_builder"
+      }
+    },
+    "screen": {
+      "opportunity": "screen",
+      "purpose": "Кино без звука",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {
+        "modal_availability": "sentence_slots"
+      }
+    },
+    "shoes": {
+      "opportunity": "shoes",
+      "purpose": "Две левые ноги",
+      "origin": "scheduled",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": "screen",
+      "significance": "normal",
+      "fits": {
+        "preference": "ready_replies"
+      }
+    },
+    "station": {
+      "opportunity": "station",
+      "purpose": "Два перрона",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "major",
+      "fits": {
+        "preference": "ready_replies"
+      }
+    },
+    "names": {
+      "opportunity": "names",
+      "purpose": "Конечная станция",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {}
+    },
+    "beat": {
+      "opportunity": "beat",
+      "purpose": "Стук колёс",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {
+        "task_sharing": "sentence_slots"
+      }
+    },
+    "river": {
+      "opportunity": "river",
+      "purpose": "Под мостом",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "minor",
+      "fits": {
+        "time_order": "gap_fill"
+      }
+    },
+    "letter": {
+      "opportunity": "letter",
+      "purpose": "Письмо из будущего",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {}
+    },
+    "answer": {
+      "opportunity": "answer",
+      "purpose": "Собственный почерк",
+      "origin": "scheduled",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": "letter",
+      "significance": "normal",
+      "fits": {
+        "preference": "ready_replies"
+      }
+    },
+    "hall": {
+      "opportunity": "hall",
+      "purpose": "Тихий зал",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "major",
+      "fits": {
+        "frequency": "gap_fill"
+      }
+    },
+    "once": {
+      "opportunity": "once",
+      "purpose": "Урок на ладони",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {}
+    },
+    "course": {
+      "opportunity": "course",
+      "purpose": "Первый ряд",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {
+        "task_sharing": "sentence_slots"
+      }
+    },
+    "tape": {
+      "opportunity": "tape",
+      "purpose": "Карандаш и плёнка",
+      "origin": "player_initiated",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "minor",
+      "fits": {
+        "question_order": "chunk_builder"
+      }
+    },
+    "tower": {
+      "opportunity": "tower",
+      "purpose": "Город на минуту",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "normal",
+      "fits": {
+        "modal_availability": "sentence_slots"
+      }
+    },
+    "quiet": {
+      "opportunity": "quiet",
+      "purpose": "Минута тишины",
+      "origin": "scheduled",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": "tower",
+      "significance": "normal",
+      "fits": {
+        "preference": "ready_replies"
+      }
+    },
+    "reunion": {
+      "opportunity": "reunion",
+      "purpose": "Скрип на старой плёнке",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "major",
+      "fits": {}
+    },
+    "chorus": {
+      "opportunity": "chorus",
+      "purpose": "Двенадцатый игрок",
+      "origin": "ambient",
+      "interaction": "choice",
+      "repeat": "once_per_life",
+      "subject": null,
+      "after": null,
+      "significance": "major",
+      "fits": {}
+    }
+  }
+}

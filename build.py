@@ -8,52 +8,60 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "src/life"
 
 
-def packages():
-    """Discover complete packages and retain diagnostics for rejected runs."""
+def packages(paths=("experiments/sounds",)):
+    """Only explicitly listed packages belong in the offline game."""
     catalog = []
-    for group in ("examples", "experiments", "runs"):
-        for folder in sorted((ROOT / "planner" / group).glob("*")):
-            if not (folder / "plan.json").is_file():
-                continue
-            entry = {"id": group + "/" + folder.name, "name": folder.name, "available": False}
-            try:
-                plan = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
-                entry.update(package=plan["package"], level=plan["level"], count=len(plan["events"]))
-                manifest = folder / "manifest.json"
-                if manifest.exists():
-                    metadata = json.loads(manifest.read_text(encoding="utf-8"))
-                    if metadata.get("review") and metadata.get("status") != "complete":
-                        raise ValueError("Пакет ожидает содержательной проверки")
-                events_dir = folder / "results" if group != "examples" else folder
-                if (folder / "title.txt").exists():
-                    entry["title"] = (folder/"title.txt").read_text(encoding="utf-8").strip()
-                keys = list(plan["events"])
-                if not all(re.fullmatch(r"[a-z][a-z0-9_]*", k) for k in keys):
-                    raise ValueError("Недопустимые ID событий")
-                files = [events_dir / (k + ".json") for k in keys]
-                result = subprocess.run(["node", str(ROOT / "scripts/check-events.cjs"), "--json",
-                    "--run", str(folder), "--", *map(str, files)], capture_output=True, text=True, timeout=30)
-                if result.returncode not in (0, 1):
-                    raise ValueError(result.stderr.strip() or "Ошибка валидатора")
-                report = json.loads(result.stdout)
-                if not report["ok"]:
-                    entry["reason"] = f"Проверка: {report['passed']}/{report['total']} событий"
-                    if report["package"]["errors"]:
-                        entry["reason"] += "; ошибки пакета"
-                else:
-                    data = []
-                    for key, path in zip(keys, files):
-                        raw = path.read_text(encoding="utf-8").strip()
-                        if raw.startswith("```"):
-                            raw = raw.split("\n", 1)[1].removesuffix("```")
-                        event = json.loads(raw)
-                        if event["event_id"] != f"event.{plan['package']}.{key}":
-                            raise ValueError("ID события не соответствует имени файла")
-                        data.append(event)
-                    entry.update(available=True, plan=plan, events=data)
-            except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
-                entry["reason"] = str(exc)
-            catalog.append(entry)
+    for relative in paths:
+        group, name = relative.split("/")
+        folder = ROOT / "planner" / group / name
+        entry = {"id": group + "/" + folder.name, "name": folder.name, "available": False}
+        try:
+            plan = json.loads((folder / "plan.json").read_text(encoding="utf-8"))
+            entry.update(package=plan["package"], level=plan["level"], count=len(plan["events"]))
+            manifest = folder / "manifest.json"
+            if manifest.exists():
+                metadata = json.loads(manifest.read_text(encoding="utf-8"))
+                if metadata.get("review") and metadata.get("status") != "complete":
+                    raise ValueError("Пакет ожидает содержательной проверки")
+            events_dir = folder / "results" if group != "examples" else folder
+            if (folder / "title.txt").exists():
+                entry["title"] = (folder/"title.txt").read_text(encoding="utf-8").strip()
+            speakers = folder / "speakers.json"
+            if speakers.exists():
+                labels = json.loads(speakers.read_text(encoding="utf-8"))
+                if not isinstance(labels, dict) or any(
+                    key not in plan["events"] or not isinstance(label, str) or not label.strip()
+                    for key, label in labels.items()
+                ):
+                    raise ValueError("Проверь подписи персонажей")
+                entry["speakers"] = labels
+            keys = list(plan["events"])
+            if not all(re.fullmatch(r"[a-z][a-z0-9_]*", k) for k in keys):
+                raise ValueError("Недопустимые ID событий")
+            files = [events_dir / (k + ".json") for k in keys]
+            result = subprocess.run(["node", str(ROOT / "scripts/check-events.cjs"), "--json",
+                "--run", str(folder), "--", *map(str, files)], capture_output=True, text=True, timeout=30)
+            if result.returncode not in (0, 1):
+                raise ValueError(result.stderr.strip() or "Ошибка валидатора")
+            report = json.loads(result.stdout)
+            if not report["ok"]:
+                entry["reason"] = f"Проверка: {report['passed']}/{report['total']} событий"
+                if report["package"]["errors"]:
+                    entry["reason"] += "; ошибки пакета"
+            else:
+                data = []
+                for key, path in zip(keys, files):
+                    raw = path.read_text(encoding="utf-8").strip()
+                    if raw.startswith("```"):
+                        raw = raw.split("\n", 1)[1].removesuffix("```")
+                    event = json.loads(raw)
+                    if event["event_id"] != f"event.{plan['package']}.{key}":
+                        raise ValueError("ID события не соответствует имени файла")
+                    data.append(event)
+                entry.update(available=True, plan=plan, events=data)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+            entry["reason"] = str(exc)
+        catalog.append(entry)
     return catalog
 
 

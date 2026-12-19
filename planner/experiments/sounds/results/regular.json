@@ -1,0 +1,164 @@
+{
+  "event_id": "event.sounds.regular",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      14,
+      16
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "band_route",
+      "selector_ru": "Группа в гараже"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "regular"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Теперь у тебя свой ключ от гаража. Перед субботней репетицией нужно проверить новый пульт. Можно послушать звук со двора или разобраться в кнопках вместе с напарником.",
+    "prompt_en": "How can I help with the mixer?"
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Проверить пульт за тебя",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Проверить пульт вместе",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Участник подключает кабель и проверяет каналы пульта.",
+      "listener_en": "Sure. I’ll check each channel while you listen."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Вы подключаете кабель и вместе проверяете уровни на пульте.",
+      "listener_en": "Sure. Let’s check the channels together."
+    }
+  ],
+  "selection": {
+    "base_weight": 2,
+    "weight_modifiers": []
+  },
+  "learning": {
+    "level": "a1_a2",
+    "topic": "requests",
+    "target": "task_sharing",
+    "objective_ru": "Поручить дело или попросить помощи",
+    "exercise_type": "meaning_choice",
+    "input_mode": "sentence_slots",
+    "input": {
+      "template_en": "Can {who} {action}",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "part0",
+              "text_en": "you"
+            },
+            {
+              "id": "part1",
+              "text_en": "you help me"
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "options": [
+            {
+              "id": "verb0",
+              "text_en": "tests the mixer?"
+            },
+            {
+              "id": "verb1",
+              "text_en": "test the mixer?"
+            }
+          ]
+        }
+      ]
+    },
+    "answers": [
+      {
+        "id": "answer_0",
+        "choice_id": "pick_0",
+        "selection": [
+          "part0",
+          "verb1"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_1",
+        "choice_id": "pick_0",
+        "selection": [
+          "part0",
+          "verb0"
+        ],
+        "resolution": "form_error",
+        "correction_en": "Can you test the mixer?",
+        "explanation_ru": "После Can you и Can you help me ставим начальную форму глагола без окончания третьего лица."
+      },
+      {
+        "id": "answer_2",
+        "choice_id": "pick_1",
+        "selection": [
+          "part1",
+          "verb1"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_3",
+        "choice_id": "pick_1",
+        "selection": [
+          "part1",
+          "verb0"
+        ],
+        "resolution": "form_error",
+        "correction_en": "Can you help me test the mixer?",
+        "explanation_ru": "После Can you и Can you help me ставим начальную форму глагола без окончания третьего лица."
+      }
+    ],
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "В каком ответе ты тоже участвуешь в работе?"
+      }
+    ]
+  }
+}

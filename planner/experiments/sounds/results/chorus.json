@@ -1,0 +1,74 @@
+{
+  "event_id": "event.sounds.chorus",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      67,
+      72
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "yard_route",
+      "selector_ru": "Звуки двора"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "second"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Школьный музей открыл звуковую карту двора. Из колонки несётся клич, который ты когда-то записал у футбольной площадки. Сегодняшняя команда просит копию для выхода на поле. В конце записи отчётливо слышно, как один из ребят сбивается и смеётся."
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Оставить запись в музее, а ребятам предложить придумать свой клич",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Передать команде запись вместе со смехом",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "К концу экскурсии у музейной колонки уже толпится вся команда. Ребята пробуют разные концовки, пока сторож не просит повторить самую короткую."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "На стадионе старые голоса на секунду остаются одни. Потом трибуна подхватывает клич, а на месте заминки хлопает в ладоши."
+    }
+  ],
+  "selection": {
+    "base_weight": 3,
+    "weight_modifiers": []
+  }
+}

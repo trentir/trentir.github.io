@@ -91,14 +91,18 @@ function removePackageChunk(i){s.packageSelection.splice(i,1);s.packageMessage='
 function packageSubmit(){
   packageAnswer(s.packageSelection);render();
 }
+function dialogue(label,line,player=false){
+  return '<div class="reply dialogue'+(player?' player':'')+'"><small>'+esc(label)+'</small>'+esc(line)+'</div>';
+}
 function packageScene(entry){
   const e=entry.event,l=e.learning;
   let html='<small>'+s.age+' лет · '+esc(s.city)+' · '+esc(entry.pack.package)+'</small><h2>'+esc(packageTitle(entry))+'</h2><p>'+esc(e.presentation.context_ru)+'</p>';
-  if(e.presentation.prompt_en)html+='<div class="reply">'+esc(e.presentation.prompt_en)+'</div>';
+  const speaker=entry.pack.speakers?.[e.event_id.split('.').at(-1)]||'Собеседник';
+  if(e.presentation.prompt_en)html+=dialogue(speaker,e.presentation.prompt_en);
   if(s.phase==='result'){
     const f=s.feedback;
-    if(f.text)html+='<div class="reply">'+esc(f.text)+'</div>';
-    if(f.listener)html+='<p>'+esc(f.listener)+'</p>';
+    if(f.text)html+=dialogue(l?'Ты':'Твой выбор',f.text,true);
+    if(f.listener)html+=dialogue(speaker,f.listener);
     html+='<p>'+esc(f.result)+'</p><p class="muted">'+esc(f.changes)+'</p>';
     if(f.correct)html+='<div class="tip"><b>'+esc(f.correct)+'</b><p>'+esc(f.explanation)+'</p></div>';
     return html+button('Дальше →',"s.packageCurrent=null;s.phase='flow';render()",'gold');
@@ -125,7 +129,11 @@ function packageScene(entry){
   if(s.packageMessage)html+='<div class="tip">'+esc(s.packageMessage)+'</div>';
   return html;
 }
-function togglePackageHint(i){s.packageHint=s.packageHint.includes(i)?s.packageHint.filter(x=>x!==i):[...s.packageHint,i];render()}
+function togglePackageHint(i){
+  s.packageUsedHint=true;
+  s.packageHint=s.packageHint.includes(i)?s.packageHint.filter(x=>x!==i):[...s.packageHint,i];
+  render();
+}
 function scene(){
   const e=byId[s.current];
   if(s.phase==='end')return '<h2>Твоя история</h2><p>Событий за жизнь — '+s.seen.length+'. Диалогов — '+s.study.length+'. Исправлений — '+s.study.filter(x=>x.correct).length+'.</p>'+button('Новая жизнь','reset()','gold');

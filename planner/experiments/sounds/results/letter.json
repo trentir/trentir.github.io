@@ -1,0 +1,90 @@
+{
+  "event_id": "event.sounds.letter",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      26,
+      26
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "museum_offer",
+      "selector_ru": "Письмо из будущего"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "open"
+    }
+  ],
+  "presentation": {
+    "context_ru": "В библиотеке дают попробовать старый магнитофон. Можно отправить себе голосовое письмо на месяц вперёд или забрать последнюю чистую кассету для собственных записей."
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Отправить письмо себе",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Забрать кассету",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "pending"
+        },
+        {
+          "op": "schedule_event",
+          "event_id": "event.sounds.answer"
+        }
+      ],
+      "result_ru": "Ты нажимаешь красную кнопку и задаёшь себе один вопрос. Библиотекарь запечатывает кассету в конверт на месяц."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "declined"
+        }
+      ],
+      "result_ru": "Кассета уходит с тобой в кармане. На наклейке для названия пока пусто."
+    }
+  ],
+  "selection": {
+    "base_weight": 2,
+    "weight_modifiers": []
+  }
+}

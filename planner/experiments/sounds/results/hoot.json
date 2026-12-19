@@ -1,0 +1,135 @@
+{
+  "event_id": "event.sounds.hoot",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "scheduled",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      11,
+      12
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "yard_offer",
+      "selector_ru": "Ночная птица"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "pending"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Радиосказка готова. Редактор клянётся, что в ответ на твой голос за окном ухнула настоящая сова. До обеда можно послушать вдвоём в студии, после — вместе со всем классом.",
+    "prompt_en": "When should we listen to the premiere?"
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Послушать в студии",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Послушать с классом",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "done"
+        }
+      ],
+      "result_ru": "В наушниках между двумя голосами слышно даже то, как скрипнула открытая форточка.",
+      "listener_en": "Here, put these on."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "done"
+        }
+      ],
+      "result_ru": "После первого уханья все смотрят на тебя. После второго — в окно.",
+      "listener_en": "I’ll bring the speakers."
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "time",
+    "target": "time_order",
+    "objective_ru": "before / after — порядок действий",
+    "exercise_type": "meaning_choice",
+    "input_mode": "gap_fill",
+    "input": {
+      "template_en": "Let’s listen {gap} lunch.",
+      "options": [
+        {
+          "id": "word0",
+          "text_en": "before"
+        },
+        {
+          "id": "word1",
+          "text_en": "after"
+        }
+      ]
+    },
+    "answers": [
+      {
+        "id": "answer_0",
+        "choice_id": "pick_0",
+        "selection": [
+          "word0"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_1",
+        "choice_id": "pick_1",
+        "selection": [
+          "word1"
+        ],
+        "resolution": "correct"
+      }
+    ],
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Мысленно поставь два дела на линию времени. Где на ней окажется твоё действие относительно второго?"
+      }
+    ]
+  },
+  "on_cancel": {
+    "binding": "progress",
+    "from": "pending",
+    "to": "cancelled"
+  }
+}

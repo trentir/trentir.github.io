@@ -1,0 +1,50 @@
+{
+  "assigned": {
+    "yard": "preference",
+    "chant": "group_scope",
+    "rain": "question_order",
+    "owl": "modal_availability",
+    "hoot": "time_order",
+    "band": "frequency",
+    "regular": "task_sharing",
+    "loop": "question_order",
+    "screen": "modal_availability",
+    "shoes": "preference",
+    "station": "preference",
+    "beat": "task_sharing",
+    "river": "time_order",
+    "answer": "preference",
+    "hall": "frequency",
+    "course": "task_sharing",
+    "tape": "question_order",
+    "tower": "modal_availability",
+    "quiet": "preference"
+  },
+  "coverage": {
+    "culture_childhood": {
+      "stage": "childhood",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_adolescence": {
+      "stage": "adolescence",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_early_adulthood": {
+      "stage": "early_adulthood",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_adulthood": {
+      "stage": "adulthood",
+      "domain": "culture",
+      "count": 6
+    },
+    "culture_later_life": {
+      "stage": "later_life",
+      "domain": "culture",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "event_id": "event.sounds.owl",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      11,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "yard_offer",
+      "selector_ru": "Ночная птица"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "open"
+    }
+  ],
+  "presentation": {
+    "context_ru": "В школьной радиосказке осталась одна немая роль — сова. Можно попробовать ухнуть в микрофон или уступить пробу следующему. Запись услышит вся школа через месяц.",
+    "prompt_en": "Can you make an owl sound for the recording?"
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Записать сову",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Пропустить пробу",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "pending"
+        },
+        {
+          "op": "schedule_event",
+          "event_id": "event.sounds.hoot"
+        }
+      ],
+      "result_ru": "Ты складываешь ладони рупором. Ведущая дважды прокручивает твоё уханье и отправляет запись на монтаж.",
+      "listener_en": "Let’s send that to the editor!"
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "declined"
+        }
+      ],
+      "result_ru": "Ты устраиваешься у пульта. Следующий кандидат приносит с собой свисток.",
+      "listener_en": "No problem. Want to listen?"
+    }
+  ],
+  "selection": {
+    "base_weight": 2,
+    "weight_modifiers": []
+  },
+  "learning": {
+    "level": "a1_a2",
+    "topic": "modals",
+    "target": "modal_availability",
+    "objective_ru": "can / can’t — подтвердить или исключить участие",
+    "exercise_type": "meaning_choice",
+    "input_mode": "sentence_slots",
+    "input": {
+      "template_en": "I {who} {action}",
+      "slots": [
+        {
+          "id": "who",
+          "options": [
+            {
+              "id": "part0",
+              "text_en": "can"
+            },
+            {
+              "id": "part1",
+              "text_en": "can’t"
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "options": [
+            {
+              "id": "verb0",
+              "text_en": "to do it."
+            },
+            {
+              "id": "verb1",
+              "text_en": "do it."
+            }
+          ]
+        }
+      ]
+    },
+    "answers": [
+      {
+        "id": "answer_0",
+        "choice_id": "pick_0",
+        "selection": [
+          "part0",
+          "verb1"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_1",
+        "choice_id": "pick_0",
+        "selection": [
+          "part0",
+          "verb0"
+        ],
+        "resolution": "form_error",
+        "correction_en": "I can do it.",
+        "explanation_ru": "После can и can’t ставим глагол без to."
+      },
+      {
+        "id": "answer_2",
+        "choice_id": "pick_1",
+        "selection": [
+          "part1",
+          "verb1"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_3",
+        "choice_id": "pick_1",
+        "selection": [
+          "part1",
+          "verb0"
+        ],
+        "resolution": "form_error",
+        "correction_en": "I can’t do it.",
+        "explanation_ru": "После can и can’t ставим глагол без to."
+      }
+    ],
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Где есть отрицание? Проверь, какую форму имеет глагол после can."
+      }
+    ]
+  }
+}

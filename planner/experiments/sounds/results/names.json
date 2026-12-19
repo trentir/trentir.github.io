@@ -1,0 +1,74 @@
+{
+  "event_id": "event.sounds.names",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      21,
+      26
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "museum_route",
+      "selector_ru": "Два перрона"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "first"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Для твоего объявления диктору не хватает названия конечной. На столе лежат план твоей улицы и детский рисунок станции «Край света»."
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Назвать станцию в честь своей улицы",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Выбрать «Край света»",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Впервые слышишь название своей улицы с незнакомой вокзальной интонацией."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "«Следующая станция — Край света. Не забудьте свои вещи», — без запинки читает диктор."
+    }
+  ],
+  "selection": {
+    "base_weight": 2,
+    "weight_modifiers": []
+  }
+}

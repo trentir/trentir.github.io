@@ -88,6 +88,7 @@ function packageStart(key){
   s.packageCurrent=key;
   s.packageSelection=[];
   s.packageHint=[];
+  s.packageUsedHint=false;
   s.packageMessage='';
   if(entry.event.interaction==='automatic'){
     packageAnswer(null);
@@ -115,7 +116,7 @@ function packageAnswer(selection){
         const delta=after-before;changes.push(labels[key]+' '+(delta>0?'+':'')+delta);
       }else{
         s.packageRecords[packageStateKey(entry,id,d)]=after;
-        changes.push(d.entity+' → '+(typeof after==='object'?JSON.stringify(after):after));
+        if(!Object.hasOwn(entry.pack.plan.extensions||{},d.entity))changes.push(d.entity+' → '+(typeof after==='object'?JSON.stringify(after):after));
       }
     }
     for(const link of result.links){
@@ -132,7 +133,7 @@ function packageAnswer(selection){
     const text=l?packageCore.phrase(l,selection):e.choices?.find(c=>c.choice_id===selection)?.intent_ru||'';
     const feedback={text,correct:a?.correction_en||'',explanation:a?.explanation_ru||a?.explanation_en||'',listener:o.listener_en||'',result:o.result_ru,changes:changes.join(' · ')};
     s.feedback=feedback;
-    if(l)s.study.push({event:entry.key,choice:a.choice_id,target:l.target,help:!!s.packageHint.length,rule:feedback.explanation,...feedback});
+    if(l)s.study.push({event:entry.key,choice:a.choice_id,target:l.target,help:!!(s.packageUsedHint||s.packageHint.length),rule:feedback.explanation,...feedback});
     note(packageTitle(entry),[text,o.result_ru].filter(Boolean).join(' → '),feedback.changes);
     s.packageMessage='';s.phase='result';
   }catch(err){

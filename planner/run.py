@@ -484,17 +484,7 @@ def main(argv=None):
                 plan = runner.get_plan()
                 if args.plan_only:
                     return 0
-                result = runner.generate(plan)
-                if result == 0 and path.parent == (HERE / "runs").resolve():
-                    # The offline main game embeds a catalog of locally validated packages.
-                    try:
-                        subprocess.run([sys.executable, str(ROOT / "build.py")],
-                                       cwd=ROOT, check=True, timeout=120)
-                        manifest["web_catalog_refresh"] = "complete"
-                    except (OSError, subprocess.SubprocessError) as exc:
-                        manifest["web_catalog_refresh"] = "failed"
-                        info(f"Пакет готов, но каталог игры не обновлён: {exc}. Запусти python3 build.py.")
-                return result
+                return runner.generate(plan)
             except KeyboardInterrupt:
                 runner.status("interrupted")
                 raise

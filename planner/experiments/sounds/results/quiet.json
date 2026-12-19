@@ -1,0 +1,134 @@
+{
+  "event_id": "event.sounds.quiet",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "scheduled",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      56,
+      57
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "hall_offer",
+      "selector_ru": "Город на минуту"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "pending"
+    }
+  ],
+  "presentation": {
+    "context_ru": "В студии горит красная лампа. На двух кнопках под твоей рукой написано «Первый трамвай» и «Снег в пустом дворе». До твоей минуты осталось пять секунд.",
+    "prompt_en": "Which recording should I play?"
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Услышать трамвай",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Услышать снег",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "done"
+        }
+      ],
+      "result_ru": "Из темноты выплывает звонок трамвая. В стекле редакторской кабины отражается пустая улица.",
+      "listener_en": "Let’s wake up the city."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [
+        {
+          "op": "set_state",
+          "binding": "progress",
+          "value": "done"
+        }
+      ],
+      "result_ru": "Первые секунды кажется, что в эфир ничего не идёт. Потом совсем рядом скрипит под чьим-то ботинком снег.",
+      "listener_en": "Turn your headphones up."
+    }
+  ],
+  "learning": {
+    "level": "a1_a2",
+    "topic": "preferences",
+    "target": "preference",
+    "objective_ru": "I prefer — выразить предпочтение",
+    "exercise_type": "meaning_choice",
+    "input_mode": "ready_replies",
+    "input": {
+      "options": [
+        {
+          "id": "line0",
+          "text_en": "I prefer the tram."
+        },
+        {
+          "id": "line1",
+          "text_en": "I prefer the snow."
+        }
+      ]
+    },
+    "answers": [
+      {
+        "id": "answer_0",
+        "choice_id": "pick_0",
+        "selection": [
+          "line0"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_1",
+        "choice_id": "pick_1",
+        "selection": [
+          "line1"
+        ],
+        "resolution": "correct"
+      }
+    ],
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Сравни предметы после I prefer. Какой из них тебе ближе?"
+      }
+    ]
+  },
+  "on_cancel": {
+    "binding": "progress",
+    "from": "pending",
+    "to": "cancelled"
+  }
+}

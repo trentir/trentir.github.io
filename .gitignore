@@ -3,3 +3,7 @@ __pycache__/
 
 /planner/runs/
 /node_modules/
+
+/planner/.author-cache/
+
+.DS_Store

@@ -1,0 +1,121 @@
+{
+  "event_id": "event.sounds.chant",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      9,
+      11
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "yard_route",
+      "selector_ru": "Звуки двора"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "second"
+    }
+  ],
+  "presentation": {
+    "context_ru": "Капитан услышал на карте двора твою запись и зовёт открыть школьный матч. Можно запеть вдвоём у микрофона или остаться в кругу команды.",
+    "prompt_en": "Who do you want to sing with?"
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Начать с капитаном",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Петь в кругу команды",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Сначала слышно только вас двоих. На последнем слове крик с трибун заглушает микрофон.",
+      "listener_en": "Come up to the mic with me."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Ребята кладут руки друг другу на плечи. Чтобы все начали разом, ты отсчитываешь три удара ногой.",
+      "listener_en": "Come and stand in the circle!"
+    }
+  ],
+  "selection": {
+    "base_weight": 2,
+    "weight_modifiers": []
+  },
+  "learning": {
+    "level": "a1_a2",
+    "topic": "pronouns",
+    "target": "group_scope",
+    "objective_ru": "with — выбрать партнёра или группу",
+    "exercise_type": "meaning_choice",
+    "input_mode": "ready_replies",
+    "input": {
+      "options": [
+        {
+          "id": "line0",
+          "text_en": "I’ll sing with you."
+        },
+        {
+          "id": "line1",
+          "text_en": "I’ll sing with the team."
+        }
+      ]
+    },
+    "answers": [
+      {
+        "id": "answer_0",
+        "choice_id": "pick_0",
+        "selection": [
+          "line0"
+        ],
+        "resolution": "correct"
+      },
+      {
+        "id": "answer_1",
+        "choice_id": "pick_1",
+        "selection": [
+          "line1"
+        ],
+        "resolution": "correct"
+      }
+    ],
+    "hints": [
+      {
+        "type": "meaning",
+        "text_ru": "Кого включает часть фразы после with?"
+      }
+    ]
+  }
+}

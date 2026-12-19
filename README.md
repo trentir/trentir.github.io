@@ -10,7 +10,7 @@
 | Интерфейс, сохранение, подсказки, журнал | `src/life/ui.js`, `src/life/page.html` |
 | Исполняемый банк событий | Пять JSON-файлов в `src/life/` |
 | Пересборка автономного HTML и проверка данных | `python3 build.py` |
-| Проверить события planner_v1 | [event-preview.html](event-preview.html) · [CLI](#проверка-json-без-браузера) · [архив формата](docs/generation/experiment-01.md) |
+| Проверить события planner_v1 | [event-preview.html](event-preview.html) · [CLI](#проверка-json-без-браузера) |
 | Контракты генерации и новые форматы ответа | [docs/generation/00-index.md](docs/generation/00-index.md) |
 | Целевая модель и текущие приоритеты | [00-index.md](docs/game-design/00-index.md) |
 
@@ -20,23 +20,20 @@
 
 ## Локальные пакеты в основной игре
 
-После `python3 build.py` открой index.html и начни новую жизнь. На стартовом
-экране есть базовый банк и каталог пакетов из `planner/examples/*`, `planner/experiments/*` и
-`planner/runs/*`. Выбери подходящие по уровню пакеты. Для одного ID пакета
-можно выбрать одну версию. Невалидные пакеты показаны с причиной, но отключены.
-Базовый банк можно выключить, например для проверки только новых событий.
+В новой партии можно включить базовый банк и пакет «Звуки города» (A1–A2).
+Состав сохраняется вместе с партией. Новые запуски генератора в меню не попадают.
+Для сборки нужны Python 3 и Node.js 24. Из корня проекта выполни
 
-Принятые пакеты участвуют в случайной выборке вместе с базовыми событиями.
-Действия игрока доступны в меню «Действия пакетов», назначенные продолжения
-проверяются в следующем месяце. Поддерживаются четыре формата ответа,
-общие статы и эффекты planner_v1. Выбор сохраняется вместе с содержимым пакетов
-в сохранении текущей партии. Для изменения набора начни новую жизнь.
+```sh
+npm ci
+python3 build.py
+npm test
+```
 
-Каталог вшивается в автономный index.html при сборке, поскольку локальный
-HTML не может самостоятельно читать каталоги диска. Успешный запуск
-planner/run.py непосредственно в planner/runs/ обновляет каталог автоматически.
-Для вручную скопированных пакетов запусти python3 build.py.
-Нужен Node.js для проверки пакетов при сборке.
+[Исходники sounds](planner/content/sounds) собираются без модели командой
+`python3 planner/compact.py planner/content/sounds planner/runs/sounds-check` в новую папку.
+Игра использует проверенную версию из `planner/experiments/sounds`.
+Школьные пакеты служат примерами для просмотрщика и тестовыми данными.
 
 Календарь учитывает длину каждого месяца без високосных лет. cooldown_days проверяется на начало месяца.
 schedule_event и advance_chain запускаются в следующем месяце.
@@ -68,7 +65,7 @@ node scripts/check-events.cjs event.json
 node scripts/check-events.cjs --extra plan.json event1.json event2.json
 node scripts/check-events.cjs --package --extra plan.json results/*.json
 node scripts/check-events.cjs --run planner/examples/school_life
-node scripts/check-events.cjs --json --run planner/runs/school_life_20261218
+node scripts/check-events.cjs --json --run planner/experiments/sounds
 ```
 
 Каждый файл содержит одно событие. `--extra` принимает план или словарь расширений.
@@ -94,14 +91,4 @@ report.json при наличии и все события из results/ (для
 
 Игровая структура задана в [схеме](docs/generation/planner_v1.schema.json), типы и права записи
 в [реестре](docs/generation/entities.json). Языковые схемы проверяются отдельно по input_mode.
-Основной прототип сохраняет старый банк и дополнительно исполняет валидные пакеты planner_v1. Первый эксперимент архивирован.
-
-Для разработки используй Node.js 24. После правок схем, реестра или школьных примеров
-пересобери локальный модуль schemas.generated.js и запусти тесты.
-
-```sh
-npm ci
-npm run build:preview
-npm test
-python3 planner/test_build.py
-```
+После изменения схем, реестра или школьных примеров выполни `npm run build:preview`, затем пересобери игру и запусти тесты.

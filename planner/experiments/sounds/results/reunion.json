@@ -1,0 +1,74 @@
+{
+  "event_id": "event.sounds.reunion",
+  "content_version": "planner_v1",
+  "topic_tags": [
+    "culture"
+  ],
+  "origin": "ambient",
+  "interaction": "choice",
+  "timing": {
+    "age": [
+      67,
+      72
+    ]
+  },
+  "repeat": {
+    "kind": "once_per_life",
+    "subject": null
+  },
+  "bindings": [
+    {
+      "id": "progress",
+      "entity": "yard_route",
+      "selector_ru": "Звуки двора"
+    }
+  ],
+  "requires": [
+    {
+      "binding": "progress",
+      "op": "eq",
+      "value": "first"
+    }
+  ],
+  "presentation": {
+    "context_ru": "В читальном зале оцифровывают школьную карту звуков. Из наушников доносится протяжное «у-у-у». Ты узнаёшь ворота своего двора. За соседним столом дети ищут голос для кита в кукольном спектакле. Библиотекарь спрашивает, можно ли взять копию твоей записи."
+  },
+  "choices": [
+    {
+      "choice_id": "pick_0",
+      "intent_ru": "Оставить запись только в архиве с адресом двора",
+      "requires": [],
+      "outcome_ids": [
+        "result_0"
+      ]
+    },
+    {
+      "choice_id": "pick_1",
+      "intent_ru": "Отдать детям копию для спектакля",
+      "requires": [],
+      "outcome_ids": [
+        "result_1"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "result_0",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "Библиотекарь достаёт старый план улиц. Вы находите на нём свой двор и ставите у ворот маленький значок наушников."
+    },
+    {
+      "id": "result_1",
+      "weight": 1,
+      "requires": [],
+      "effects": [],
+      "result_ru": "За ширмой всплывает синий картонный кит. Когда он открывает рот, на мгновение снова слышно, как кто-то заходит во двор."
+    }
+  ],
+  "selection": {
+    "base_weight": 3,
+    "weight_modifiers": []
+  }
+}
