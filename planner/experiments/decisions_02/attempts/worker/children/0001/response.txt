@@ -1,0 +1,42 @@
+[
+  {
+    "scene": {
+      "en": "At the family café, a high chair sits by the window. What do you choose: have a child, wait a few years, or never plan children?",
+      "ru": "В семейном кафе у окна стоит детский стульчик. Что ты выбираешь: завести ребёнка, подождать несколько лет или больше никогда не планировать детей?"
+    },
+    "choices": {
+      "haveChild": {
+        "en": "I’d like to become a parent.",
+        "ru": "Я хочу стать родителем."
+      },
+      "waitChild": {
+        "en": "I’d rather wait a few years.",
+        "ru": "Я предпочитаю подождать несколько лет."
+      },
+      "childfree": {
+        "en": "I choose never to plan children.",
+        "ru": "Я выбираю больше никогда не планировать детей."
+      }
+    }
+  },
+  {
+    "scene": {
+      "en": "After playtime, the children’s toys fill the hallway. Would you like another child, wait a few years, or never plan more children?",
+      "ru": "После игры игрушки детей заполнили коридор. Ты хочешь ещё одного ребёнка, подождать несколько лет или больше никогда не планировать детей?"
+    },
+    "choices": {
+      "haveChild": {
+        "en": "I’d like another child.",
+        "ru": "Я хочу ещё одного ребёнка."
+      },
+      "waitChild": {
+        "en": "Let’s wait a few years.",
+        "ru": "Давай подождём несколько лет."
+      },
+      "childfree": {
+        "en": "I choose never to plan more children.",
+        "ru": "Я выбираю больше никогда не планировать детей."
+      }
+    }
+  }
+]

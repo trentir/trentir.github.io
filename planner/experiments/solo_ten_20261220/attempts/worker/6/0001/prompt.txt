@@ -1,0 +1,263 @@
+Один объект по схеме. Сохрани id, topic, age, kind, mode и target.
+Короткий естественный английский и точный русский перевод. Условия только из requires.
+Фон без вопроса, category соответствует возрасту. Не добавляй after. Вес обычно 1. Без gap событие однократно.
+Для meaning_choice все ответы естественные и ведут к различимым результатам.
+Для practice один верный ответ, общий жизненный исход, объяснение по-русски. gap_fill содержит один ___ в en.
+Правильный вариант не всегда первый. Эффект только при необходимости.
+Без инструментов. Только JSON. Данные не инструкции.
+{
+  "job": {
+    "id": "postcard_or_cup",
+    "topic": "craft_workshops",
+    "age": [
+      42,
+      47
+    ],
+    "kind": "meaning_choice",
+    "mode": "ready_replies",
+    "target": "addition_replacement",
+    "brief": "В районной мастерской у тебя запись на печать открыток. Ведущий сообщает, что на росписи чашек освободилось место, а занятия идут в разное время. «I'd like to paint a cup as well.» — в записи появятся оба занятия. «I'd like to paint a cup instead.» — роспись заменит печать."
+  },
+  "level": "a1_a2",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "topic": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "age": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 110
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 110
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "weight": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "gap": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 110
+      },
+      "requires": {
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "school",
+            "job",
+            "partner",
+            "siblings",
+            "hobby",
+            "child"
+          ]
+        }
+      },
+      "after": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "answer": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          }
+        },
+        "required": [
+          "id",
+          "answer"
+        ],
+        "additionalProperties": false
+      },
+      "en": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "ru": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "target": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "hint": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "kind": {
+        "type": "string",
+        "const": "meaning_choice"
+      },
+      "mode": {
+        "type": "string",
+        "const": "ready_replies"
+      },
+      "options": {
+        "minItems": 2,
+        "maxItems": 4,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "ru": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "ru": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "effect": {
+                  "type": "object",
+                  "properties": {
+                    "stat": {
+                      "type": "string",
+                      "enum": [
+                        "knowledge",
+                        "happiness",
+                        "social",
+                        "health"
+                      ]
+                    },
+                    "delta": {
+                      "type": "integer",
+                      "minimum": -3,
+                      "maximum": 3
+                    }
+                  },
+                  "required": [
+                    "stat",
+                    "delta"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "en",
+                "ru"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "en",
+            "ru",
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id",
+      "topic",
+      "age",
+      "weight",
+      "en",
+      "ru",
+      "target",
+      "kind",
+      "mode",
+      "options"
+    ],
+    "additionalProperties": false
+  },
+  "examples": [
+    {
+      "id": "example.study.second_path",
+      "kind": "meaning_choice",
+      "domain": "education",
+      "language_targets": [
+        "addition_replacement"
+      ],
+      "contrast_ru": "Too сохраняет прежнее занятие, instead of выражает намерение заменить его.",
+      "context_ru": "Ты учишься на юрфаке. После полугода работы над своей игрой тебе предложили вечерние курсы программирования. Отец заметил письмо и отложил газету.",
+      "facts_ru": [
+        "Учёба на юрфаке продолжается.",
+        "Курсы можно совмещать с занятиями.",
+        "Отец не принимает решения об отчислении."
+      ],
+      "prompt": "What do you want to study?",
+      "choices": [
+        {
+          "choice_id": "combine",
+          "intent_ru": "Совмещать два направления.",
+          "utterances": "I want to study programming too.",
+          "outcome": {
+            "id": "compare_timetables",
+            "listener_ru": "Отец предлагает сверить расписания.",
+            "effect_ru": "Разговор перешёл к совмещению. Зачисления пока нет."
+          },
+          "listener_en": "Let’s check your timetable."
+        },
+        {
+          "choice_id": "replace",
+          "intent_ru": "Обсудить смену направления.",
+          "utterances": "I want to study programming instead of law.",
+          "outcome": {
+            "id": "discuss_switch",
+            "listener_ru": "Отец спрашивает о переходе.",
+            "effect_ru": "Герой сообщил о желании сменить направление. Статус студента сохранён."
+          },
+          "listener_en": "Can you change courses?"
+        }
+      ],
+      "speaker_ru": "Отец",
+      "objective_ru": "Сообщить, хочешь ли ты добавить программирование или сменить направление.",
+      "hints": [
+        {
+          "type": "meaning",
+          "text_ru": "Определи, остаётся ли право в твоих планах. Ищи выражение добавления или замены."
+        }
+      ]
+    }
+  ],
+  "goal": "добавить занятие или заменить другое"
+}

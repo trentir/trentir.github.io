@@ -1,0 +1,34 @@
+[
+  {
+    "scene": {
+      "en": "You and {name} share an umbrella in the rain. {name} smiles and asks, “I enjoy our walks. Would you like to start a relationship?”",
+      "ru": "Вы с {name} делите один зонт под дождём. {name} улыбается и спрашивает: «Мне нравятся наши прогулки. Ты хочешь начать отношения?»"
+    },
+    "choices": {
+      "partner": {
+        "en": "Yes, I’d like us to start a relationship.",
+        "ru": "Да, я хочу, чтобы мы начали встречаться."
+      },
+      "independent": {
+        "en": "Thanks, but I’ll stay single for now.",
+        "ru": "Спасибо, но пока я останусь без отношений."
+      }
+    }
+  },
+  {
+    "scene": {
+      "en": "At a bookshop, {name} shows you a favorite book and asks, “I like talking with you. Would you like us to be a couple?”",
+      "ru": "В книжном магазине {name} показывает тебе любимую книгу и спрашивает: «Мне нравится с тобой разговаривать. Ты хочешь, чтобы мы стали парой?»"
+    },
+    "choices": {
+      "partner": {
+        "en": "I’d be happy to be more than friends.",
+        "ru": "Я буду рад(а) стать тебе больше чем другом."
+      },
+      "independent": {
+        "en": "For now, I prefer to follow my own path.",
+        "ru": "Пока я предпочитаю идти своим путём."
+      }
+    }
+  }
+]

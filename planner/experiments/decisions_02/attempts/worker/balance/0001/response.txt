@@ -1,0 +1,42 @@
+[
+  {
+    "scene": {
+      "en": "Your friend taps a blank square on the calendar: “At 40, what would you like to make room for this month?”",
+      "ru": "Друг указывает на пустую клетку в календаре: «Тебе 40. Чему ты хотел бы уделить время в этом месяце?»"
+    },
+    "choices": {
+      "family": {
+        "en": "I’ll make more time for the people I care about.",
+        "ru": "Я буду чаще находить время для близких."
+      },
+      "explore": {
+        "en": "I’d like to try something new.",
+        "ru": "Я хотел бы попробовать что-нибудь новое."
+      },
+      "health": {
+        "en": "For me, wellbeing comes first.",
+        "ru": "Для меня на первом месте самочувствие."
+      }
+    }
+  },
+  {
+    "scene": {
+      "en": "A walking path sign shows a steep hill ahead: “At 40, what would you like to focus on these days?”",
+      "ru": "На указателе тропы впереди отмечен крутой подъём: «Тебе 40. На чём ты хотел бы сосредоточиться сейчас?»"
+    },
+    "choices": {
+      "family": {
+        "en": "I’ll save more time for loved ones.",
+        "ru": "Я буду оставлять больше времени для близких."
+      },
+      "explore": {
+        "en": "Let me explore a new place or activity.",
+        "ru": "Я попробую новое место или занятие."
+      },
+      "health": {
+        "en": "I’ll take better care of my wellbeing.",
+        "ru": "Я буду лучше заботиться о своём самочувствии."
+      }
+    }
+  }
+]

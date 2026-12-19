@@ -1,0 +1,40 @@
+{
+  "role": "worker",
+  "key": "relationship",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "started_at": "2026-12-19T22:18:03.538274+00:00",
+  "prompt_sha256": "97d49175a648597ce59c5b3fd2d7c9a954e60a9a17656636238611c95f6f8cc6",
+  "prompt_bytes": 2474,
+  "status": "received",
+  "command": [
+    "codex",
+    "exec",
+    "--model",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--sandbox",
+    "read-only",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--cd",
+    "/var/folders/zz/zyxvpxvq6csfxvn_n003xrcm00zf35/T/languagochi-agent-whzv95i7",
+    "--color",
+    "never",
+    "--json",
+    "--output-last-message",
+    "/opt/goinfre/sabrakec/преза финалим/languagochi-webapp/planner/experiments/decisions_01/attempts/worker/relationship/0001/response.txt",
+    "-"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-19T22:18:24.068393+00:00",
+  "usage": {
+    "input_tokens": 13078,
+    "cached_input_tokens": 11648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 636,
+    "reasoning_output_tokens": 353
+  }
+}

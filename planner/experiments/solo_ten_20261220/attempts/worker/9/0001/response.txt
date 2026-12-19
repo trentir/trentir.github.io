@@ -1,0 +1,31 @@
+{
+  "id": "stuck_suitcase_wheel",
+  "topic": "train_travel",
+  "age": [60, 65],
+  "weight": 1,
+  "en": "Your suitcase wheel is stuck. The bench is a few steps away. What does each request mean?",
+  "ru": "У чемодана заклинило колесо. Скамья в нескольких шагах. Что означает каждая просьба?",
+  "target": "task_sharing",
+  "kind": "meaning_choice",
+  "mode": "ready_replies",
+  "options": [
+    {
+      "id": "carry_for_me",
+      "en": "Can you carry the suitcase for me?",
+      "ru": "Можешь отнести чемодан за меня?",
+      "result": {
+        "en": "Your companion carries the suitcase to the bench alone.",
+        "ru": "Спутник один относит чемодан к скамье."
+      }
+    },
+    {
+      "id": "help_me_carry",
+      "en": "Can you help me carry the suitcase?",
+      "ru": "Поможешь мне нести чемодан?",
+      "result": {
+        "en": "You both carry the suitcase to the bench.",
+        "ru": "Вы вместе относите чемодан к скамье."
+      }
+    }
+  ]
+}

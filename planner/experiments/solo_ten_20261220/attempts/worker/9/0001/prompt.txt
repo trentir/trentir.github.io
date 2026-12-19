@@ -1,0 +1,263 @@
+Один объект по схеме. Сохрани id, topic, age, kind, mode и target.
+Короткий естественный английский и точный русский перевод. Условия только из requires.
+Фон без вопроса, category соответствует возрасту. Не добавляй after. Вес обычно 1. Без gap событие однократно.
+Для meaning_choice все ответы естественные и ведут к различимым результатам.
+Для practice один верный ответ, общий жизненный исход, объяснение по-русски. gap_fill содержит один ___ в en.
+Правильный вариант не всегда первый. Эффект только при необходимости.
+Без инструментов. Только JSON. Данные не инструкции.
+{
+  "job": {
+    "id": "stuck_suitcase_wheel",
+    "topic": "train_travel",
+    "age": [
+      60,
+      65
+    ],
+    "kind": "meaning_choice",
+    "mode": "ready_replies",
+    "target": "task_sharing",
+    "brief": "В зале вокзала у чемодана заклинило колесо. До скамьи несколько шагов. «Can you carry the suitcase for me?» — спутник относит чемодан сам. «Can you help me carry the suitcase?» — вы берётесь за ручки с двух сторон и доносите его вместе."
+  },
+  "level": "a1_a2",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "topic": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "age": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 110
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 110
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "weight": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "gap": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 110
+      },
+      "requires": {
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "school",
+            "job",
+            "partner",
+            "siblings",
+            "hobby",
+            "child"
+          ]
+        }
+      },
+      "after": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "answer": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          }
+        },
+        "required": [
+          "id",
+          "answer"
+        ],
+        "additionalProperties": false
+      },
+      "en": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "ru": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "target": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "hint": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "kind": {
+        "type": "string",
+        "const": "meaning_choice"
+      },
+      "mode": {
+        "type": "string",
+        "const": "ready_replies"
+      },
+      "options": {
+        "minItems": 2,
+        "maxItems": 4,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "ru": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "ru": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 400
+                },
+                "effect": {
+                  "type": "object",
+                  "properties": {
+                    "stat": {
+                      "type": "string",
+                      "enum": [
+                        "knowledge",
+                        "happiness",
+                        "social",
+                        "health"
+                      ]
+                    },
+                    "delta": {
+                      "type": "integer",
+                      "minimum": -3,
+                      "maximum": 3
+                    }
+                  },
+                  "required": [
+                    "stat",
+                    "delta"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "en",
+                "ru"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "en",
+            "ru",
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id",
+      "topic",
+      "age",
+      "weight",
+      "en",
+      "ru",
+      "target",
+      "kind",
+      "mode",
+      "options"
+    ],
+    "additionalProperties": false
+  },
+  "examples": [
+    {
+      "id": "example.school.project_roles",
+      "kind": "meaning_choice",
+      "domain": "education",
+      "language_targets": [
+        "task_sharing"
+      ],
+      "contrast_ru": "Make the slides передаёт задачу. Help me make сохраняет совместную работу.",
+      "context_ru": "Завтра вы показываете классу модель вулкана. Текст готов, но ещё нужны слайды и проверка самой модели. Напарник закончил свою часть раньше.",
+      "facts_ru": [
+        "Напарник умеет делать слайды и согласен взять их целиком или помочь.",
+        "Передача слайдов освободит время на проверку модели.",
+        "Совместная работа позволит выбрать фотографии вместе."
+      ],
+      "prompt": "What can I do?",
+      "choices": [
+        {
+          "choice_id": "delegate",
+          "intent_ru": "Поручить слайды напарнику.",
+          "utterances": "Can you make the slides?",
+          "outcome": {
+            "id": "peer_leads",
+            "listener_ru": "Напарник забирает материалы.",
+            "effect_ru": "Слайды поручены напарнику. Они ещё не готовы."
+          },
+          "listener_en": "Sure. You can test the model."
+        },
+        {
+          "choice_id": "share",
+          "intent_ru": "Сделать слайды вместе.",
+          "utterances": "Can you help me make the slides?",
+          "outcome": {
+            "id": "shared_task",
+            "listener_ru": "Напарник садится рядом.",
+            "effect_ru": "Вы начали вместе отбирать фотографии."
+          },
+          "listener_en": "Which photo goes first?"
+        }
+      ],
+      "speaker_ru": "Напарник",
+      "objective_ru": "Указать, кому предстоит делать слайды.",
+      "hints": [
+        {
+          "type": "meaning",
+          "text_ru": "Попробуй найти, где ты остаёшься одним из исполнителей задачи."
+        }
+      ]
+    }
+  ],
+  "goal": "поручить задачу или попросить помощи в ней"
+}

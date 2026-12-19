@@ -1,0 +1,31 @@
+{
+  "id": "blue_arch",
+  "topic": "delivery",
+  "age": [30, 35],
+  "weight": 1,
+  "en": "Your courier is coming to a courtyard with two archways. Your entrance is under the blue one.",
+  "ru": "Курьер едет во двор с двумя арками. Ваш вход — под синей аркой.",
+  "target": "contact_channel",
+  "kind": "meaning_choice",
+  "mode": "ready_replies",
+  "options": [
+    {
+      "id": "call",
+      "en": "Please call me when you get here.",
+      "ru": "Пожалуйста, позвоните мне, когда приедете.",
+      "result": {
+        "en": "You explain the way by phone.",
+        "ru": "Вы объясняете дорогу по телефону."
+      }
+    },
+    {
+      "id": "text",
+      "en": "Please text me when you get here.",
+      "ru": "Пожалуйста, напишите мне, когда приедете.",
+      "result": {
+        "en": "You send the courier a landmark in a text message.",
+        "ru": "Вы отправляете курьеру ориентир в сообщении."
+      }
+    }
+  ]
+}

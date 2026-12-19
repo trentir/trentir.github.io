@@ -1,0 +1,34 @@
+{
+  "id": "moon_patch",
+  "topic": "lost_property",
+  "age": [36, 41],
+  "weight": 1,
+  "en": "At the lost-property desk, the clerk shows you two black bags. Yours has a moon patch. Tell her which bag belongs to you.",
+  "ru": "В бюро находок сотрудница показывает тебе две чёрные сумки. На твоей нашивка в виде луны. Скажи ей, какая сумка принадлежит тебе.",
+  "target": "possessive_reference",
+  "kind": "practice",
+  "mode": "ready_replies",
+  "options": [
+    {
+      "id": "yours",
+      "en": "The bag with the moon is yours.",
+      "ru": "Сумка с луной — твоя."
+    },
+    {
+      "id": "ask",
+      "en": "Is the bag with the moon yours?",
+      "ru": "Сумка с луной — ваша?"
+    },
+    {
+      "id": "mine",
+      "en": "The bag with the moon is mine.",
+      "ru": "Сумка с луной — моя."
+    }
+  ],
+  "correct": "mine",
+  "explanation": "Mine означает «моя» и показывает, что сумка принадлежит тебе. Yours означает «твоя» и указывает на собеседницу, а вопрос не утверждает, что сумка твоя.",
+  "result": {
+    "en": "The clerk puts the bag with the moon on the pickup counter for you.",
+    "ru": "Сотрудница ставит сумку с луной на стойку для выдачи."
+  }
+}

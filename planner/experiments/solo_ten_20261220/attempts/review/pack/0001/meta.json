@@ -1,0 +1,40 @@
+{
+  "role": "review",
+  "key": "pack",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "started_at": "2026-12-19T22:10:02.610017+00:00",
+  "prompt_sha256": "23f0cf4b6d315ff8d4ac9042193b4f4f97db40ca81e88b868e53e687dbff19af",
+  "prompt_bytes": 15532,
+  "status": "received",
+  "command": [
+    "codex",
+    "exec",
+    "--model",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--sandbox",
+    "read-only",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--skip-git-repo-check",
+    "--cd",
+    "/var/folders/zz/zyxvpxvq6csfxvn_n003xrcm00zf35/T/languagochi-agent-rnukvuh1",
+    "--color",
+    "never",
+    "--json",
+    "--output-last-message",
+    "/opt/goinfre/sabrakec/преза финалим/languagochi-webapp/planner/experiments/solo_ten_20261220/attempts/review/pack/0001/response.txt",
+    "-"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-12-19T22:10:52.549273+00:00",
+  "usage": {
+    "input_tokens": 16009,
+    "cached_input_tokens": 9600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2418,
+    "reasoning_output_tokens": 2258
+  }
+}

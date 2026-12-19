@@ -1,0 +1,31 @@
+{
+  "id": "two_sauce_jars",
+  "topic": "street_food",
+  "age": [18, 23],
+  "weight": 1,
+  "en": "The flatbread seller has two sauce jars. One lid has a pepper on it.",
+  "ru": "У продавца лепёшек две банки соуса. На крышке одной нарисован перец.",
+  "target": "preference",
+  "kind": "meaning_choice",
+  "mode": "ready_replies",
+  "options": [
+    {
+      "id": "spicy",
+      "en": "I'd like the spicy sauce, please.",
+      "ru": "Острый соус, пожалуйста.",
+      "result": {
+        "en": "The seller adds the spicy sauce.",
+        "ru": "Продавец добавляет острый соус."
+      }
+    },
+    {
+      "id": "mild",
+      "en": "I'd like the mild sauce, please.",
+      "ru": "Мягкий соус, пожалуйста.",
+      "result": {
+        "en": "The seller adds the mild sauce.",
+        "ru": "Продавец добавляет мягкий соус."
+      }
+    }
+  ]
+}

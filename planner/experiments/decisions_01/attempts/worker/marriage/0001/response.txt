@@ -1,0 +1,50 @@
+[
+  {
+    "scene": {
+      "en": "You and {partner} are dating. After coffee, a blue cup is still on the table. What do you want to do about your relationship?",
+      "ru": "Ты встречаешься с {partner}. После кофе на столе осталась синяя чашка. Чего ты хочешь для ваших отношений?"
+    },
+    "choices": {
+      "marry": {
+        "en": "I want to marry {partner}.",
+        "ru": "Я хочу вступить в брак с {partner}."
+      },
+      "cohabit": {
+        "en": "I want to move in with {partner}.",
+        "ru": "Я хочу съехаться с {partner}."
+      },
+      "keepDating": {
+        "en": "I want to keep dating {partner}.",
+        "ru": "Я хочу продолжать встречаться с {partner}."
+      },
+      "breakUp": {
+        "en": "I want to end my relationship with {partner}.",
+        "ru": "Я хочу прекратить отношения с {partner}."
+      }
+    }
+  },
+  {
+    "scene": {
+      "en": "You and {partner} live together. A blue cup is by the kitchen sink. What do you want to do about your relationship?",
+      "ru": "Ты живёшь вместе с {partner}. У кухонной раковины стоит синяя чашка. Чего ты хочешь для ваших отношений?"
+    },
+    "choices": {
+      "marry": {
+        "en": "I want to marry {partner}.",
+        "ru": "Я хочу вступить в брак с {partner}."
+      },
+      "cohabit": {
+        "en": "I want to keep living with {partner} without marrying.",
+        "ru": "Я хочу и дальше жить вместе с {partner} без брака."
+      },
+      "keepDating": {
+        "en": "I want to live separately and keep dating {partner}.",
+        "ru": "Я хочу снова жить отдельно и встречаться с {partner}."
+      },
+      "breakUp": {
+        "en": "I want to end my relationship with {partner}.",
+        "ru": "Я хочу прекратить отношения с {partner}."
+      }
+    }
+  }
+]

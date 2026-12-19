@@ -1,0 +1,282 @@
+Один объект по схеме. Сохрани id, topic, age, kind, mode и target.
+Короткий естественный английский и точный русский перевод. Условия только из requires.
+Фон без вопроса, category соответствует возрасту. Не добавляй after. Вес обычно 1. Без gap событие однократно.
+Для meaning_choice все ответы естественные и ведут к различимым результатам.
+Для practice один верный ответ, общий жизненный исход, объяснение по-русски. gap_fill содержит один ___ в en.
+Правильный вариант не всегда первый. Эффект только при необходимости.
+Без инструментов. Только JSON. Данные не инструкции.
+{
+  "job": {
+    "id": "dark_bike_light",
+    "topic": "bicycle_repair",
+    "age": [
+      12,
+      17
+    ],
+    "kind": "practice",
+    "mode": "gap_fill",
+    "target": "singular_agreement",
+    "brief": "В веломастерской механик включает фонари. Передний горит, а красный задний остаётся тёмным. Скажи, какой фонарь не горит. «The back light ___ off.» Варианты: is / are / am. Механик берёт задний фонарь на проверку."
+  },
+  "level": "a1_a2",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "topic": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "age": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 110
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 110
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "weight": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "gap": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 110
+      },
+      "requires": {
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "school",
+            "job",
+            "partner",
+            "siblings",
+            "hobby",
+            "child"
+          ]
+        }
+      },
+      "after": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "answer": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          }
+        },
+        "required": [
+          "id",
+          "answer"
+        ],
+        "additionalProperties": false
+      },
+      "en": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "ru": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "target": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "hint": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "kind": {
+        "type": "string",
+        "const": "practice"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "ready_replies",
+          "gap_fill"
+        ]
+      },
+      "options": {
+        "minItems": 2,
+        "maxItems": 4,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "ru": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          },
+          "required": [
+            "id",
+            "en",
+            "ru"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "correct": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "explanation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "ru": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "effect": {
+            "type": "object",
+            "properties": {
+              "stat": {
+                "type": "string",
+                "enum": [
+                  "knowledge",
+                  "happiness",
+                  "social",
+                  "health"
+                ]
+              },
+              "delta": {
+                "type": "integer",
+                "minimum": -3,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "stat",
+              "delta"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "en",
+          "ru"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "id",
+      "topic",
+      "age",
+      "weight",
+      "en",
+      "ru",
+      "target",
+      "kind",
+      "mode",
+      "options",
+      "correct",
+      "explanation",
+      "result"
+    ],
+    "additionalProperties": false
+  },
+  "examples": [
+    {
+      "id": "example.kindergarten.apple_owner",
+      "kind": "form_practice",
+      "domain": "kindergarten",
+      "language_targets": [
+        "singular_agreement",
+        "possessive_reference"
+      ],
+      "contrast_ru": "This is согласуется с одним предметом. Her указывает на Леру в этой сцене. Замена is на are не меняет того, чьё яблоко имеет в виду ребёнок.",
+      "context_ru": "В садике Гриша показывает на одно яблоко. Ты видел, как Лера положила его на свою тарелку.",
+      "facts_ru": [
+        "Яблоко принадлежит Лере.",
+        "Лера уже упомянута и однозначно понятна из разговора.",
+        "Твоя цель — помочь Грише вернуть яблоко Лере."
+      ],
+      "prompt": "Whose apple is this? Is it Lera's?",
+      "choices": [
+        {
+          "choice_id": "identify_lera",
+          "intent_ru": "Сказать, что яблоко Леры.",
+          "utterances": "This is her apple.",
+          "outcome": {
+            "id": "apple_returned",
+            "listener_ru": "Гриша относит яблоко Лере.",
+            "effect_ru": "Яблоко возвращено установленному владельцу."
+          },
+          "listener_en": "I'll take it to Lera."
+        }
+      ],
+      "speaker_ru": "Гриша",
+      "objective_ru": "Назвать установленную владелицу, согласовав глагол с одним предметом.",
+      "hints": [
+        {
+          "type": "grammar",
+          "text_ru": "На тарелке одно яблоко. Какое число у слова this?"
+        }
+      ]
+    },
+    {
+      "id": "example.anti.friendship_created_by_possessive",
+      "kind": "anti_pattern",
+      "domain": "relationships",
+      "language_targets": [
+        "possessive_reference",
+        "singular_agreement"
+      ],
+      "anti_pattern": {
+        "input": "This is your new friend → трое подружились. This is my new friend → один человек исключён.",
+        "problem_ru": "My описывает связь говорящего с мальчиком и не исключает собеседника. Your в этом контексте само по себе не создаёт общую дружбу. This is и This are представляют отдельную задачу на форму.",
+        "repair_ru": "Если задача — познакомить, использовать правдивое представление. Если выбор о составе игры, дать явно пригласить человека к группе или предложить игру вдвоём. В исходе зафиксировать приглашение и совместное занятие при согласии.",
+        "related_example_id": "example.kindergarten.play_groups"
+      }
+    }
+  ],
+  "goal": "согласование с единственным числом"
+}
