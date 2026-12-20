@@ -3,6 +3,7 @@ import type { Life } from "../game/types";
 import { getHealthSummary, treatmentCost } from "../game/engine";
 import type { Locale, translator } from "../lib/i18n";
 import { pixelScene, sceneDataUrl } from "../lib/pixel-art";
+import "./life-records.css";
 
 type T = ReturnType<typeof translator>;
 

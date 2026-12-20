@@ -17,16 +17,19 @@ export function DecisionReply({action, reply, details, cancel, confirm}:{
   const exercise = practice[action];
   const [sentence,correct,other,why] = exercise ?? [];
   const ready = ["family","health","explore"].includes(action);
+  const [showTranslation,setShowTranslation] = useState(false);
   const options = action.length%2 ? [correct,other] : [other,correct];
-  return <section className="decision-reply" aria-live="polite">
-    <p lang="en"><strong>{reply.en}</strong></p>
-    <p>{reply.ru}</p>
-    {details && <p>{details}</p>}
+  return <section className={`decision-reply ${exercise ? "decision-reply-practice" : ""}`} aria-live="polite">
+    <div className="decision-reply-answer"><span>Ваш ответ</span><p lang="en">{reply.en}</p></div>
+    <button className="decision-reply-translation-toggle" aria-expanded={showTranslation} onClick={()=>setShowTranslation(value=>!value)}>{showTranslation ? "Скрыть перевод" : "Показать перевод"}</button>
+    {showTranslation && <p className="decision-reply-translation">{reply.ru}</p>}
+    {details && <p className="decision-reply-detail">{details}</p>}
     {exercise && <>
-      <p className="muted">Та же мысль другими словами</p>
-      {(!ready || answer) && <p lang="en">{sentence.replace("___",answer ? correct : "___")}</p>}
+      <div className="decision-rephrase"><h3>Выберите, как выразить мысль другими словами</h3>
+      {(!ready || answer) && <p className="decision-rephrase-sentence" lang="en">{sentence.replace("___",answer ? correct : "___")}</p>}
       {answer ? <Verdict correct={answer===correct}>{answer!==correct && <p>Ваш ответ — <s>{answer}</s>. Правильно — <b>{correct}</b>.</p>}<p>{why}</p></Verdict> :
         <div className="choices">{options.map(word=><button key={word} lang="en" onClick={()=>{playReply(word===correct);setAnswer(word)}}>{ready ? sentence.replace("___",word) : word}</button>)}</div>}
+      </div>
     </>}
     <div className="decision-reply-actions">
       <button onClick={cancel}>Изменить ответ</button>
