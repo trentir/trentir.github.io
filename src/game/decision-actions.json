@@ -1,0 +1,8 @@
+{
+  "relationship": ["partner","independent"],
+  "marriage": ["marry","cohabit","keepDating","breakUp"],
+  "job": ["offer","wait"],
+  "children": ["haveChild","waitChild","childfree"],
+  "apprenticeship": ["mechanic","hairdresser","keepJob"],
+  "balance": ["family","explore","health"]
+}

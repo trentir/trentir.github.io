@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a29062-30f2-7341-add7-7b6d40f189b5"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"[\n  {\n    \"scene\": {\n      \"en\": \"A baker job is on the board. A blue star is drawn on the paper. Do you want to apply?\",\n      \"ru\": \"На доске объявлений висит вакансия пекаря. На листке нарисована синяя звезда. Хочешь откликнуться?\"\n    },\n    \"choices\": {\n      \"offer\": {\n        \"en\": \"I choose this job — baker\",\n        \"ru\": \"Я выбираю эту вакансию — пекарь\"\n      },\n      \"wait\": {\n        \"en\": \"I pass on this job and keep looking.\",\n        \"ru\": \"Я отказываюсь от этой вакансии и продолжаю искать.\"\n      }\n    }\n  }\n]","phase":"final_answer"}}
-{"type":"turn.completed","usage":{"input_tokens":13078,"cached_input_tokens":11648,"cache_write_input_tokens":0,"output_tokens":566,"reasoning_output_tokens":400}}

@@ -1,0 +1,1048 @@
+{
+  "version": 2,
+  "id": "everyday_ten",
+  "level": "a1_a2",
+  "events": [
+    {
+      "id": "seeds",
+      "topic": "seeds",
+      "title": "Стаканчик с семенами",
+      "context": "После ярмарки во дворе остаётся пакет семян. Соседка предлагает тебе несколько.",
+      "speaker": "Соседка",
+      "en": "Would you like some seeds?",
+      "ru": "Хочешь немного семян?",
+      "age": [
+        5,
+        8
+      ],
+      "weight": 1,
+      "target": "some seeds",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "some seeds",
+          "ru": "немного семян"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, I can grow them.",
+          "ru": "Да, я могу их вырастить.",
+          "result": {
+            "title": "Первые всходы",
+            "ru": "Ты сажаешь семена в стаканчик. Через неделю показывается первый росток.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "seeds_later",
+      "topic": "seeds_later",
+      "title": "Куда пересадить цветы",
+      "context": "Соседка помнит цветы, которые выросли из её семян. Теперь она освобождает клумбу и зовёт тебя выбрать место для новых цветов.",
+      "speaker": "Соседка",
+      "en": "Shall we plant them here?",
+      "ru": "Посадим их здесь?",
+      "age": [
+        6,
+        12
+      ],
+      "weight": 1,
+      "target": "plant them",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "plant them",
+          "ru": "посадить их"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, there is more sun here.",
+          "ru": "Да, здесь больше солнца.",
+          "result": {
+            "title": "Цветы у входа",
+            "ru": "Вы сажаете цветы у входа. За ними легко ухаживать по дороге домой.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "seeds",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "map",
+      "topic": "map",
+      "title": "Карта двора",
+      "context": "Во дворе готовят игру с поиском клада. Ребята решают, кто нарисует путь.",
+      "speaker": "Соседский ребёнок",
+      "en": "Can you draw a map?",
+      "ru": "Можешь нарисовать карту?",
+      "age": [
+        5,
+        8
+      ],
+      "weight": 1,
+      "target": "draw a map",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "draw a map",
+          "ru": "нарисовать карту"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, I can draw the way.",
+          "ru": "Да, я могу нарисовать маршрут.",
+          "result": {
+            "title": "Твоя первая карта",
+            "ru": "На твоей карте качели отмечены звездой. По ней команда находит клад.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "map_later",
+      "topic": "map_later",
+      "title": "Дорога к площадке",
+      "context": "После игры ребята помнят твою карту двора. Новенький просит показать путь к площадке, пока остальные собираются играть.",
+      "speaker": "Новенький",
+      "en": "Where is the playground?",
+      "ru": "Где площадка?",
+      "age": [
+        6,
+        12
+      ],
+      "weight": 1,
+      "target": "the playground",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "the playground",
+          "ru": "площадка"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Turn left at the swings.",
+          "ru": "Поверни налево у качелей.",
+          "result": {
+            "title": "Знакомый маршрут",
+            "ru": "По твоей подсказке новенький находит площадку и присоединяется к игре.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "map",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "book",
+      "topic": "book",
+      "title": "Книга на обмен",
+      "context": "В библиотеке можно оставить прочитанную книгу для другого ребёнка. Библиотекарь видит книгу у тебя в руках.",
+      "speaker": "Библиотекарь",
+      "en": "Do you want to leave your book here?",
+      "ru": "Хочешь оставить свою книгу здесь?",
+      "age": [
+        6,
+        9
+      ],
+      "weight": 1,
+      "target": "leave your book",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "leave your book",
+          "ru": "оставить свою книгу"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, someone else can read it.",
+          "ru": "Да, пусть её прочитает кто-нибудь ещё.",
+          "result": {
+            "title": "Книга пошла по рукам",
+            "ru": "Ты оставляешь книгу на полке обмена. На следующий день её уже нет.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "book_later",
+      "topic": "book_later",
+      "title": "Записка в книге",
+      "context": "Библиотекарь узнаёт твою книгу на полке обмена. Внутри лежит записка от читателя, которому понравился рассказ.",
+      "speaker": "Библиотекарь",
+      "en": "Shall we write back?",
+      "ru": "Напишем ответ?",
+      "age": [
+        7,
+        13
+      ],
+      "weight": 1,
+      "target": "write back",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "write back",
+          "ru": "написать в ответ"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, let’s ask about their favorite book.",
+          "ru": "Да, давай спросим про любимую книгу.",
+          "result": {
+            "title": "Ответ на полке",
+            "ru": "Вы оставляете ответ в книге. Через неделю читатель приносит книгу, которую советует тебе.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "book",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "bike",
+      "topic": "bike",
+      "title": "Шатающееся колесо",
+      "context": "У друга шатается колесо велосипеда. Он хочет отвести велосипед к взрослому, но боится, что тот упадёт.",
+      "speaker": "Друг",
+      "en": "Can you help me walk it home?",
+      "ru": "Поможешь мне довести его до дома?",
+      "age": [
+        6,
+        9
+      ],
+      "weight": 1,
+      "target": "help me",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "help me",
+          "ru": "помоги мне"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, I can hold the bike.",
+          "ru": "Да, я могу придержать велосипед.",
+          "result": {
+            "title": "Довели велосипед домой",
+            "ru": "Вы вместе доводите велосипед до дома. По дороге замечаете, что гайка на колесе ослабла.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bike_later",
+      "topic": "bike_later",
+      "title": "Первая поездка",
+      "context": "Друг помнит, как вы довели велосипед домой. Колесо уже закрепили, и он зовёт тебя на первую короткую поездку после ремонта.",
+      "speaker": "Друг",
+      "en": "Shall we ride to the park?",
+      "ru": "Поедем в парк?",
+      "age": [
+        7,
+        13
+      ],
+      "weight": 1,
+      "target": "ride to the park",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "ride to the park",
+          "ru": "поехать в парк"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Let’s try a short ride first.",
+          "ru": "Давай сначала проедем немного.",
+          "result": {
+            "title": "Проверка у дома",
+            "ru": "Вы делаете круг у дома. Колесо держится, и друг перестаёт бояться поездки.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "bike",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "recipe",
+      "topic": "recipe",
+      "title": "Рецепт на салфетке",
+      "context": "На дворовом празднике угощают яблочными лепёшками. Ты спрашиваешь, как их делают.",
+      "speaker": "Сосед",
+      "en": "Would you like the recipe?",
+      "ru": "Хочешь рецепт?",
+      "age": [
+        7,
+        10
+      ],
+      "weight": 1,
+      "target": "the recipe",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "the recipe",
+          "ru": "рецепт"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, please write it down.",
+          "ru": "Да, запиши, пожалуйста.",
+          "result": {
+            "title": "Рецепт яблочных лепёшек",
+            "ru": "Сосед записывает рецепт на салфетке. Дома ты убираешь её в тетрадь.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "recipe_later",
+      "topic": "recipe_later",
+      "title": "Лепёшки на двоих",
+      "context": "У тебя сохранился рецепт с дворового праздника. В гостях друг предлагает приготовить лепёшки вместе, но яблоки почти закончились.",
+      "speaker": "Друг",
+      "en": "Can we use pears instead?",
+      "ru": "Можно взять груши вместо яблок?",
+      "age": [
+        8,
+        14
+      ],
+      "weight": 1,
+      "target": "use pears",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "use pears",
+          "ru": "взять груши"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, let’s try one with pear.",
+          "ru": "Да, давай попробуем одну с грушей.",
+          "result": {
+            "title": "Новый вариант рецепта",
+            "ru": "Грушевая лепёшка получается сочной. Ты дописываешь новый вариант рядом с рецептом соседа.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "recipe",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "chalk",
+      "topic": "chalk",
+      "title": "Дорожка мелом",
+      "context": "У дома несколько ребят рисуют мелом. Младший ребёнок хочет добавить свой рисунок к дорожке.",
+      "speaker": "Ребёнок",
+      "en": "Can I draw next to you?",
+      "ru": "Можно порисовать рядом с тобой?",
+      "age": [
+        7,
+        10
+      ],
+      "weight": 1,
+      "target": "next to you",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "next to you",
+          "ru": "рядом с тобой"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, draw the next square.",
+          "ru": "Да, нарисуй следующий квадрат.",
+          "result": {
+            "title": "Дорожка общими руками",
+            "ru": "Ребёнок добавляет квадрат, а ты рисуешь внутри стрелку. Получается игра для всего двора.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chalk_later",
+      "topic": "chalk_later",
+      "title": "Дождь смыл игру",
+      "context": "Дождь смывает дорожку, которую вы с ребятами сделали вместе. Тот же ребёнок приходит с мелом и помнит, как начиналась игра.",
+      "speaker": "Ребёнок",
+      "en": "Can we make it again?",
+      "ru": "Можем сделать её снова?",
+      "age": [
+        8,
+        14
+      ],
+      "weight": 1,
+      "target": "make it again",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "make it again",
+          "ru": "сделать это снова"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, let’s add a new turn.",
+          "ru": "Да, давай добавим новый поворот.",
+          "result": {
+            "title": "Двор вспоминает игру",
+            "ru": "Вы рисуете маршрут заново, и дети сами добавляют свои правила.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "chalk",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "glove",
+      "topic": "glove",
+      "title": "Одна варежка",
+      "context": "На скамейке во дворе лежит варежка. Сосед предлагает повесить её на ограду, чтобы хозяин заметил.",
+      "speaker": "Сосед",
+      "en": "Shall we leave it by the gate?",
+      "ru": "Оставим её у калитки?",
+      "age": [
+        8,
+        11
+      ],
+      "weight": 1,
+      "target": "by the gate",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "by the gate",
+          "ru": "у калитки"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, someone might come back.",
+          "ru": "Да, за ней могут вернуться.",
+          "result": {
+            "title": "Варежка у калитки",
+            "ru": "Вы вешаете варежку на видном месте. К вечеру она исчезает.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "glove_later",
+      "topic": "glove_later",
+      "title": "Нашлась пара",
+      "context": "Сосед вспоминает, как вы вернули варежку. Теперь у него несколько находок, и он предлагает устроить для них одно место.",
+      "speaker": "Сосед",
+      "en": "Where can we put this box?",
+      "ru": "Куда поставить эту коробку?",
+      "age": [
+        9,
+        15
+      ],
+      "weight": 1,
+      "target": "this box",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "this box",
+          "ru": "эта коробка"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Put it near the entrance.",
+          "ru": "Поставим её у входа.",
+          "result": {
+            "title": "Место для находок",
+            "ru": "Вы ставите коробку у входа. Следующий потерянный шарф быстро находит хозяина.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "glove",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "rhythm",
+      "topic": "rhythm",
+      "title": "Ритм на крыльце",
+      "context": "Пока вы ждёте, когда закончится дождь, ребёнок рядом выстукивает ритм по перилам и зовёт тебя повторить.",
+      "speaker": "Ребёнок",
+      "en": "Can you copy this beat?",
+      "ru": "Можешь повторить этот ритм?",
+      "age": [
+        8,
+        11
+      ],
+      "weight": 1,
+      "target": "this beat",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "this beat",
+          "ru": "этот ритм"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, play it once more.",
+          "ru": "Да, сыграй ещё раз.",
+          "result": {
+            "title": "Ритм на двоих",
+            "ru": "Вы повторяете ритм, пока не получается сыграть вместе.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rhythm_later",
+      "topic": "rhythm_later",
+      "title": "Перед выходом",
+      "context": "На дворовом празднике тот же ребёнок узнаёт тебя и выстукивает ваш ритм. Перед выходом на сцену ему хочется сыграть вместе.",
+      "speaker": "Ребёнок",
+      "en": "Will you play with me?",
+      "ru": "Сыграешь со мной?",
+      "age": [
+        9,
+        15
+      ],
+      "weight": 1,
+      "target": "play with me",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "play with me",
+          "ru": "сыграть со мной"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, let’s start slowly.",
+          "ru": "Да, давай начнём медленно.",
+          "result": {
+            "title": "Знакомый ритм на сцене",
+            "ru": "Вы начинаете с того самого ритма. На втором такте волнение немного отпускает.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "rhythm",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "kite",
+      "topic": "kite",
+      "title": "Хвост для змея",
+      "context": "На пустыре змей друга всё время крутится и падает. У тебя с собой есть ненужная лента.",
+      "speaker": "Друг",
+      "en": "Can we use your ribbon?",
+      "ru": "Можно взять твою ленту?",
+      "age": [
+        9,
+        12
+      ],
+      "weight": 1,
+      "target": "your ribbon",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "your ribbon",
+          "ru": "твоя лента"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, let’s make a tail.",
+          "ru": "Да, давай сделаем хвост.",
+          "result": {
+            "title": "Змей держится в воздухе",
+            "ru": "Вы привязываете ленту. Змей перестаёт крутиться и поднимается выше.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kite_later",
+      "topic": "kite_later",
+      "title": "Ветер на пустыре",
+      "context": "Друг приносит нового змея на пустырь. Он помнит, что лента помогла в прошлый раз, но теперь ветер намного сильнее.",
+      "speaker": "Друг",
+      "en": "Is the wind too strong?",
+      "ru": "Ветер слишком сильный?",
+      "age": [
+        10,
+        16
+      ],
+      "weight": 1,
+      "target": "too strong",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "too strong",
+          "ru": "слишком сильный"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, let’s wait a little.",
+          "ru": "Да, давай немного подождём.",
+          "result": {
+            "title": "Удачный запуск",
+            "ru": "Вы ждёте, пока ветер стихнет. Змей взлетает без рывка.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "kite",
+        "answer": "yes"
+      }
+    },
+    {
+      "id": "postcard",
+      "topic": "postcard",
+      "title": "Открытка с двором",
+      "context": "На детском празднике предлагают нарисовать открытку о месте, где ты любишь играть.",
+      "speaker": "Организатор",
+      "en": "What will you draw?",
+      "ru": "Что ты нарисуешь?",
+      "age": [
+        9,
+        12
+      ],
+      "weight": 1,
+      "target": "will you draw",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "will you draw",
+          "ru": "ты нарисуешь"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "I’ll draw our yard.",
+          "ru": "Я нарисую наш двор.",
+          "result": {
+            "title": "Двор на открытке",
+            "ru": "Ты рисуешь двор с большой скамейкой. Открытку вешают на выставку.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "No, thanks.",
+          "ru": "Нет, спасибо.",
+          "result": {
+            "title": "Свой выбор",
+            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "postcard_later",
+      "topic": "postcard_later",
+      "title": "Открытка для новичка",
+      "context": "Организатор сохранил твою открытку с двором. На праздник приходит ребёнок, который недавно переехал, и берёт её со стенда.",
+      "speaker": "Ребёнок",
+      "en": "Is this yard near here?",
+      "ru": "Этот двор недалеко?",
+      "age": [
+        10,
+        16
+      ],
+      "weight": 1,
+      "target": "near here",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "hint": "Обрати внимание на выражение в вопросе.",
+      "vocabulary": [
+        {
+          "en": "near here",
+          "ru": "недалеко отсюда"
+        }
+      ],
+      "options": [
+        {
+          "id": "yes",
+          "en": "Yes, I can show you the bench.",
+          "ru": "Да, могу показать тебе скамейку.",
+          "result": {
+            "title": "Рисунок стал приглашением",
+            "ru": "Вы находите скамейку с открытки. Ребёнок спрашивает, можно ли прийти сюда поиграть завтра.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "no",
+          "en": "Sorry, I have to go.",
+          "ru": "Извини, мне пора.",
+          "result": {
+            "title": "До другой встречи",
+            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ],
+      "after": {
+        "id": "postcard",
+        "answer": "yes"
+      }
+    }
+  ],
+  "title": "Повседневные ситуации"
+}

@@ -2,9 +2,10 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import run, build, solo
+import runner as run
+import support, solo
 
-GAME = build.HERE.parents[1] / '1in8b-research'
+GAME = support.ROOT
 CATALOG = GAME / 'src/game/decision-actions.json'
 
 def main():
@@ -17,11 +18,11 @@ def main():
     out=args.out.resolve()
     out.mkdir(parents=True)
     if args.check:
-        data=solo.engine(GAME,'stories',build.parse(build.read(args.check)))
+        data=solo.engine(GAME,'stories',support.parse(support.read(args.check)))
         run.save(out/'decisions.json',data)
         return
     runner = run.Runner(out, {'config': run.DEFAULTS})
-    catalog = build.parse(build.read(CATALOG))
+    catalog = support.parse(support.read(CATALOG))
     texts = solo.engine(GAME,'catalog')
     def write(key):
         actions = {a: texts.get('choice.'+a, a) for a in catalog[key]}
@@ -34,20 +35,20 @@ job: от одной до трёх вакансий. offer — одна унив
 children: первый вариант детей пока нет, второй дети уже есть, childfree значит больше не планировать детей навсегда, waitChild отложить на несколько лет.
 apprenticeship: сохранить сроки обучения, keepJob — отказаться от обучения без предположения о текущей занятости.
 balance: 40 лет. Не предполагать наличия детей или партнёра.
-""" + build.dump(dict(decision=key, actions=actions))
+""" + support.dump(dict(decision=key, actions=actions))
         prompt += "\nПиши только про " + key + ". Ровно ДВА объекта. Прямой диалог, естественные ответы собеседнику, разные начала фраз, избегай повтора I want. Деталь должна влиять на смысл. Не подставляй конкретные значения вместо фигурных скобок! job: только принятие готового предложения, без конкретной профессии, графика, числа предложений и условий, {job} обязательно в offer."
         for _ in range(3):
             try:
-                rows = build.parse(runner.call('worker',key,prompt))
-                build.check(isinstance(rows,list) and len(rows)==2,'Нужно 2 сцены')
+                rows = support.parse(runner.call('worker',key,prompt))
+                support.check(isinstance(rows,list) and len(rows)==2,'Нужно 2 сцены')
                 for row in rows:
-                    build.check(set(row['choices'])==set(actions),'Сохрани ключи действий')
+                    support.check(set(row['choices'])==set(actions),'Сохрани ключи действий')
                     for lang in ('en','ru'):
                         token = {'marriage':'{partner}', 'relationship':'{name}'}.get(key,'')
-                        build.check(token in row['context'], 'Нет '+token)
+                        support.check(token in row['context'], 'Нет '+token)
                         if key=='job':
-                            build.check('{job}' in row['choices']['offer'][lang],'Нет {job}')
-                baseline = build.parse(build.read(CATALOG.with_name('decision-stories.json')))
+                            support.check('{job}' in row['choices']['offer'][lang],'Нет {job}')
+                baseline = support.parse(support.read(CATALOG.with_name('decision-stories.json')))
                 solo.engine(GAME,'stories',{**baseline,key:rows})
                 return rows
             except (ValueError,TypeError,KeyError) as error:
@@ -57,9 +58,9 @@ balance: 40 лет. Не предполагать наличия детей ил
         data = dict(zip(catalog,pool.map(write,catalog)))
     run.save(out/'draft.json',data)
     data=solo.engine(GAME,'stories',data)
-    issues = build.parse(runner.call('review','decisions','Проверь естественность, точность переводов и намерения. Только JSON массив замечаний или []. Без инструментов. marriage и children различают до и после совместного проживания и рождения детей соответственно. '+build.dump(data)))
+    issues = support.parse(runner.call('review','decisions','Проверь естественность, точность переводов и намерения. Только JSON массив замечаний или []. Без инструментов. marriage и children различают до и после совместного проживания и рождения детей соответственно. '+support.dump(data)))
     run.save(out/'review.json',issues)
-    build.check(issues==[], 'Исправь draft.json по review.json перед импортом')
+    support.check(issues==[], 'Исправь draft.json по review.json перед импортом')
     run.save(out/'decisions.json',data)
 
 if __name__ == '__main__':
