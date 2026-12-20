@@ -1,10 +1,10 @@
 import type {Life} from './types';
 import type {MilitaryRetirementContext} from './military-retirement';
-import {getCountries} from './countries';
+import {getPlaces} from './countries';
 import {observedPensionHistory,pensionAmountAtYear} from './pension-history';
 import {prepareMilitaryRetirementRecord,commitMilitaryRetirementRecord} from './military-retirement-state';
 export interface MilitaryRetirementFacts {age:number;formalYears:number;civilYears:number;careerIncome:number;careerPercentile:number|null}
-const countries=Object.fromEntries(getCountries().map(country=>[country.id,country]));
+const countries=Object.fromEntries(getPlaces().map(country=>[country.id,country]));
 function inputs(life:Life,draw:()=>number){
  const academy=life.academics?.academy,e=academy?.employment,c=e?.career,f=e?.retirementFacts;
  if(!life.alive||!e||!c||!f||f.age!==life.age||f.formalYears<c.formalYears||life.justice.prisonUntil!==null||c.experienceYears>=20&&!e.lastMilitaryPay||!observedPensionHistory(life.history,life.age).complete)return null;

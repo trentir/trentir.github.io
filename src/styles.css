@@ -3297,7 +3297,7 @@ p {
 }
 .record li {
   position: relative;
-  grid-template-columns: 58px 1fr 22px;
+  grid-template-columns: 6.5em minmax(0, 1fr);
   gap: 14px;
   padding: 5px 0;
   border: 0;
@@ -3307,7 +3307,9 @@ p {
 .record li::before {
   content: "";
   position: absolute;
-  left: 64px;
+  grid-column: 2;
+  left: 0;
+  transform: translateX(-50%);
   top: 0;
   bottom: 0;
   width: 1px;
@@ -3339,8 +3341,9 @@ p {
 .record li > div::before {
   content: "";
   position: absolute;
-  left: -11px;
-  top: 0.55em;
+  left: 0;
+  top: 0.775em;
+  transform: translate(-50%, -50%);
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -3366,8 +3369,7 @@ p {
   background: color-mix(in srgb, var(--wine) 7%, transparent);
 }
 .record li.event-decision > div::before {
-  left: -11px;
-  top: 0.9em;
+  top: calc(0.775em + 6px);
 }
 .record li.event-everyday > div {
   color: color-mix(in srgb, var(--ink) 78%, var(--muted));
@@ -3413,11 +3415,7 @@ p {
 }
 @media (max-width: 700px) {
   .record li {
-    grid-template-columns: 50px 1fr 20px;
     gap: 12px;
-  }
-  .record li::before {
-    left: 56px;
   }
 }
 .game-grid .panel h3 {
@@ -4709,34 +4707,46 @@ svg.portrait {
 }
 
 /* --- Stat Effect Inspection and Moments --- */
-.fx-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 6px;
-}
-.fxk {
-  font-family: monospace;
-  font-size: 11px;
+.record-impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
+}
+.record-impact .gain {
+  color: var(--teal);
+  font-weight: 600;
+}
+.record-impact .loss {
+  color: var(--wine);
+  font-weight: 600;
+}
+.record li button.fxk {
+  display: block;
+  white-space: normal;
+  text-align: start;
+  margin-top: 3px;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12px;
   background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0 4px;
   cursor: pointer;
-  line-height: 1.2;
+  opacity: 1;
 }
-.fxk:hover {
-  background: rgba(0, 0, 0, 0.05);
-  color: var(--ink);
+.record li button.fxk:hover {
+  text-decoration: underline;
 }
-.fx {
-  font-size: 11px;
-  color: #059669;
-  background: rgba(5, 150, 105, 0.08);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 500;
+.record .fx {
+  grid-column: 2;
+  margin-top: -8px;
+  padding-left: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 li.event-family.hasfx,
 li.event-career.hasfx,
@@ -6180,6 +6190,28 @@ li.event-health.hasfx {
   border-color: var(--teal);
   background: var(--soft);
 }
+.home-mode-actions .solo-entry {
+  min-height: 50px;
+  padding: 10px 16px;
+  border-color: #216452;
+  background: #216452;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+.home-mode-actions .solo-entry:hover:not(:disabled) {
+  border-color: #194f40;
+  background: #194f40;
+}
+[data-theme="dark"] .home-mode-actions .solo-entry {
+  border-color: #8bd1b5;
+  background: #8bd1b5;
+  color: #142c24;
+}
+[data-theme="dark"] .home-mode-actions .solo-entry:hover:not(:disabled) {
+  border-color: #a4dfc8;
+  background: #a4dfc8;
+}
 .hero-resume-text { display: grid; gap: 2px; overflow-wrap: anywhere; }
 .hero-resume-name { font-size: 13px; color: var(--muted); }
 .home-mode-actions :is(button, a):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -6435,3 +6467,45 @@ button.reading-toggle {
 }
 @keyframes reply-progress {from{width:var(--before)}}
 .word-bank button:hover {color:var(--paper);background:var(--teal)}
+
+.medical-care-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 14px 0 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal) 6%, var(--paper));
+}
+.medical-care-card .care-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.medical-care-details { padding: 14px 16px; }
+.medical-care-details h3 { margin: 0 0 4px; font-size: 15px; }
+.medical-care-details p { margin: 0; color: var(--muted); font-size: 13px; }
+@media (max-width: 560px) {
+  .medical-care-card { grid-template-columns: minmax(0, 1fr); }
+  .medical-care-card .care-scene { height: 140px; min-height: 0; }
+}
+
+.modal:has(.medical-care-card) .modal-body > h2 {
+  font-size: clamp(17px, 3vw, 21px);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.medical-care-details {
+  align-self: center;
+}
+.medical-care-details strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.medical-choices .choice-label {
+  overflow-wrap: anywhere;
+}

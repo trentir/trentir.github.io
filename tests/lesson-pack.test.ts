@@ -53,10 +53,15 @@ test("background matches category and defaults to once per life",()=>{
   assert.equal(life.lessons!.history.length,1);
 });
 
-import everyday from "../src/game/everyday.json";
+import everyday from "../src/game/content/lessons/everyday.json";
 test("workshop charges only affordable choices and records actual deltas once",()=>{
-  const life=attachPack(fresh(),parsePack(everyday));
-  life.lessons!.pending="postcard_or_cup";
+  const [sample]=everyday.events;
+  const workshop={...sample,id:"postcard_or_cup",options:[
+    {...sample.options[0],id:"add_cup_painting",result:{...sample.options[0].result,effects:{savings:-17.24,happiness:2}}},
+    {...sample.options[1],id:"postcards_only"},
+  ]};
+  const life=attachPack(fresh(),parsePack({...everyday,events:[workshop]}));
+  life.lessons!.pending=workshop.id;
   life.stats.savings=0;
   assert.equal(answerLesson(life,"add_cup_painting"),life);
   life.stats.savings=100;

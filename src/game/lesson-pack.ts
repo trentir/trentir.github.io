@@ -129,8 +129,8 @@ function eligible(l:Life,e:Scene) {
 }
 
 // Keep lesson selection independent from the simulator's random stream.
-function pick<T extends Scene>(l:Life, candidates:T[]) {
-  const pool=candidates.filter(e=>eligible(l,e));
+function pick<T extends Scene>(l:Life, candidates:T[], available?:(id:string)=>boolean) {
+  const pool=candidates.filter(e=>eligible(l,e) && (!available || available(e.id)));
   const draw=(Math.imul(l.seed ^ Math.imul(l.age+1,2654435761) ^ l.lessons!.history.length,1664525)>>>0)/4294967296;
   let threshold=draw*pool.reduce((n,e)=>n+e.weight,0);
   return pool.find(e=>(threshold-=e.weight)<0);
@@ -143,10 +143,10 @@ export function varyBackground(l:Life, entry:GameEvent) {
   entry.params.lessonId=e.id;
   log.history.push({id:e.id,age:l.age,translated:false,hinted:false});
 }
-export function offerLesson(l:Life) {
+export function offerLesson(l:Life, available?:(id:string)=>boolean) {
   const log=l.lessons;
   if (!log || log.pending || log.year===l.age || log.reserved===l.age || l.pendingDecision || !l.alive) return false;
-  const e=pick(l,log.pack.events.filter(e=>e.kind!=="background"));
+  const e=pick(l,log.pack.events.filter(e=>e.kind!=="background"),available);
   if (!e) return false;
   log.pending=e.id;
   log.year=l.age;

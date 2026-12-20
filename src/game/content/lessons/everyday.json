@@ -19,7 +19,7 @@
       "target": "some seeds",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: some seeds — немного семян.",
       "vocabulary": [
         {
           "en": "some seeds",
@@ -27,6 +27,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "How deep should I plant them?",
+          "ru": "На какую глубину их сажать?",
+          "result": {
+            "title": "Стаканчик с семенами",
+            "ru": "Ты оставляешь семена соседке, а она показывает, насколько глубоко их надо посадить.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, I can grow them.",
@@ -36,18 +48,6 @@
             "ru": "Ты сажаешь семена в стаканчик. Через неделю показывается первый росток.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
-          "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -69,7 +69,7 @@
       "target": "plant them",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: plant them — посадить их.",
       "vocabulary": [
         {
           "en": "plant them",
@@ -91,11 +91,11 @@
         },
         {
           "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
+          "en": "Let’s leave them in the cup for now.",
+          "ru": "Давай пока оставим их в стаканчике.",
           "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "title": "Куда пересадить цветы",
+            "ru": "Вы ставите стаканчик на подоконник и отмечаете, сколько часов там светло.",
             "effects": {
               "happiness": 2
             }
@@ -123,7 +123,7 @@
       "target": "draw a map",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: draw a map — нарисовать карту.",
       "vocabulary": [
         {
           "en": "draw a map",
@@ -145,11 +145,11 @@
         },
         {
           "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
+          "en": "Let’s walk the route together.",
+          "ru": "Давай пройдём этот путь вместе.",
           "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "title": "Карта двора",
+            "ru": "Вы проходите весь маршрут и замечаете проход между домами, которого не было видно издалека.",
             "effects": {
               "happiness": 2
             }
@@ -173,7 +173,7 @@
       "target": "the playground",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: the playground — площадка.",
       "vocabulary": [
         {
           "en": "the playground",
@@ -181,6 +181,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "Go straight past the swings.",
+          "ru": "Иди прямо мимо качелей.",
+          "result": {
+            "title": "Дорога к площадке",
+            "ru": "Ты проводишь пальцем по карте и показываешь, где две дорожки снова сходятся.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Turn left at the swings.",
@@ -190,18 +202,6 @@
             "ru": "По твоей подсказке новенький находит площадку и присоединяется к игре.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
-          "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -227,7 +227,7 @@
       "target": "leave your book",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: leave your book — оставить свою книгу.",
       "vocabulary": [
         {
           "en": "leave your book",
@@ -235,6 +235,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "Can I borrow something to read here?",
+          "ru": "Можно взять что-нибудь почитать здесь?",
+          "result": {
+            "title": "Книга на обмен",
+            "ru": "Ты сохраняешь свою книгу и находишь на полке сборник коротких рассказов.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, someone else can read it.",
@@ -244,18 +256,6 @@
             "ru": "Ты оставляешь книгу на полке обмена. На следующий день её уже нет.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
-          "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -277,7 +277,7 @@
       "target": "write back",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: write back — написать в ответ.",
       "vocabulary": [
         {
           "en": "write back",
@@ -299,11 +299,11 @@
         },
         {
           "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
+          "en": "Let’s draw our favourite scene instead.",
+          "ru": "Давай лучше нарисуем любимый эпизод.",
           "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "title": "Записка в книге",
+            "ru": "Вы оставляете на полке рисунок с подписью, чтобы его увидел следующий читатель.",
             "effects": {
               "happiness": 2
             }
@@ -331,7 +331,7 @@
       "target": "help me",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: help me — помоги мне.",
       "vocabulary": [
         {
           "en": "help me",
@@ -353,11 +353,11 @@
         },
         {
           "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
+          "en": "I can carry your bag while you push.",
+          "ru": "Я понесу твою сумку, пока ты катишь велосипед.",
           "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "title": "Шатающееся колесо",
+            "ru": "Друг катит велосипед, а ты несёшь его тяжёлую сумку до дома.",
             "effects": {
               "happiness": 2
             }
@@ -381,7 +381,7 @@
       "target": "ride to the park",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: ride to the park — поехать в парк.",
       "vocabulary": [
         {
           "en": "ride to the park",
@@ -389,6 +389,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "Can we check the brakes first?",
+          "ru": "Можно сперва проверить тормоза?",
+          "result": {
+            "title": "Первая поездка",
+            "ru": "На месте вы проверяете оба тормоза и подтягиваете один рычаг.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Let’s try a short ride first.",
@@ -398,18 +410,6 @@
             "ru": "Вы делаете круг у дома. Колесо держится, и друг перестаёт бояться поездки.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
-          "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -435,7 +435,7 @@
       "target": "the recipe",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: the recipe — рецепт.",
       "vocabulary": [
         {
           "en": "the recipe",
@@ -443,6 +443,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "Can you show me how to make it?",
+          "ru": "Покажешь, как это приготовить?",
+          "result": {
+            "title": "Рецепт на салфетке",
+            "ru": "Вы готовите вместе. Ты узнаёшь по запаху, когда пора снять сковороду с огня.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, please write it down.",
@@ -452,18 +464,6 @@
             "ru": "Сосед записывает рецепт на салфетке. Дома ты убираешь её в тетрадь.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
-          "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -485,7 +485,7 @@
       "target": "use pears",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: use pears — взять груши.",
       "vocabulary": [
         {
           "en": "use pears",
@@ -507,11 +507,11 @@
         },
         {
           "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
+          "en": "Let’s use apples this time.",
+          "ru": "Давай в этот раз возьмём яблоки.",
           "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "title": "Лепёшки на двоих",
+            "ru": "Вы оставляете груши на потом и сравниваете, как меняется вкус со спелыми яблоками.",
             "effects": {
               "happiness": 2
             }
@@ -539,7 +539,7 @@
       "target": "next to you",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: next to you — рядом с тобой.",
       "vocabulary": [
         {
           "en": "next to you",
@@ -561,11 +561,11 @@
         },
         {
           "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
+          "en": "You can finish this part.",
+          "ru": "Можешь закончить эту часть.",
           "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "title": "Дорожка мелом",
+            "ru": "Ты передаёшь мел и наблюдаешь, как из твоей линии получается крыша.",
             "effects": {
               "happiness": 2
             }
@@ -589,7 +589,7 @@
       "target": "make it again",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: make it again — сделать это снова.",
       "vocabulary": [
         {
           "en": "make it again",
@@ -597,6 +597,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "Let’s draw something different today.",
+          "ru": "Давай сегодня нарисуем что-нибудь другое.",
+          "result": {
+            "title": "Дождь смыл игру",
+            "ru": "Вы рисуете вместо прежней дорожки огромную рыбу.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, let’s add a new turn.",
@@ -606,18 +618,6 @@
             "ru": "Вы рисуете маршрут заново, и дети сами добавляют свои правила.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
-          "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -643,7 +643,7 @@
       "target": "by the gate",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: by the gate — у калитки.",
       "vocabulary": [
         {
           "en": "by the gate",
@@ -651,6 +651,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "Let’s give it to the person at the desk.",
+          "ru": "Давай отдадим её дежурному.",
+          "result": {
+            "title": "Одна варежка",
+            "ru": "Дежурный кладёт перчатку на стойку, где её можно будет спросить.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, someone might come back.",
@@ -660,18 +672,6 @@
             "ru": "Вы вешаете варежку на видном месте. К вечеру она исчезает.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
-          "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -693,7 +693,7 @@
       "target": "this box",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: this box — эта коробка.",
       "vocabulary": [
         {
           "en": "this box",
@@ -715,11 +715,11 @@
         },
         {
           "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
+          "en": "Put it by the window.",
+          "ru": "Поставь её у окна.",
           "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "title": "Нашлась пара",
+            "ru": "Вы переставляете коробку туда, где её лучше видно при дневном свете.",
             "effects": {
               "happiness": 2
             }
@@ -747,7 +747,7 @@
       "target": "this beat",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: this beat — этот ритм.",
       "vocabulary": [
         {
           "en": "this beat",
@@ -769,11 +769,11 @@
         },
         {
           "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
+          "en": "Can you clap it more slowly?",
+          "ru": "Можешь прохлопать его медленнее?",
           "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "title": "Ритм на крыльце",
+            "ru": "Приятель разбирает ритм на части, а ты слушаешь, где нужна пауза.",
             "effects": {
               "happiness": 2
             }
@@ -797,7 +797,7 @@
       "target": "play with me",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: play with me — сыграть со мной.",
       "vocabulary": [
         {
           "en": "play with me",
@@ -805,6 +805,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "I’ll clap while you play.",
+          "ru": "Я буду хлопать, пока ты играешь.",
+          "result": {
+            "title": "Перед выходом",
+            "ru": "Друг играет мелодию, а ты отбиваешь ритм ладонями.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, let’s start slowly.",
@@ -814,18 +826,6 @@
             "ru": "Вы начинаете с того самого ритма. На втором такте волнение немного отпускает.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
-          "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -851,7 +851,7 @@
       "target": "your ribbon",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: your ribbon — твоя лента.",
       "vocabulary": [
         {
           "en": "your ribbon",
@@ -859,6 +859,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "I can find some string instead.",
+          "ru": "Я могу вместо этого найти бечёвку.",
+          "result": {
+            "title": "Хвост для змея",
+            "ru": "Вы оставляете ленту и находите кусок бечёвки для ремонта змея.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, let’s make a tail.",
@@ -868,18 +880,6 @@
             "ru": "Вы привязываете ленту. Змей перестаёт крутиться и поднимается выше.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
-          "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }
@@ -901,7 +901,7 @@
       "target": "too strong",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: too strong — слишком сильный.",
       "vocabulary": [
         {
           "en": "too strong",
@@ -923,11 +923,11 @@
         },
         {
           "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
+          "en": "Let’s go somewhere less windy.",
+          "ru": "Давай пойдём туда, где меньше ветра.",
           "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
+            "title": "Ветер на пустыре",
+            "ru": "Вы ищете защищённое место за домом и проверяете ветер ещё раз.",
             "effects": {
               "happiness": 2
             }
@@ -955,7 +955,7 @@
       "target": "will you draw",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: will you draw — ты нарисуешь.",
       "vocabulary": [
         {
           "en": "will you draw",
@@ -977,11 +977,11 @@
         },
         {
           "id": "no",
-          "en": "No, thanks.",
-          "ru": "Нет, спасибо.",
+          "en": "I’ll draw the view from my window.",
+          "ru": "Я нарисую вид из окна.",
           "result": {
-            "title": "Свой выбор",
-            "ru": "Ты вежливо отказываешься и возвращаешься к своим делам.",
+            "title": "Открытка с двором",
+            "ru": "Ты рисуешь крыши, которые видишь из дома, и добавляешь птицу на антенне.",
             "effects": {
               "happiness": 2
             }
@@ -1005,7 +1005,7 @@
       "target": "near here",
       "kind": "meaning_choice",
       "mode": "ready_replies",
-      "hint": "Обрати внимание на выражение в вопросе.",
+      "hint": "Подсказка к реплике: near here — недалеко отсюда.",
       "vocabulary": [
         {
           "en": "near here",
@@ -1013,6 +1013,18 @@
         }
       ],
       "options": [
+        {
+          "id": "no",
+          "en": "Let me show you on the map.",
+          "ru": "Дай покажу тебе на карте.",
+          "result": {
+            "title": "Открытка для новичка",
+            "ru": "Ты отмечаешь двор на карте и показываешь, как туда дойти.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
         {
           "id": "yes",
           "en": "Yes, I can show you the bench.",
@@ -1022,18 +1034,6 @@
             "ru": "Вы находите скамейку с открытки. Ребёнок спрашивает, можно ли прийти сюда поиграть завтра.",
             "effects": {
               "social": 2
-            }
-          }
-        },
-        {
-          "id": "no",
-          "en": "Sorry, I have to go.",
-          "ru": "Извини, мне пора.",
-          "result": {
-            "title": "До другой встречи",
-            "ru": "Ты говоришь, что тебе пора. Вы прощаетесь и расходитесь по своим делам.",
-            "effects": {
-              "happiness": 2
             }
           }
         }

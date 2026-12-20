@@ -1,6 +1,7 @@
+import {hobbyDisplayKey} from "./physical-hobbies";
 import {support,checkLanguage,russian} from "./lesson-language";
-import actions from "./decision-actions.json";
-import raw from "./decision-stories.json";
+import actions from "./content/dialogues/decision-actions.json";
+import raw from "./content/dialogues/decision-stories.json";
 import type { Life } from "./types";
 import { z } from "zod";
 
@@ -68,13 +69,22 @@ export function decisionStory(life: Life, en:(key:string)=>string, ru:(key:strin
     });
   }
   if (required.size) return;
-  return {kind,help:{...row,context:fill(row.context)},scene:{en:fill(row.scene.en),ru:fill(row.scene.ru)},options};
+  const hobby=kind==="balance" ? life.hobbies[0] : undefined;
+  const context=fill(row.context)+(hobby ? " Среди твоих увлечений — "+ru(hobbyDisplayKey(life,hobby.id))+"." :
+    kind==="balance" && life.family.children.some(child=>child.alive) ? " Можно провести один из вечеров с детьми." : "");
+  return {kind,help:{...row,context},scene:{en:fill(row.scene.en),ru:fill(row.scene.ru)},options};
 }
 
 // These are the simulator's fixed actions, independent of which dialogue was used.
 export function storyResult(before:Life,after:Life,id:string){
   const decision=before.pendingDecision;
   if(!decision || !after.decisions.includes(decision.id))return;
+  if(decision.key==="decision.academicAfterUniversity"){
+    if(id==="academicKeep")return "Ты продолжаешь работать на прежнем месте.";
+    if(id==="academicWork")return "Ты начинаешь поиск работы.";
+    if(after.academics?.enrollment?.stage==="graduate")return "Тебя приняли в магистратуру.";
+    return id==="academicGraduateAbroad"?"Заявка на обучение за границей рассмотрена.":"В этот раз поступить не удалось.";
+  }
   if(decision.key==="decision.job"){
     return id==="wait"?"Поиск продолжается. Сейчас у тебя нет работы.":"Предложение принято. У тебя новая работа.";
   }

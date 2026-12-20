@@ -1,4 +1,6 @@
-import {lessonTask, offerLesson, outcome, varyBackground} from "./lesson-pack";
+import { backgroundEvents } from "./content/background-events";
+import exampleData from "./content/lessons/exemplars.json";
+import {contract,lessonTask, offerLesson, outcome, varyBackground} from "./lesson-pack";
 import{hobbyDisplayId}from'./physical-hobbies';
 import{isPhysicalEquipmentDecision,physicalEquipmentDecision,resolvePhysicalEquipment,refreshScheduledPhysicalEquipment}from'./physical-decisions';
 import {observePhysicalYear} from './physical-runtime';
@@ -60,7 +62,7 @@ import { parseDescendantDecision, refreshScheduledFamilyDecisions, FAMILY_LIMITS
 import { emptyHealthcare,FOLLOWUP_TREATMENTS,HEALTH_TREATMENTS,healthDecisionKey,treatmentCost } from './health';
 export { emptyHealthcare, getHealthSummary, treatmentCost } from './health';
 export {hobbySearchAvailable,hobbySearchPrice} from './hobby-runtime';
-import { getCountries } from './countries';
+import { geographyPool, getCountryById, isRussianRegion, nationalCountryId } from './countries';
 import type { Allocation,Budget,Country,DailyTheme,Decision,Era,EventKind,EventParams,Focus,HealthEpisode,HealthTreatment,HobbyId,Job,Life,Person,PetKind,Religion,Settings,Sex,SpendingCategory,Stats,Trajectory } from './types';
 export type * from './types';
 export { ENGINE_MESSAGES } from './messages';
@@ -83,7 +85,6 @@ export function getDailyTheme(day=new Date().toISOString().slice(0,10)):DailyThe
   return {id:(['safeRoads','learning','kindness','freshAir'] as const)[((offset%4)+4)%4],day};
 }
 export function emptyBudget(): Budget { return { income: 0, tax: 0, food: 0, housing: 0, transport: 0, health: 0, leisure: 0, education: 0, dependents: 0, totalExpenses: 0, annualSavings: 0 }; }
-const countries = getCountries();
 const clamp = (value: number, min = 0, max = 100) => Math.min(max, Math.max(min, value));
 const round = (value: number) => Math.round(value * 100) / 100;
 
@@ -97,6 +98,7 @@ function random(state: { rng: number }): number {
 }
 function pick<T>(state: { rng: number }, values: readonly T[]): T { return values[Math.floor(random(state) * values.length)]; }
 function weightedCountry(state: { rng: number }, settings: Settings): Country {
+  const countries = geographyPool(settings.geography);
   const explicit = countries.find(country => country.id === settings.country);
   if (explicit) return { ...explicit };
   const field = settings.weightMode === 'population' ? 'pop' : 'births';
@@ -109,12 +111,12 @@ function weightedCountry(state: { rng: number }, settings: Settings): Country {
 interface Table { q: number[]; survival: number[]; expectancy: number }
 const tableCache = new Map<string, Table>();
 function table(country: Country, sex: Sex): Table {
-  const key = [country.id, country.le, country.gap, country.u5, country.im, sex].join(':');
+  const target = country.lifeExpectancyBySex?.[sex] ?? (country.le + country.gap * (sex === 'F' ? 0.49 : -0.51));
+  const key = [country.id, target, country.u5, country.im, sex].join(':');
   const cached = tableCache.get(key);
   if (cached) return cached;
   // Infant/under-five hazards and a calibrated Gompertz–Makeham adult curve.
   // Adapted from the MIT born-somewhere reference, with terminal-year calibration.
-  const target = country.le + country.gap * (sex === 'F' ? 0.49 : -0.51);
   const sexFactor = sex === 'F' ? 0.92 : 1.08;
   const q0 = clamp(country.im / 1000 * sexFactor, 0.00001, 0.25);
   const under5 = clamp(country.u5 / 1000 * sexFactor, q0 + 0.00005, 0.35);
@@ -167,6 +169,13 @@ const namePools: Record<string, [string[], string[], string[]]> = {
   ssa: [['Kofi', 'Kwame', 'Amadou', 'Moussa', 'Ibrahim', 'Emmanuel'], ['Amina', 'Fatou', 'Ama', 'Abena', 'Grace', 'Mariam'], ['Mensah', 'Diallo', 'Traoré', 'Diop', 'Kamara', 'Okafor']],
 };
 function personName(state: { rng: number }, country: Country, sex: Sex): string {
+  if (isRussianRegion(country.id)) {
+    const first = pick(state, sex === 'M'
+      ? ['Александр', 'Дмитрий', 'Иван', 'Михаил', 'Алексей', 'Николай']
+      : ['Анастасия', 'Мария', 'София', 'Анна', 'Дарья', 'Елена']);
+    const last = pick(state, ['Иванов', 'Петров', 'Смирнов', 'Волков', 'Соколов', 'Попов']);
+    return `${first} ${last}${sex === 'F' ? 'а' : ''}`;
+  }
   const group = country.id === 'CHN' || country.id === 'TWN' || country.id === 'HKG' || country.id === 'MAC' ? 'zh'
     : country.id === 'IND' || country.id === 'NPL' ? 'hi'
     : country.id === 'JPN' ? 'ja' : country.id === 'KOR' || country.id === 'PRK' ? 'ko'
@@ -195,7 +204,7 @@ function jobFor(state: { rng: number }, country: Country, education: number): Jo
   return random(state) < country.agr / 100 ? 'farmer' : 'service';
 }
 function person(life: Life, role: string, age: number, sex: Sex): Person {
-  return { id: `${role}-${life.rng.toString(36)}`, name: personName(life, life.country, sex), sex, country: life.country.id, citizenship:life.country.id, age,
+  return { id: `${role}-${life.rng.toString(36)}`, name: personName(life, life.country, sex), sex, country: life.country.id, citizenship:nationalCountryId(life.country.id), age,
     birthYear: life.year - age, alive: true, deathAge: null, job: age >= 18 ? jobFor(life, life.country, 2) : 'none' };
 }
 function event(life: Life, key: string, kind: EventKind, icon: string, params: EventParams = {}) {
@@ -258,13 +267,15 @@ function updateCurrentHistory(life: Life) {
 function normalizedSettings(settings: Settings): Settings {
   let themeDay=new Date().toISOString().slice(0,10);
   try { themeDay=getDailyTheme(settings.dailyThemeDay).day; } catch { /* Invalid optional settings use today's theme. */ }
+  const geography = settings.geography === 'russia' || (settings.country && isRussianRegion(settings.country)) ? 'russia' : undefined;
   return {
+    ...(geography ? { geography } : {}),
     weightMode: ['births', 'population', 'equal'].includes(settings.weightMode) ? settings.weightMode : 'births',
     era: ['past', 'today', 'future', 'random'].includes(settings.era) ? settings.era : 'today',
     duration: [30, 60, 90].includes(settings.duration) ? settings.duration : 60,
     gentler: settings.gentler === true, classroom: settings.classroom === true, autoChoices: settings.autoChoices === true,
-    ...(countries.some(c => c.id === settings.country) ? { country: settings.country } : {}),
-    ...(countries.some(c => c.id === settings.realCountry) ? { realCountry: settings.realCountry } : {}),
+    ...(geographyPool(geography).some(c => c.id === settings.country) ? { country: settings.country } : {}),
+    ...(settings.realCountry && getCountryById(settings.realCountry) ? { realCountry: settings.realCountry } : {}),
     dailyThemeDay:themeDay,
   };
 }
@@ -334,7 +345,7 @@ export function createLife(settings: Settings = DEFAULT_SETTINGS, seed?: number)
 /** Health and mortality share one annual checkpoint. Resolving care never rerolls that year. */
 function beginHealthEpisode(life: Life, patientId: string, diagnosis: HealthEpisode['diagnosis'], level: HealthEpisode['level'], untreatedRisk: number) {
   const patient = patientId === 'self' ? null : life.family.children.find(child => child.id === patientId)!;
-  const country = patient ? countries.find(country => country.id === patient.country)! : life.country;
+  const country = patient ? getCountryById(patient.country)! : life.country;
   const patientAge = patient?.age ?? life.age;
   const access = clamp(0.3 + country.le / 180 + (life.residence === 'urban' ? 0.08 : -0.08) + life.stats.incomeQuintile * 0.025, 0.25, 0.95);
   const episode: HealthEpisode = {
@@ -380,7 +391,7 @@ function checkHealthcare(life: Life) {
     if (medical.childChecks.some(check => check.id === child.id && check.age === life.age)) continue;
     medical.childChecks = medical.childChecks.filter(check => check.id !== child.id);
     medical.childChecks.push({ id: child.id, age: life.age });
-    const country = countries.find(country => country.id === child.country)!;
+    const country = getCountryById(child.country)!;
     const hazard = mortality(country, child.sex, child.age, life.era);
     const incidence = Math.max(hazard, child.age === 0 ? 0.07 : 0.025);
     if (random(life) < incidence) {
@@ -479,7 +490,7 @@ function yearlyFamily(life: Life) {
   const relatives = [...life.family.parents, ...life.family.siblings, ...life.family.children, ...householdPartners(life)];
   for (const relative of relatives) {
     if (!relative.alive) continue;
-    const age = relative.age, country=countries.find(country=>country.id===relative.country)??life.country;
+    const age = relative.age, country=getCountryById(relative.country)??life.country;
     const medicallyChecked = life.healthcare.childChecks.some(check => check.id === relative.id && check.age === life.age - 1);
     if (!medicallyChecked && random(life) < mortality(country, relative.sex, age, life.era)) {
       relative.alive = false; relative.deathAge = age;
@@ -691,7 +702,7 @@ function milestones(life: Life) {
   }
   // Existing saves without course progress retain their legacy completion schedule.
   if (!life.academics && !university && life.justice.prisonUntil === null && age === 22 && s.employment === 'student') { life.schooling.enrolled = false; beginWork(life, s.education); event(life, 'event.degree', 'career', '🎓'); }
-  if (age === 25) choice(life, 'opportunity', 'decision.opportunity', ['ambition', 'stability']);
+  if (age === 25 && s.employment === 'employed' && s.annualIncome > 0) choice(life, 'opportunity', 'decision.opportunity', ['ambition', 'stability']);
   if (age === 21 && !life.family.partner) {
     // The prospective person's name is generated once and stays in decision params.
     const name = personName(life, life.country, life.sex === 'M' ? 'F' : 'M');
@@ -715,20 +726,67 @@ function milestones(life: Life) {
     ] };
   }
 }
+// Measure only the event itself, before annual settlement or the next decision.
+function backgroundSnapshot(life: Life) {
+  const {health, happiness, knowledge, social} = life.stats;
+  return {health, happiness, knowledge, social, bond: life.family.partner?.bond ?? 0};
+}
+
+function recordBackgroundImpact(life: Life, before: ReturnType<typeof backgroundSnapshot>) {
+  const entry = life.events.at(-1);
+  if (entry?.kind !== "everyday") return;
+  const after = backgroundSnapshot(life);
+  let changed = false;
+  for (const key of ["health", "happiness", "knowledge", "social", "bond"] as const) {
+    const visible = (value: number) => round(key === "bond" ? value : clamp(value));
+    const delta = round(visible(after[key]) - visible(before[key]));
+    if (delta) {
+      entry.params["delta_" + key] = delta;
+      changed = true;
+    }
+  }
+  if (!changed) entry.params.noStatChange = 1;
+}
+
+function backgroundDetail(life: Life, key: string, previousYear?: number) {
+  if (key === 'event.quiet' && life.pets.some(pet => pet.alive)) return 'event.quiet.pet';
+  if (key === 'event.study' && life.schooling.enrolled) return 'event.study.enrolled';
+  if (key === 'event.creativity') {
+    const hobby = life.hobbies.find(h => h.id === 'photo' || h.id === 'music');
+    if (hobby) return 'event.creativity.' + hobby.id;
+  }
+  if (previousYear !== undefined) {
+    for (let i = life.events.length - 1; i >= 0; i--) {
+      const entry = life.events[i];
+      if (entry.year < previousYear) break;
+      if (entry.year !== previousYear) continue;
+      if (entry.key === key + '.first') return key + '.second';
+      if (entry.key === key + '.second') break;
+    }
+  }
+  return key + '.first';
+}
+
 function feedCandidates(life: Life): FeedCandidate[] {
   const age = life.age, s = life.stats;
-  const pool: [string, 'health' | 'happiness' | 'knowledge' | 'social', number, string][] = age < 6
-    ? [['event.play', 'happiness', 2, '☀'], ['event.familyTime', 'social', 2, '♡'], ['event.discovery', 'knowledge', 2, '✧']]
-    : age < 23 ? [['event.study', 'knowledge', 3, '📖'], ['event.friendship', 'social', 3, '♡'], ['event.exercise', 'health', 2, '🌿'], ['event.creativity', 'happiness', 3, '✧'], ['event.challenge', 'happiness', -3, '◦']]
-    : age < 65 ? [['event.friendship', 'social', 2, '♡'], ['event.exercise', 'health', 2, '🌿'], ['event.familyTime', 'happiness', 3, '☀'], ['event.discovery', 'knowledge', 2, '✧'], ['event.challenge', 'happiness', -3, '◦'], ['event.quiet', 'happiness', 1, '◦'], ['event.travel', 'knowledge', 2, '↗']]
-    : [['event.mentoring', 'social', 3, '✧'], ['event.garden', 'happiness', 2, '🌿'], ['event.legacy', 'happiness', 1, '◌'], ['event.familyTime', 'social', 3, '♡'], ['event.quiet', 'happiness', 1, '◦']];
+  const pool = backgroundEvents.find(band => age <= band.throughAge)?.events ?? [];
   // Transitional legacy narratives remain explicitly identified until their original registry counterparts are audited.
-  const candidates: FeedCandidate[] = pool.map(([key, stat, delta, icon]) => ({
-    id: `legacy_${key.slice(6).replace(/[A-Z]/g,letter=>`_${letter.toLowerCase()}`)}`,
-    minAge: 0, maxAge: 110, weight: 1, repeatable: true,
-    eligible: () => life.alive && life.justice.prisonUntil === null,
-    run: () => {if(stat==='knowledge')addKnowledge(life,delta);else s[stat] += delta; event(life,key,'everyday',icon); varyBackground(life,life.events.at(-1)!);},
-  }));
+  const candidates: FeedCandidate[] = pool.map(({key, stat, delta, icon}) => {
+    const id = 'legacy_' + key.slice(6).replace(/[A-Z]/g, letter => '_' + letter.toLowerCase());
+    return {
+      id,
+      minAge: 0, maxAge: 110, weight: 1, repeatable: true,
+      eligible: () => life.alive && life.justice.prisonUntil === null,
+      run: () => {
+        if (stat === 'knowledge') addKnowledge(life, delta);
+        else s[stat] += delta;
+        event(life, key, 'everyday', icon);
+        const entry = life.events.at(-1)!;
+        varyBackground(life, entry);
+        entry.key = backgroundDetail(life, key, life.feed?.lastYears[id]);
+      },
+    };
+  });
   candidates.push(hobbyLifeCandidate(life,{random:()=>random(life),event:(key,params)=>event(life,key,'everyday','✧',params)}));
   candidates.push(hobbyMilestoneCandidate(life,{event:(key,params)=>{event(life,key,'milestone','✧',params);updateBudget(life);}}));
   candidates.push(...custodyFeedCandidates(life,{random:()=>random(life),event:(key,params)=>event(life,key,'family','◦',params)}));
@@ -807,7 +865,8 @@ function nextAdultDecision(input: Life): Life {
   if (input.care.who === 'self' && input.care.until !== null && age >= input.care.until && !input.decisions.includes(`returnWork-${age}`)) return recurringChoice(input, 'returnWork', ['returnWork', 'remainHome']);
   if (input.stats.debt > input.country.ppp * 0.05 && age - input.opportunities.lastRiskAge >= 7 && !input.settings.gentler && !input.settings.classroom) return recurringChoice(input, 'risky', ['refuseRisk', 'acceptRisk']);
   if (!input.academics?.circumstances?.developmentalProtection && age >= 19 && age <= 23 && input.stats.education < 4 && !input.schooling.enrolled && !input.training.kind && !input.decisions.some(id => id.startsWith('apprenticeship-'))) return recurringChoice(input, 'apprenticeship', ['mechanic', 'hairdresser', 'keepJob']);
-  if (input.family.partner?.alive && ['dating', 'cohabiting'].includes(input.relationship.status) && age >= input.opportunities.nextRelationshipAge) return recurringChoice(input, 'marriage', ['marry', 'cohabit', 'keepDating', 'breakUp']);
+  if (input.family.partner?.alive && ['dating', 'cohabiting'].includes(input.relationship.status) && age >= input.opportunities.nextRelationshipAge) return recurringChoice(input, 'marriage', input.family.partner.sex === input.sex
+    ? ['cohabit', 'keepDating', 'breakUp'] : ['marry', 'cohabit', 'keepDating', 'breakUp']);
   const POLYGAMY_COUNTRIES = ['UGA', 'NGA', 'MLI', 'SEN', 'BFA', 'TCD', 'GIN', 'NER', 'CIV', 'CMR', 'KEN', 'TZA', 'GHA', 'SSD', 'SOM', 'SDN'];
   if (!input.settings.gentler && !input.settings.classroom && input.sex === 'M' && input.family.married && input.family.partner?.alive && !input.family.secondPartner && age >= 42 && age <= 52 && (POLYGAMY_COUNTRIES.includes(input.country.id) || input.country.tfr >= 4.0) && random(input) < 0.16) {
     return recurringChoice(input, 'secondWife', ['takeSecondWife', 'refuseSecondWife']);
@@ -912,9 +971,12 @@ export function advanceTimeline(input: Life, elapsed: number): Life {
   const focus = life.focus, startedAt = life.timeline!.position;
   advanceYearTimeline(life.timeline!, elapsed, slot => {
     if (slot.kind === 'feed') {
+      const before = backgroundSnapshot(life);
+      const previousEvent = life.events.at(-1);
       fireNextFeed(life.feed!, life.year, life.age, candidates, () => random(life));
+      if (life.events.at(-1) !== previousEvent) recordBackgroundImpact(life, before);
       refreshScheduledFamilyDecisions(life);
-      return !life.alive || (life.age < 110 && offerLesson(life));
+      return !life.alive || (life.age < 110 && offerLesson(life,id=>lessonAction(life,id)?.available ?? true));
     }
     let decision = life.timeline!.scheduledDecisions!.find(item => item.id === slot.id);
     life.timeline!.scheduledDecisions = life.timeline!.scheduledDecisions!.filter(item => item.id !== slot.id);
@@ -1220,6 +1282,7 @@ export function makeChoice(input: Life, choiceId: string): Life {
   }
   const activity=decision.id.startsWith('activity-')?decision.id.split('-')[1]:null;
   const kind = activity==='familyPlanning'?'children':activity==='nightSchool'?'nightSchool':decision.id.split('-')[0];
+  if (kind === 'marriage' && choiceId === 'marry' && (!input.family.partner?.alive || input.family.partner.sex === input.sex)) return input;
   if(kind==='care' && (!childcareChoices(input).includes(choiceId) || input.family.children[Number(decision.id.split('-')[2])]?.country!==physicalCountry(input)))return input;
   if(activity==='business') {
     if(choiceId==='startBusiness'&&s.savings>=activityPrice(life,'business')) {
@@ -1253,7 +1316,7 @@ export function makeChoice(input: Life, choiceId: string): Life {
       life.migration.familyCountry=together?null:life.migration.familyCountry??oldCountry;
       if(together){
         migrateDependents(life,oldCountry,destination.id);
-        const incomeRatio=destination.ppp/countries.find(country=>country.id===oldCountry)!.ppp;
+        const incomeRatio=destination.ppp/getCountryById(oldCountry)!.ppp;
         life.relationship.partnerIncome*=incomeRatio;
         // Leave pauses earnings, but the returning salary still follows the household's new economy.
         if(life.care.who==='partner')life.care.previousPartnerIncome=Math.round(life.care.previousPartnerIncome*incomeRatio*100)/100;
@@ -1562,7 +1625,9 @@ export function purchasePrice(life: Life, category: string): number {
   return Object.hasOwn(factors, category) ? round(Math.max(1, life.country.ppp * eraIncome(life.era) * factors[category])) : Infinity;
 }
 export function buyBelonging(input: Life, category: string): Life {
-  const price = purchasePrice(input, category);
+  return purchase(input,category,purchasePrice(input,category));
+}
+function purchase(input:Life,category:string,price:number):Life {
   if (!input.alive || input.pendingDecision || input.stats.savings < price || input.age < (category === 'phone' || category === 'bicycle' ? 12 : 18)) return input;
   if ((category === 'phone' && (input.belongings.phone || input.year < 2000)) || (category === 'bicycle' && input.belongings.transport !== 'none') || (category === 'car' && input.belongings.transport === 'car') || (category === 'housing' && input.belongings.housing === 'owned')) return input;
   const life = structuredClone(input);
@@ -1623,6 +1688,13 @@ export function setLifestyle(input:Life,key:string,value:string):Life {
   const life=structuredClone(input);(life.lifestyle as Record<string,string>)[key]=value;
   event(life,'event.lifestyle','decision','◎');updateBudget(life);updateCurrentHistory(life);return life;
 }
+function migrationDestinations(life: Life): Country[] {
+  const domestic = isRussianRegion(life.migration.birthCountry.id);
+  const pool = geographyPool(domestic ? 'russia' : undefined);
+  return pool.filter(country => domestic
+    ? country.id !== life.country.id
+    : country.ppp > life.country.ppp * 1.15 && country.pop > 1000);
+}
 export function setAnnualSpending(input:Life,category:string,amount:number):Life {
   amount=round(amount);
   if(!input.alive||input.pendingDecision||input.age<18||!SPENDING_CATEGORIES.includes(category as SpendingCategory)||!Number.isFinite(amount)||amount<0||amount>1e9)return input;
@@ -1646,7 +1718,7 @@ export function availableActivities(life:Life):string[] {
       if(life.stats.savings>=activityPrice(life,'business'))ids.push('business');
       if(life.stats.knowledge>=30&&life.stats.education>=2&&life.stats.savings>=activityPrice(life,'dreamJob'))ids.push('dreamJob');
       if(life.stats.education<3)ids.push('nightSchool');
-      if(life.migration.moves.length<3&&(life.migration.lastMoveAge===null||life.age-life.migration.lastMoveAge>=5)&&life.stats.savings>=activityPrice(life,'migration')*0.2&&countries.some(country=>country.ppp>life.country.ppp*1.15&&country.pop>1000))ids.push('migration');
+      if(life.migration.moves.length<3&&(life.migration.lastMoveAge===null||life.age-life.migration.lastMoveAge>=5)&&life.stats.savings>=activityPrice(life,'migration')*0.2&&migrationDestinations(life).length)ids.push('migration');
     }
     if(life.family.partner?.alive&&['married','cohabiting'].includes(life.relationship.status))ids.push('divorce');
   }
@@ -1664,7 +1736,7 @@ export function requestActivity(input:Life,id:string):Life {
   }
   const choices:Record<string,string[]>={familyPlanning:['haveChild','waitChild','childfree'],business:['startBusiness','keepJob'],dreamJob:['pursueDream','keepJob'],divorce:['leaveRelationship','keepTogether'],nightSchool:['nightSchool','laterSchool'],migration:['migrateTogether','migrateAlone','stay'],adoptPet:[...PET_KINDS,'noPet']};
   const keys:Record<string,string>={familyPlanning:'children',adoptPet:'pet'};
-  if(id==='migration')life.migration.offerCountry=structuredClone(pick(life,countries.filter(country=>country.ppp>life.country.ppp*1.15&&country.pop>1000)));
+  if(id==='migration')life.migration.offerCountry=structuredClone(pick(life,migrationDestinations(life)));
   life.pendingDecision={id:`activity-${id}-${life.age}`,type:'choice',age:life.age,key:`decision.${keys[id]??id}`,params:{},choices:choices[id].map(choice=>({id:choice,key:PET_KINDS.includes(choice as PetKind)?`pet.${choice}`:`choice.${choice}`,params:{}}))};
   return life;
 }
@@ -1675,19 +1747,56 @@ export function adoptPet(input:Life,kind:string,name=''):Life {
   event(life,'event.pet','family','♡');updateBudget(life);updateCurrentHistory(life);return life;
 }
 
+const exampleScenes = contract.parse(exampleData).events;
+export function lessonAction(life:Life,id:string) {
+  const pack=life.lessons?.pack;
+  if(pack?.id!=="exemplars")return;
+  const scene=exampleScenes.find(e=>e.id===id);
+  if(!scene || JSON.stringify(scene)!==JSON.stringify(pack.events.find(e=>e.id===id)))return;
+  const free=life.alive && !life.pendingDecision && life.justice.prisonUntil===null;
+  switch(id){
+    case "city_room":
+      return {available:free && life.residence==="rural" && life.belongings.housing!=="owned" &&
+        jobSearchEligible(life) && !hasQueuedJobDecision(life) && life.stats.savings>=relocationPrice(life),
+        label:"Переезд, аренда и поиск новой работы. Текущая зарплата прекратится", cost:relocationPrice(life),
+        apply:relocate};
+    case "uncle_car": {
+      const cost=round(purchasePrice(life,"car")/2);
+      return {available:free && life.age>=18 && life.belongings.transport!=="car" && life.stats.savings>=cost,
+        label:"Покупка автомобиля",cost,apply:(l:Life)=>purchase(l,"car",cost)};
+    }
+    case "snowy":{
+      const cost=activityPrice(life,"adoptPet");
+      return {available:free && life.pets.length<3 && life.stats.savings>=cost && life.age>=6,
+        label:"У тебя появится кот Снежок",cost,apply:(l:Life)=>adoptPet(l,"cat","Снежок")};
+    }
+    case "photo_club":
+    case "second_guitar":{
+      const hobby=id==="photo_club"?"photo":"music";
+      return {available:free && life.hobbies.length<3 && life.hobbyState?.offer?.age!==life.age && chooseHobby(life,hobby)!==life,
+        label:hobby==="photo"?"Новое увлечение · фотография":"Новое увлечение · музыка",
+        cost:0,apply:(l:Life)=>chooseHobby(l,hobby)};
+    }
+  }
+}
+
 export function answerLesson(input: Life, answer: string): Life {
   const state = input.lessons;
   if (!input.alive || !state?.pending || state.feedback) return input;
   const task = lessonTask(state);
   if (!task?.options.some(option => option.id === answer)) return input;
-  const life = structuredClone(input);
+  const action=answer==="accept"?lessonAction(input,task.id):undefined;
+  if(action && !action.available)return input;
+  const life = action ? action.apply(input) : structuredClone(input);
+  if(life===input)return input;
   const log = life.lessons!;
   const {effect,effects} = outcome(task, answer);
   if ((effects?.savings ?? 0) < -life.stats.savings) return input;
   for (const key of ["knowledge","happiness","health","social","savings"] as const) {
     const delta=effects?.[key] ?? (effect?.stat===key?effect.delta:0);
     if(key==="knowledge") { if(delta) addKnowledge(life,delta); }
-    else life.stats[key]+=delta;
+    else if(key==="savings")life.stats.savings+=delta;
+    else life.stats[key]=Math.max(0,Math.min(100,life.stats[key]+delta));
   }
   log.history.push({
     age: life.age, id: task.id, answer,

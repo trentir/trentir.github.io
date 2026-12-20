@@ -17,7 +17,7 @@ import {childImprisoned, childUniversityEndAge, childPrisonChance, drawChildSent
 import {childBirthOutcome} from './child-birth';
 import {universityMarriageAge,drawChildMarriageAge,advanceChildDisclosure,initializeChildUnionPlan,childMarriageBaseline,updateChildFertilityTarget,advanceChildCohabitation,unionAvailability,canFormSameSexFamily,sameSexParentMethod} from './child-union';
 import { laterGenerationsYear } from "./later-generations";
-import { getCountries } from "./countries";
+import { geographyPool, getCountryById, isRussianRegion } from "./countries";
 import type {
   ChildProgress,
   Country,
@@ -31,7 +31,6 @@ import type {
   Person,
   Sex,
 } from "./types";
-const countries = getCountries();
 import { MAX_CHILD_GRANDCHILDREN,MAX_GRANDCHILDREN } from "./family-limits";
 export { FAMILY_LIMITS, MAX_CHILD_GRANDCHILDREN, MAX_GRANDCHILDREN, MAX_RELATIVES } from "./family-limits";
 const round = (n: number) => Math.round(n * 100) / 100;
@@ -42,7 +41,7 @@ function random(state: { rng: number }) {
   v ^= v + Math.imul(v ^ (v >>> 7), v | 61);
   return ((v ^ (v >>> 14)) >>> 0) / 4294967296;
 }
-const countryOf = (id: string) => countries.find((c) => c.id === id)!;
+const countryOf = (id: string) => getCountryById(id)!;
 const legacyJobStories:Partial<Record<Job,string>> = {
     cleaner: "as a cleaner", warehouse: "as a warehouse worker", cook: "as a cook",
     shop: "as a shop assistant", factory: "as a factory worker", vendor: "as a market vendor",
@@ -187,7 +186,8 @@ export function parseDescendantDecision(id: unknown): {
   return match ? { kind: match[1] as DescendantChoice, childId: match[2] } : null;
 }
 function destination(life: Life, child: Person): Country {
-  const candidates = countries.filter((c) => c.id !== child.country && c.war < 2);
+  const pool = geographyPool(isRussianRegion(life.migration.birthCountry.id) ? "russia" : undefined);
+  const candidates = pool.filter((c) => c.id !== child.country && c.war < 2);
   // Offer selection consumes no RNG, so reopening and validating an offer is inert.
   let hash = life.seed;
   for (const c of child.id) hash = (Math.imul(hash, 31) + c.charCodeAt(0)) >>> 0;
@@ -230,13 +230,13 @@ export function descendantDecision(life: Life, child: Person, kind: DescendantCh
   };
 }
 /** Shared by offer selection, runtime settlement and save validation. */
-export function canResolveDescendantChoice(child: Person, state: ChildProgress, kind: DescendantChoice, year: number): boolean {
+export function canResolveDescendantChoice(child: Person, state: ChildProgress, kind: DescendantChoice, year: number, allowHistoricalWedding = false): boolean {
   if (!child.alive || childImprisoned(child.alive, state.prison, year)) return false;
   if (kind === "reunion") return state.prison?.releasedYear != null && state.prison.releasedYear <= year && !state.prison.reunion;
   if (kind === "university") return !state.universityResolved && (state.admission
     ? child.age >= 18 && child.age < 23 && state.admission.path === "pending"
     : child.age === 19);
-  if (kind === "wedding") return child.age >= 18 && child.age <= 65 && state.weddingAt !== null && child.age >= state.weddingAt && !state.weddingResolved && !state.spouse && (!state.unionPlan?.sameSexPartner || unionAvailability(child.country, year) === "marriage");
+  if (kind === "wedding") return child.age >= 18 && child.age <= 65 && state.weddingAt !== null && child.age >= state.weddingAt && !state.weddingResolved && !state.spouse && (!state.unionPlan?.sameSexPartner || (allowHistoricalWedding && unionAvailability(child.country, year) === "marriage"));
   return child.age >= 21 && child.age <= 60 && child.age >= state.migrationAt && !state.migrationResolved;
 }
 /** Refresh queued family offers after state changes, without executing a choice. */
@@ -403,7 +403,7 @@ export function resolveDescendantDecision(
     state.weddingResolved = true;
     if (state.spouse) return false;
     const country = countryOf(child.country),
-      sex = state.unionPlan?.sameSexPartner ? child.sex : child.sex === "M" ? "F" : "M",
+      sex = child.sex === "M" ? "F" : "M",
       age = Math.max(18, Math.min(65, child.age + Math.floor(random(life.descendants) * 5) - 2));
     state.spouse = {
       id: descendantId(

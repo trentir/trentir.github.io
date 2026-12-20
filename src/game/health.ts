@@ -1,7 +1,7 @@
-import { getCountries } from './countries';
+import { getPlaces } from './countries';
 import type { CareLevel, Healthcare, HealthEpisode, HealthTreatment, Life } from './types';
 
-const countries = new Map(getCountries().map(country => [country.id, country]));
+const countries = new Map(getPlaces().map(country => [country.id, country]));
 
 export const HEALTH_TREATMENTS: HealthTreatment[] = ['intensiveCare', 'localCare', 'supportiveCare'];
 export const FOLLOWUP_TREATMENTS: HealthTreatment[] = ['attendFollowup', 'skipFollowup'];

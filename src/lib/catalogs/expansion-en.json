@@ -106,7 +106,7 @@
   "feature.healthRecovery": "Health & recovery",
   "feature.recovering": "Recovery in progress · {name}",
   "feature.ongoingCare": "Ongoing care: {conditions}",
-  "feature.treatmentPaid": "Total paid for treatment: {amount} (PPP)",
+  "feature.treatmentPaid": "Total paid for treatment: {amount}",
   "feature.imageError": "The image could not be created. Please try again.",
   "feature.imageSaved": "Image saved. You can attach it to your post.",
   "feature.shareUnavailable": "Sharing is unavailable here. Save the image and copy the text instead.",

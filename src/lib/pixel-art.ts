@@ -3,14 +3,32 @@ import { hairTone, skinTone } from "./portrait";
 
 export const SCENE_KINDS=["nursery","school","home","city","work","farm","wedding","park","beach","travel","hospital","memorial"] as const;
 export type SceneKind=typeof SCENE_KINDS[number];
-export type SceneSubject=Pick<Life,"seed"|"age"|"sex"|"birthYear"|"alive"|"residence"|"pets"> & {stats:Pick<Life["stats"],"job">;family:Pick<Life["family"],"partner"|"marriageAge"|"children">;pendingDecision?:{key:string}|null;descendants?:{grandchildren:Pick<Life["descendants"]["grandchildren"][number],"id"|"birthYear"|"deathAge"|"sex">[]}};
+export type SceneSubject=Pick<Life,"seed"|"age"|"sex"|"birthYear"|"alive"|"residence"|"pets"> & {settings?:Pick<Life["settings"],"geography">;events?:GameEvent[];lessons?:{pending?:string};stats:Pick<Life["stats"],"job">;family:Pick<Life["family"],"partner"|"marriageAge"|"children">;pendingDecision?:{key:string}|null;descendants?:{grandchildren:Pick<Life["descendants"]["grandchildren"][number],"id"|"birthYear"|"deathAge"|"sex">[]}};
 export type PixelRect = { x: number; y: number; w: number; h: number; color: string };
 export type PixelScene = { kind: SceneKind; age: number; label: string; rects: PixelRect[] };
 const hash = (s: string) => [...s].reduce((n, c) => (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0, 7);
 
+const lessonLocations: Record<string,SceneKind> = {
+  kitten:"city", snowy:"city", concert:"park", concert_memory:"park", camera:"home", album:"home",
+  train:"travel", window:"school", manager:"work", offers:"work", move:"home", box:"home",
+  borrow:"school", lend:"park", second_guitar:"home", city_room:"travel", uncle_car:"city", photo_club:"city"
+};
+
+function currentMoment(life:SceneSubject,event?:GameEvent){
+  const last=event ?? life.events?.at(-1);
+  return last?.age===(event?.age ?? life.age) ? last : undefined;
+}
+
+function lessonAt(life:SceneSubject,event?:GameEvent){
+  if(!event && life.pendingDecision)return "";
+  return (!event && life.lessons?.pending) || String(currentMoment(life,event)?.params.lessonId ?? "");
+}
+
 export function sceneKind(life: SceneSubject, event?: GameEvent): SceneKind {
   const age = event?.age ?? life.age;
   const key = event?.key ?? life.pendingDecision?.key ?? "";
+  const lesson=lessonAt(life,event);
+  if ((event || life.alive) && Object.hasOwn(lessonLocations,lesson)) return lessonLocations[lesson];
   if (/healthRecovered/.test(key)) return "home";
   if (/icu|hospital|critical|illness|treatment|neonatal|health/i.test(key)) return "hospital";
   if (/death|funeral|goodbye/.test(key) || (!event && !life.alive)) return "memorial";
@@ -24,7 +42,18 @@ export function sceneKind(life: SceneSubject, event?: GameEvent): SceneKind {
     if (mate && life.family.marriageAge === age) return "wedding";
     if (age >= 16 && life.family.children.some((ch) => ch.birthYear === life.birthYear + age)) return "nursery";
   }
-  if (/migrat|travel|moveAbroad/.test(key)) return "travel";
+  const moment = !event && !key ? currentMoment(life) : event;
+  const action = moment?.key ?? key;
+  if (age>=3) {
+    if (/relocation|migration|travel|moveAbroad/i.test(action)) return "travel";
+    if (/familyTime|quiet|pet|children|relationship|hobbyTraining/i.test(action)) return "home";
+    if (/exercise|friendship|garden|play|hobbyLife/i.test(action)) return "park";
+    if (/university|study|college|academic|school/i.test(action)) return "school";
+    if (/apprenticeship|career|job|work/i.test(action)) return life.stats.job==="farmer"?"farm":"work";
+    if (/discovery|creativity|challenge/i.test(action)) return life.residence==="urban"?"city":"home";
+    if (!key && life.events && age<6) return "home";
+  }
+
   if (/holiday|trip|vacation/.test(key)) return "beach";
   if (age < 3) return "nursery";
   if (/school|study|university|education/.test(key) || age < 17) return "school";
@@ -140,33 +169,50 @@ type PersonLook = { seed: number; age: number; sex: string; outfit?: "dress" | "
 
 export function pixelScene(life: SceneSubject, event?: GameEvent, override?: SceneKind, time = 0): PixelScene {
   const kind = override ?? sceneKind(life, event), age = event?.age ?? life.age;
+  const regional=life.settings?.geography==="russia";
+  const lesson=lessonAt(life,event);
+  const winter=regional && kind==="city" && (lesson==="kitten" || lesson==="snowy" || (!lesson && (life.seed+age)%3===0));
+  const workshop=kind==="work" && (life.stats.job==="mechanic" || (!event && life.pendingDecision?.key==="decision.apprenticeship"));
   const p = new Painter(), L = lightFor(age, kind);
   const rand = (i: number) => ((Math.imul(life.seed + i * 733, 1664525) >>> 0) % 1000) / 1000;
   const indoor = ["nursery", "school", "home", "work", "hospital"].includes(kind);
 
   /* ----- people: drawn at twice the scenery's pixel size so faces and poses read clearly ----- */
-  const K = 2;
+  const K = winter || workshop ? 3 : 2;
   const person = (x: number, feet: number, look: PersonLook, pose: "stand" | "sit" = "stand") => {
     // Mix the seed so similar ids (siblings c1, c2, c3) still get distinct looks.
     const s = (Math.imul((look.seed >>> 0) ^ 0x9e3779b9, 2654435761) ^ (look.seed >>> 7)) >>> 0, a = look.age;
-    const skin = c(skinTone(look.skinSeed ?? look.seed)), hair = a > 66 ? c("#dcd6ca") : a > 52 ? c("#8f877c") : c(hairTone(look.seed));
+    const skin = c(skinTone(look.skinSeed ?? look.seed,regional)), hair = a > 66 ? c("#dcd6ca") : a > 52 ? c("#8f877c") : c(hairTone(look.seed));
     const shirt = look.outfit === "suit" ? c("#2f3546") : look.outfit === "gown" ? c("#f7f1e6") : SHIRT[(s >>> 5) % SHIRT.length];
     const pants = look.outfit === "suit" ? c("#262b38") : PANTS[(s >>> 7) % PANTS.length];
     const shoe = c("#3a2f2c"), eye = c("#2b2230"), blush = mix(skin, c("#e58a8a"), 0.4), mouth = dark(skin, 0.35);
     const dressed = look.outfit === "gown" || look.outfit === "dress" || (look.sex === "F" && a >= 13 && (s >>> 9) % 2 === 0 && !look.outfit);
     const child = a < 13, teen = a < 16 && !child;
-    const rows = child ? 23 : teen ? 30 : 32, sitDrop = pose === "sit" ? 0 : 0;
-    const top = feet - (rows + sitDrop) * K, ox = Math.round(x - (child ? 5 : 6) * K);
+    const rows = child ? 23 : teen ? 28 : 30;
+    const top = feet - rows * K, ox = Math.round(x - (child ? 5 : 6) * K);
     const P = (dx: number, dy: number, w: number, hh: number, v: Rgb) => p.rect(ox + dx * K, top + dy * K, w * K, hh * K, v);
+    const D = (dx:number,dy:number,v:Rgb) => {
+      const x0=Math.round(dx*K/2), y0=Math.round(dy*K/2);
+      p.rect(ox+x0,top+y0,Math.round((dx+1)*K/2)-x0,Math.round((dy+1)*K/2)-y0,v);
+    };
     const floor = p.get(x, Math.min(H - 1, feet + 1));
     p.ellipse(x, feet + 1, child ? 9 : 12, 2, dark(floor >= 0 ? floor : L.grass, 0.22));
     const lum = (v: Rgb) => ((v >> 16) & 255) * 0.3 + ((v >> 8) & 255) * 0.59 + (v & 255) * 0.11;
     // Hair close in tone to the skin reads as one dark block, so such pairs are pushed apart.
     const locks = Math.abs(lum(hair) - lum(skin)) < 36 ? mix(hair, c("#0d0a0c"), 0.6) : hair;
+    const winterWear=()=>{
+      const collar=child?9:10, width=child?10:12;
+      P(1,-1,width-2,3,0xbd693b);
+      P(2,-2,width-4,1,0xe29b54);
+      P(0,1,width,1,0xf6b961);
+      P(1,collar,width-2,2,0xf4b94f);
+      P(2,collar+1,2,5,0xc17a35);
+      P(2,collar+4,2,1,0xffd982);
+      if(child){P(2,16,6,2,pants);P(2,18,2,3,pants);P(6,18,2,3,pants);}
+    };
     p.sprite(() => {
       if (child) {
         // Raw single-pixel helper for detail finer than the 2x body blocks.
-        const D = (dx: number, dy: number, v: Rgb) => p.rect(ox + dx, top + dy, 1, 1, v);
         const kid = (s >>> 6) % (look.sex === "F" ? 3 : 2), tie = [c("#e4566b"), c("#f2c14e"), c("#5fa8d3")][(s >>> 8) % 3];
         if (look.sex === "F" && kid === 2) { P(0, 2, 1, 7, dark(locks, 0.1)); P(9, 2, 1, 7, dark(locks, 0.15)); }
         // Rounded face.
@@ -190,11 +236,11 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
         else if (look.sex === "F" && (s >>> 9) % 2 === 0) { P(1, 16, 8, 2, shirt); P(0, 18, 10, 1, shirt); P(2, 19, 2, 2, skin); P(6, 19, 2, 2, dark(skin, 0.1)); }
         else { P(2, 16, 6, 2, pants); P(2, 18, 2, 3, skin); P(6, 18, 2, 3, dark(skin, 0.1)); }
         P(1, 21, 3, 2, shoe); P(6, 21, 3, 2, shoe); D(3, 42, lite(shoe, 0.3)); D(13, 42, lite(shoe, 0.3));
+        if(winter)winterWear();
         return;
       }
       const legTop = teen ? 19 : 21, legLen = 7;
-      const D = (dx: number, dy: number, v: Rgb) => p.rect(ox + dx, top + dy, 1, 1, v);
-      const long = look.sex === "F" && (s >>> 2) % 3 !== 0, style = (s >>> 4) % 3;
+      const long = look.sex === "F" && (teen || (s >>> 6) % 3 !== 1), style = (s >>> 4) % 3;
       if (long) {
         P(1, 3, 10, 9, dark(locks, 0.14)); P(2, 12, 8, 1, dark(locks, 0.14));
         // Strands and a ragged tip keep long hair from reading as a solid hood.
@@ -233,7 +279,7 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
       P(0, 12, 1, torso - 2, shirt); P(11, 12, 1, torso - 2, dark(shirt, 0.2)); P(0, legTop - 1, 1, 2, skin); P(11, legTop - 1, 1, 2, skin);
       if (look.outfit === "gown") { P(1, legTop, 10, 4, shirt); P(0, legTop + 4, 12, legLen - 2, shirt); P(9, legTop, 3, legLen + 2, dark(shirt, 0.12)); P(1, legTop + legLen + 1, 3, 1, shoe); P(8, legTop + legLen + 1, 3, 1, shoe); P(4, 13, 4, 3, c("#e6a3b2")); }
       else {
-        if (dressed && pose === "stand") {
+        if (!winter && dressed && pose === "stand") {
           P(1, legTop, 10, 3, shirt); P(0, legTop + 3, 12, 2, shirt); P(9, legTop, 3, 5, dark(shirt, 0.18));
           P(3, legTop + 5, 2, legLen - 5, skin); P(7, legTop + 5, 2, legLen - 5, dark(skin, 0.1));
         } else if (pose === "sit") {
@@ -243,11 +289,13 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
         }
         P(1, legTop + legLen, 4, 2, shoe); P(7, legTop + legLen, 4, 2, shoe);
       }
+      if(winter)winterWear();
       if (a > 74 && pose === "stand") { P(12, 15, 1, rows - 15, c("#7a5a3e")); P(11, 15, 2, 1, c("#7a5a3e")); }
     });
   };
   const pet = (x: number, feet: number, kindOf: string) => {
-    const fur = kindOf === "cat" ? c("#9d7a5c") : kindOf === "dog" ? c("#c49a68") : c("#b7a58a");
+    const K=2;
+    const fur = kindOf === "cat" ? (winter ? 0xf3e7d5 : c("#9d7a5c")) : kindOf === "dog" ? c("#c49a68") : c("#b7a58a");
     const floor = p.get(x + 12, Math.min(H - 1, feet + 1));
     p.ellipse(x + 12, feet + 1, 14, 2, dark(floor >= 0 ? floor : L.grass, 0.2));
     const Q = (dx: number, dy: number, w: number, hh: number, v: Rgb) => p.rect(x + dx * K, feet + dy * K, w * K, hh * K, v);
@@ -413,7 +461,15 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
     if (spouse) person(mateX, feet, spouse, pose);
     kids.forEach((kid, i) => kidXs[i] !== undefined && person(kidXs[i], feet + 2, kid));
   };
-  if (indoor) {
+  if (winter) {
+    winterCourt(p, rand);
+    pine(297,146,34);
+    pine(20,148,48);
+    person(128,169,self);
+    if(lesson==="kitten" || lesson==="snowy")pet(165,168,"cat");
+    else {family(180,168,[224,258]);petSpot=[87,170];}
+    for(let i=0;i<116;i++)p.set(rand(7*i)*320,rand(i*19)*180,0xfff7e6);
+  } else if (indoor) {
     if (kind === "nursery") {
       // In a parent's nursery the crib holds their newborn; otherwise it is the player as a baby.
       const newborn = age >= 16 ? life.family.children.find((ch) => ch.birthYear === year) : undefined, babySeed = newborn ? hash(newborn.id) : life.seed;
@@ -424,7 +480,7 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
         const wood = c("#ecd7b2");
         p.rect(96, 76, 112, 5, dark(wood, 0.12)); p.rect(96, 126, 112, 7, wood); p.rect(96, 81, 5, 78, dark(wood, 0.1)); p.rect(203, 81, 5, 78, dark(wood, 0.1));
         p.rect(101, 102, 102, 24, c("#cfe2e4")); p.rect(101, 102, 102, 3, lite(c("#cfe2e4"), 0.3));
-        const sk = c(skinTone(life.seed)), tone = c(hairTone(babySeed)), shadeSk = dark(sk, 0.16);
+        const sk = c(skinTone(life.seed,regional)), tone = c(hairTone(babySeed)), shadeSk = dark(sk, 0.16);
         const lumOf = (v: Rgb) => ((v >> 16) & 255) * 0.3 + ((v >> 8) & 255) * 0.59 + (v & 255) * 0.11, deep = lumOf(sk) < 110;
         const hr = Math.abs(lumOf(tone) - lumOf(sk)) < 36 ? mix(tone, c("#0d0a0c"), 0.6) : tone;
         // A sleeping baby: round head, soft hair with a curl (or a knitted cap), closed eyes, rosy cheeks.
@@ -470,7 +526,7 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
       else frame(256, 40, 46, 34, () => { p.rect(258, 42, 42, 30, c("#a9cfe0")); p.ellipse(268, 52, 6, 5, c("#8fb07a")); p.ellipse(271, 63, 3, 5, c("#8fb07a")); p.ellipse(285, 50, 7, 4, c("#8fb07a")); p.ellipse(289, 60, 4, 4, c("#c9b07a")); p.ellipse(296, 66, 3, 2, c("#8fb07a")); for (let x = 258; x < 300; x += 7) p.rect(x, 42, 1, 30, lite(c("#a9cfe0"), 0.25)); });
       for (let i = 0; i < 3; i++) {
         const x = 62 + i * 98, feet = 172;
-        person(x, feet, { seed: life.seed + i * 17, age: Math.min(age, 17), sex: i === 1 ? life.sex : i % 2 ? "F" : "M" });
+        person(x, feet, { seed: life.seed + (i-1) * 17, age, sex: i === 1 ? life.sex : i % 2 ? "F" : "M" });
         p.sprite(() => { const wood = c("#c49a6c"); p.rect(x - 30, 150, 60, 5, lite(wood, 0.12)); p.rect(x - 27, 155, 54, 12, wood); p.rect(x - 27, 155, 54, 1, dark(wood, 0.25)); p.rect(x - 26, 167, 4, 12, dark(wood, 0.3)); p.rect(x + 22, 167, 4, 12, dark(wood, 0.3)); p.rect(x - 16, 145, 18, 5, c("#f4ecd8")); p.rect(x - 7, 145, 1, 5, c("#c9bfa8")); p.rect(x + 8, 144, 10, 6, SHIRT[(i + life.seed) % SHIRT.length]); p.rect(x + 2, 148, 5, 1, c("#e2b35a")); });
       }
     } else if (kind === "hospital") {
@@ -483,7 +539,7 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
         p.rect(115, 118, 141, 16, sheet); p.rect(115, 134, 141, 6, dark(metal, 0.1)); p.rect(115, 118, 141, 2, lite(sheet, 0.3));
         p.rect(118, 104, 38, 16, c("#ffffff")); p.rect(118, 117, 38, 3, dark(sheet, 0.08));
         // The patient's head is sized for their age; resting eyes, soft cheeks, readable hair.
-        const sk = c(skinTone(life.seed)), r = age < 4 ? 7 : age < 13 ? 8.5 : 10.5, hy = 107 - r * 0.15;
+        const sk = c(skinTone(life.seed,regional)), r = age < 4 ? 7 : age < 13 ? 8.5 : 10.5, hy = 107 - r * 0.15;
         // A reclining patient needs a visible shoulder/neck bridge into the blanket.
         // Draw the gown first so the face and blanket naturally overlap its edges.
         const gown = c("#c6d8e4");
@@ -537,7 +593,17 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
       } else {
         // The workplace follows the job; office work is the default.
         const job = life.stats.job, wood = c("#9a7859");
-        if (job === "teacher") {
+        if (workshop) {
+          p.rect(124,19,152,62,0x354752);
+          for(let x=134;x<273;x+=16){
+            const h=14+Math.floor(rand(x)*22);
+            p.rect(x,32,3,h,0xc0caca);
+            p.ellipse(x+1,30,4,4,0xd1d4c7);
+            p.rect(x,26,3,5,0x354752);
+            p.rect(x-1,31+h,5,7,0xb35b43);
+          }
+          motorCar(p,139,160,true);
+        } else if (job === "teacher") {
           p.sprite(() => { p.rect(130, 22, 150, 54, c("#9a7752")); p.rect(134, 26, 142, 46, c("#3f6458")); const chalk = c("#d9e4d6"); for (let l = 0; l < 3; l++) for (let x = 142; x < 142 + 60 + rand(l + 90) * 50; x += 9) p.rect(x, 34 + l * 10, 6, 1, chalk); p.rect(240, 40, 20, 1, chalk); p.rect(249, 31, 1, 20, chalk); p.rect(128, 76, 154, 3, c("#b08a60")); });
           p.sprite(() => { p.rect(150, 118, 100, 6, lite(wood, 0.1)); p.rect(154, 124, 92, 32, wood); p.rect(154, 124, 92, 1, dark(wood, 0.25)); p.rect(166, 108, 16, 10, c("#b25e6d")); p.rect(168, 104, 14, 4, c("#5f78b0")); p.ellipse(226, 113, 5, 5, c("#c94f45")); p.set(226, 107, c("#6d8a55")); p.rect(224, 110, 2, 2, lite(c("#c94f45"), 0.4)); });
           plant(296, 150);
@@ -554,7 +620,7 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
         } else if (job === "shop" || job === "vendor") {
           p.sprite(() => { const shelf = c("#8b6a4c"); p.rect(196, 18, 104, 96, dark(shelf, 0.2)); for (let row = 0; row < 4; row++) { const y = 40 + row * 24; p.rect(196, y, 104, 3, shelf); for (let i = 0; i < 11; i++) { const v = SHIRT[(i + row * 3) % SHIRT.length]; p.rect(200 + i * 9, y - 12 + (i % 2) * 2, 7, 12 - (i % 2) * 2, v); p.rect(200 + i * 9, y - 12 + (i % 2) * 2, 7, 1, lite(v, 0.35)); } } });
           p.sprite(() => { p.rect(112, 118, 100, 6, lite(wood, 0.12)); p.rect(116, 124, 92, 38, wood); p.rect(116, 124, 92, 1, dark(wood, 0.25)); p.rect(160, 100, 30, 18, c("#5d6268")); p.rect(163, 103, 24, 7, c("#9fd3b5")); p.rect(160, 98, 30, 2, c("#7b8187")); for (let i = 0; i < 4; i++) p.rect(164 + i * 6, 112, 4, 3, c("#d9d6cf")); p.ellipse(132, 114, 6, 4, c("#c94f45")); p.ellipse(142, 115, 5, 3, c("#f2c14e")); });
-        } else if (job === "factory" || job === "warehouse" || job === "mechanic" || job === "artisan") {
+        } else if (job === "factory" || job === "warehouse" || job === "artisan") {
           const crate = (x: number, y: number) => p.sprite(() => { const w = c("#b8895a"); p.rect(x, y, 30, 28, w); p.rect(x, y, 30, 2, lite(w, 0.25)); p.rect(x + 26, y, 4, 28, dark(w, 0.2)); for (let i = 0; i < 28; i++) { p.set(x + Math.round(i * 30 / 28), y + i, dark(w, 0.25)); p.set(x + 29 - Math.round(i * 30 / 28), y + i, dark(w, 0.25)); } });
           crate(204, 132); crate(236, 132); crate(220, 104);
           p.sprite(() => { const g = c("#7f8a8f"); p.ellipse(160, 46, 14, 14, g); for (let a = 0; a < 8; a++) p.rect(158 + Math.round(Math.cos(a * Math.PI / 4) * 15), 44 + Math.round(Math.sin(a * Math.PI / 4) * 15), 5, 5, g); p.ellipse(160, 46, 5, 5, c("#e8e2d2")); });
@@ -566,6 +632,21 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
         p.sprite(() => { const shelf = c("#7a6656"); p.rect(214, 28, 80, 3, shelf); p.rect(214, 58, 80, 3, shelf); for (let i = 0; i < 10; i++) p.rect(218 + i * 7, 13 + (i % 3), 6, 15 - (i % 3), SHIRT[i % SHIRT.length]); for (let i = 0; i < 6; i++) p.rect(219 + i * 12, 44, 10, 14, dark(c("#e8e2d2"), i * 0.04)); });
         p.sprite(() => { const desk = c("#9a7859"); p.rect(122, 116, 120, 6, lite(desk, 0.1)); p.rect(126, 122, 112, 10, desk); p.rect(128, 132, 5, 30, dark(desk, 0.2)); p.rect(231, 132, 5, 30, dark(desk, 0.2)); p.rect(150, 80, 54, 34, c("#323a45")); p.rect(153, 83, 48, 26, c("#8fc7d6")); p.rect(153, 83, 48, 5, lite(c("#8fc7d6"), 0.3)); for (let i = 0; i < 4; i++) p.rect(158, 91 + i * 4, 18 + i * 6, 1, c("#e9f4f2")); p.rect(173, 114, 8, 3, c("#323a45")); p.rect(158, 113, 38, 3, c("#d9d6cf")); p.rect(214, 106, 9, 10, c("#f2efe8")); p.rect(223, 108, 3, 4, c("#f2efe8")); p.rect(215, 107, 7, 2, c("#7a4a33")); });
         plant(296, 150);
+        }
+      }
+      if(kind==="home"){
+        // A pool of lamplight above the table.
+        p.rect(185,0,2,63,0x433849);
+        for(let i=0;i<15;i++)p.rect(179-i,60+i,14+2*i,1,i<11?0x9b4838:0xe7984b);
+        p.ellipse(186,75,20,3,0xffdd94);
+        p.tint(142,78,88,41,v=>mix(v,0xffc258,.3),(x,y)=>Math.abs(x-186)<18+(y-78)*.6);
+        if(lesson==="second_guitar"){
+          p.ellipse(97,149,10,12,0x924626);
+          p.ellipse(97,136,8,9,0xc97b38);
+          p.rect(95,99,4,36,0x533627);
+          p.rect(94,94,6,10,0x874732);
+          p.ellipse(97,140,4,4,0x392b32);
+          p.rect(97,103,1,47,0xffdfa0);
         }
       }
       person(kind === "work" ? 96 : 70, 174, self);
@@ -593,9 +674,33 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
     p.rect(0, 140, W, 24, walk); p.rect(0, 140, W, 1, lite(walk, 0.3)); for (let x = 0; x < W; x += 24) p.rect(x, 141, 1, 23, dark(walk, 0.12)); p.rect(0, 152, W, 1, dark(walk, 0.08)); p.rect(0, 164, W, 3, c("#8e8a82"));
     p.rect(0, 167, W, 13, road); for (let x = (Math.floor(time * 20) % 40) - 40; x < W; x += 40) p.rect(x, 173, 18, 2, c("#e8dfbf"));
     const lamp = (x: number) => { p.sprite(() => { p.rect(x, 96, 3, 66, c("#3f4146")); p.rect(x - 5, 93, 13, 4, c("#3f4146")); p.rect(x - 4, 97, 11, 4, (L.dusk || age >= 65) ? c("#ffe2a0") : c("#d8dbd2")); }); if (L.dusk || age >= 65) p.tint(x - 16, 101, 36, 62, (v) => lite(v, 0.12), (xx, yy) => Math.abs(xx - x - 1) < (yy - 97) * 0.3); };
-    lamp(40); lamp(262);
-    tree(296, 160, 18); bush(16, 160, 12);
-    if (kind === "travel") {
+    if(regional && kind==="city" && lesson!=="uncle_car"){
+      for(let x=0;x<W;x++)p.set(x,70+5*Math.sin(x/90),0x493e43);
+      for(let i=0;i<25;i++){
+        p.set(204+i,74+i,0x493e43);
+        p.set(228+i,98-i,0x493e43);
+      }
+      p.sprite(()=>{
+        p.rect(173,98,151,43,0xac4137);
+        p.rect(174,100,150,26,0xffd69a);
+        p.rect(177,96,145,3,0x524357);
+        for(let x=178;x<320;x+=19){
+          p.rect(x,104,16,19,0x354559);
+          p.rect(x+1,105,14,9,0xecad63);
+          p.rect(x+7,105,1,18,0x394659);
+        }
+        p.rect(178,132,7,4,0xffeeaf);
+        p.rect(173,139,147,4,0x38354a);
+      });
+    }
+    lamp(40);
+    if(lesson!=="uncle_car"){
+      lamp(262);
+      tree(296, 160, 18);
+    }
+    bush(16, 160, 12);
+    if(lesson==="uncle_car") motorCar(p,170,161,false);
+    else if (kind === "travel") {
       const px = ((Math.floor(time * 18) + 40) % 380) - 40;
       p.sprite(() => { const body = c("#f4f1ea"); p.rect(px, 30, 46, 6, body); p.rect(px + 46, 31, 4, 4, body); p.rect(px - 2, 24, 8, 8, c("#c0505a")); p.rect(px + 14, 34, 18, 4, dark(body, 0.15)); p.rect(px + 18, 26, 10, 4, dark(body, 0.1)); for (let i = 0; i < 6; i++) p.set(px + 12 + i * 5, 32, c("#7fa6c4")); });
       p.rect(px - 60, 32, 58, 1, lite(L.sky[0], 0.5));
@@ -612,7 +717,15 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
       p.sprite(() => { const wood = c("#a57650"), iron = c("#3d3a40"); p.rect(190, 140, 50, 3, wood); p.rect(190, 145, 50, 3, wood); p.rect(188, 150, 54, 3, lite(wood, 0.1)); p.rect(192, 153, 3, 9, iron); p.rect(235, 153, 3, 9, iron); });
       for (const [bx, by] of [[250, 160], [262, 158], [180, 161]] as const) p.sprite(() => { const g = c("#8d8f99"); p.ellipse(bx, by, 4, 3, g); p.ellipse(bx + 3, by - 3, 2, 2, lite(g, 0.1)); p.set(bx + 5, by - 3, c("#d9a441")); p.rect(bx - 1, by + 3, 1, 1, c("#d9a441")); p.rect(bx + 1, by + 3, 1, 1, c("#d9a441")); });
     }
-    person(158, 162, self); family(130, 162, [104, 82]); petSpot = [214, 162];
+    person(158, 162, self);
+    if(lesson==="photo_club"){
+      p.rect(147,131,19,10,0x27263b);
+      p.rect(148,130,17,3,0xd3c6a9);
+      p.ellipse(158,136,5,5,0x778794);
+      p.ellipse(158,136,3,3,0x10253a);
+      p.set(157,135,0xfdf6dc);
+    }
+    family(130, 162, [104, 82]); petSpot = [48, 162];
   } else if (kind === "farm") {
     outdoors(100);
     p.sprite(() => {
@@ -715,6 +828,8 @@ export function pixelScene(life: SceneSubject, event?: GameEvent, override?: Sce
     }
   }
   if (age > 10 && petSpot) life.pets.filter(pt => pt.alive).slice(0, 1).forEach(pt => pet(petSpot![0], petSpot![1], pt.kind));
+  const source = winter ? [93,84] : kind==="home" ? [186,76] : indoor ? [54,38] : [L.sunX,L.sunY];
+  lightPass(p,source,winter,indoor);
   return { kind, age, label: `${kind} · age ${age}`, rects: p.rects() };
 }
 
@@ -729,4 +844,78 @@ export function drawPixelScene(ctx:CanvasRenderingContext2D,scene:PixelScene,x:n
   ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.translate(x,y);ctx.scale(w/320,h/180);ctx.imageSmoothingEnabled=false;
   for(const r of scene.rects){ctx.fillStyle=r.color;ctx.fillRect(r.x,r.y,r.w,r.h);}
   ctx.restore();
+}
+
+// Quantised fragment lighting on the native pixel grid, shared by SVG and canvas.
+function lightPass(p:Painter,[sx,sy]:number[],night:boolean,inside:boolean){
+  const reach=night?62:inside?118:160;
+  const cool=night?0x182548:0x282044;
+  const warm=night?0xffab53:0xffce84;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x, base=p.px[i];
+    const distance=((x-sx)**2+(y-sy)**2)/(reach*reach);
+    const falloff=Math.max(0,1-distance);
+    const edge=((x-155)/195)**2+((y-86)/132)**2;
+    const beam=inside && sx===54 && y>38 && x>26+(y-38)*.36 && x<76+(y-38)*.85;
+    const shade=Math.round((edge*.14+(night ? .21 : .08))*32)/32;
+    const glow=Math.round((falloff*falloff*(night ? .38 : .18)+(beam ? .11 : 0))*32)/32;
+    const emissive=night && (base>>16)>235 && (base&255)<170;
+    p.px[i]=emissive?base:mix(mix(base,cool,shade),warm,glow);
+  }
+}
+
+function winterCourt(p:Painter,rand:(i:number)=>number){
+  const snow=0xd6e4f0, trim=0x465577;
+  p.rect(0,0,W,H,0x8996b6);
+  for(let block=0;block<3;block++){
+    const x=block*106, top=block===1?23:5;
+    p.rect(x,top,105,126,block===1?0x8d8390:0x6a7892);
+    p.rect(x,top,105,2,snow);
+    for(let y=top+8;y<122;y+=26){
+      p.rect(x,y+20,105,1,trim);
+      for(let j=0;j<4;j++){
+        const wx=x+j*25+8,lit=rand(wx*5+y*19)>.45;
+        p.rect(wx-2,y-2,18,19,trim);
+        p.rect(wx,y,14,15,lit?0xffbb69:0x334363);
+        p.rect(wx,y,14,3,lit?0xffe499:0x657599);
+        p.rect(wx+8,y,1,15,trim);
+        p.rect(wx-2,y+15,18,2,snow);
+      }
+    }
+  }
+  p.rect(0,131,W,49,0xadbfdc);
+  for(let i=0;i<30;i++)p.ellipse(rand(i*93)*W,131+rand(i*37)*8,20,5,snow);
+  p.rect(48,77,69,60,0x46516b);
+  p.rect(60,85,41,52,0x272d42);
+  p.rect(66,90,29,47,0x854e38);
+  p.rect(70,94,20,22,0xffcb70);
+  p.rect(42,72,81,8,0x28344d);
+  p.rect(42,71,81,3,snow);
+  p.rect(85,81,15,4,0xffed99);
+  for(let i=0;i<3;i++)p.rect(51-i*5,134+i*4,63+i*10,3,0x728199);
+  for(let i=0;i<6;i++)p.ellipse(76-i*9,149+i*6,5,1.3,0x8699b6);
+  for(const x of [206,268])p.rect(x,129,4,29,0x273652);
+  for(const y of [125,132,142]) {
+    p.rect(199,y,80,5,0xa15943);
+    p.rect(199,y,80,2,snow);
+  }
+}
+
+function motorCar(p:Painter,x:number,y:number,open:boolean){
+  const paint=0xa84436, metal=0x394251;
+  p.sprite(()=>{
+    p.rect(x,y-34,143,23,paint);
+    for(let i=0;i<22;i++)p.rect(x+29+i,y-34-i,98-i*1.6,1,paint);
+    for(let i=0;i<17;i++)p.rect(x+36+i,y-35-i,85-i*1.6,1,0x84a4ae);
+    p.rect(x+78,y-53,4,20,metal);
+    p.rect(x,y-32,143,2,0xec9363);
+    p.rect(x,y-17,143,4,metal);
+    p.rect(x+1,y-29,12,6,0xffdc84);
+    if(open)for(let i=0;i<32;i++)p.rect(x+i,y-65+i,5,2,paint);
+    for(const center of [x+28,x+114]){
+      p.ellipse(center,y-12,13,13,0x282538);
+      p.ellipse(center,y-12,7,7,0xa6a7a4);
+      p.ellipse(center,y-12,4,4,metal);
+    }
+  });
 }

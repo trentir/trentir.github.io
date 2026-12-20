@@ -1,3 +1,4 @@
+import {nationalCountryId} from './countries';
 import {privateSchoolShare} from './primary-school-access';
 /** Source simulation cutoffs; these are not live education-policy claims. */
 const reopening:Record<string,number>={
@@ -12,7 +13,8 @@ export interface GermanSchoolHistory {
 export function publicOnlySchoolEra(country:string,year:number,germanHistory?:GermanSchoolHistory):boolean {
  if(country==='DEU')return !!germanHistory?.eastGermanOrigin&&!germanHistory.leftEastGermany&&germanHistory.currentCountry==='DEU'&&year<1990;
  if(country==='KHM')return year>=1979&&year<1989;
- return reopening[country]!==undefined&&year<reopening[country];
+ const nationalId = nationalCountryId(country);
+ return reopening[nationalId]!==undefined&&year<reopening[nationalId];
 }
 export function historicalPrivateSchoolShare(country:string,region:string,year:number,germanHistory?:GermanSchoolHistory):number {
  return privateSchoolShare(country,region,publicOnlySchoolEra(country,year,germanHistory));

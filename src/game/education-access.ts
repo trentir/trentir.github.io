@@ -1,5 +1,5 @@
 import completionData from '../data/education-completion.json';
-import {getCountryById} from './countries';
+import {getCountryById,nationalCountryId} from './countries';
 import type {Country,Sex} from './types';
 type Four = [number,number,number,number];
 const calibrated:Record<string,number[]>=completionData;
@@ -26,8 +26,8 @@ export interface EducationAccess {
 /** Simulation mechanics, not predictions about an individual or a current admissions policy. */
 export function educationAccess(country:Country,c:EducationAccessContext):EducationAccess {
  let [primary,lower,upper]=model(c.expectedYears??country.eys,country.region);
- const rates=calibrated[country.id];
- const baseline=getCountryById(country.id);
+ const rates=calibrated[nationalCountryId(country.id)];
+ const baseline=getCountryById(nationalCountryId(country.id));
  if(rates&&baseline){
   const modern=model(baseline.eys,baseline.region);
   const values=[primary,lower,upper].map((value,index)=>{
@@ -53,7 +53,7 @@ export function educationAccess(country:Country,c:EducationAccessContext):Educat
   odds(primary,schoolHousehold*sexFactor),odds(lower/primary,schoolHousehold*sexFactor),odds(upper/lower,schoolHousehold*sexFactor),
   odds(Math.min(.95,tertiary/Math.max(upper,.05)),household*(c.sex==='F'&&!['sa','ssa','mena'].includes(country.region)?1.2:c.sex==='M'?.9:sexFactor)),
  ];
- const override=upperSecondary[country.id];
+ const override=upperSecondary[nationalCountryId(country.id)];
  if(override&&!(c.year&&c.year<2000)){
   upper=Math.max(upper,override);transitions[2]=Math.max(transitions[2],override-(5-c.quintile)*.003);
  }

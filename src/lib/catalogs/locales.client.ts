@@ -9,7 +9,7 @@ type Base = { default: Record<string, string> };
 const BASES: Record<Exclude<Locale, 'en'>, () => Promise<Base>> = {
   ko: () => import('./ko'), ja: () => import('./ja'), zh: () => import('./zh'), 'zh-hans': () => import('./zh-hans'),
   vi: () => import('./vi'), fr: () => import('./fr'), th: () => import('./th'), es: () => import('./es'), de: () => import('./de'),
-  tr: () => import('./tr.json'), ru: () => import('./ru.json'), pt: () => import('./pt.json'), id: () => import('./id.json'),
+  tr: () => import('./tr.json'), ru: () => import('./ru'), pt: () => import('./pt.json'), id: () => import('./id.json'),
 };
 export const LOCALE_CATALOGS: Partial<Record<Locale, Record<string, string>>> = {};
 const pending = new Map<Locale, Promise<void>>();

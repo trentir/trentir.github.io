@@ -1,3 +1,4 @@
+import {isRussianRegion} from './countries';
 import {studyWarAt} from './study-war';
 import data from '../data/study-destinations.json';
 import {getCountryById} from './countries';
@@ -22,6 +23,7 @@ function policy(c:StudyDestinationContext,destination:string):[number,number]{
  return [1,1];
 }
 export function eligibleStudyDestinations(c:StudyDestinationContext):EligibleStudyDestination[]{
+ if(isRussianRegion(c.birthCountry))return [];
  const origin=getCountryById(c.origin),regions=data.regions as Record<string,Record<string,number>>,countries=data.countries as Record<string,Record<string,number>>;
  const region=origin&&origin.region!=='hi'&&studyLanguages(c.origin,3).has('fr')?'fr':origin?.region??'hi';
  const preferred=countries[c.origin]??regions[region]??regions.hi;

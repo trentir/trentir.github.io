@@ -1,3 +1,4 @@
+import type { Life } from "../src/game/types";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {descendantSubject,parseDescendantDecision} from '../src/game/descendants';
@@ -24,7 +25,8 @@ test('public advancement stops at a queued choice without aging or charging and 
  const choice=restored.pendingDecision!.choices[0].id;
  const resumed=advanceYear(makeChoice(restored,choice));
  assert.equal(resumed.age,life.age);assert.equal(resumed.timeline!.complete,true);
- assert.equal(resumed.events.filter(e=>e.key==='event.travel').length,next.events.filter(e=>e.key==='event.travel').length+1);
+ const isTravel = (e: Life["events"][number]) => e.key === 'event.travel' || e.key.startsWith('event.travel.');
+ assert.equal(resumed.events.filter(isTravel).length,next.events.filter(isTravel).length+1);
  assert.deepEqual(decodeSave(encodeSave(resumed,[])).life,resumed);
  assert.deepEqual(advanceTimeline(resumed,1),resumed);
 });

@@ -44,7 +44,7 @@ export function drawDuoKeepsake(canvas:HTMLCanvasElement,model:DuoShareModel){
  c.strokeStyle=teal;c.lineWidth=3;c.setLineDash([8,10]);c.beginPath();c.moveTo(374,392);c.lineTo(706,392);c.stroke();c.setLineDash([]);
  c.fillStyle=ink;c.font=`500 45px ${serif}`;textLines(c,model.name,76,590,928,52,1);
  c.fillStyle=teal;c.font=`28px ${sans}`;textLines(c,model.origin,76,636,928,34,1);
- c.fillStyle='#f0ede4';c.fillRect(76,672,928,100);c.fillStyle=muted;c.font=`20px ${sans}`;c.fillText(model.fullLife?'MY NET WORTH · US PRICES (PPP)':'MY RESOURCES · FICTIONAL CREDITS',100,707);c.fillText('MY WELLBEING',670,707);
+ c.fillStyle='#f0ede4';c.fillRect(76,672,928,100);c.fillStyle=muted;c.font=`20px ${sans}`;c.fillText(model.fullLife?'MY NET WORTH':'MY RESOURCES · FICTIONAL CREDITS',100,707);c.fillText('MY WELLBEING',670,707);
  c.fillStyle=ink;c.font=`600 35px ${sans}`;c.fillText(Math.round(model.money).toLocaleString('en-US'),100,751);c.fillText(`${Math.round(model.wellbeing)} / 100`,670,751);
  model.chapters.forEach((chapter,i)=>{const y=820+i*104;c.fillStyle=teal;c.font=`600 23px ${sans}`;c.fillText(`AGE ${chapter.age}`,76,y);c.fillStyle=ink;c.font=`500 29px ${sans}`;textLines(c,chapter.heading,225,y,775,35,1);c.fillStyle=muted;c.font=`24px ${sans}`;c.fillText(chapter.home,225,y+36);});
  c.strokeStyle='#d9d6cd';c.lineWidth=1;c.beginPath();c.moveTo(76,1147);c.lineTo(1004,1147);c.stroke();c.fillStyle=teal;c.font=`600 31px ${sans}`;c.fillText('1in8bn.com',76,1210);c.fillStyle=muted;c.font=`23px ${sans}`;c.fillText('Invite a friend. Make your own story.',76,1250);drawShareQr(c,DUO_PUBLIC_URL,850,1170,130);c.restore();

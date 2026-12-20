@@ -1,3 +1,4 @@
+import {nationalCountryId} from './countries';
 import data from '../data/education-era.json';
 import type {Country,Era} from './types';
 import type {EducationAccessContext} from './education-access';
@@ -15,7 +16,7 @@ export function educationEraInputs(country:Country,era:Era,calendarYear:number):
 } {
  const statistics={ppp:country.ppp,ter:country.ter,eys:country.eys};
  if(era==='today')return {statistics,access:{}};
- const year=clamp(Math.round(calendarYear),1950,2100),history=series[country.id];
+ const year=clamp(Math.round(calendarYear),1950,2100),history=series[nationalCountryId(country.id)];
  const access:Pick<EducationAccessContext,'year'|'expectedYears'|'historical'>={year};
  statistics.ppp=Math.round(eraPurchasingPower(country,era,calendarYear));
  if(year>=2026){
@@ -40,7 +41,7 @@ export function educationEraInputs(country:Country,era:Era,calendarYear:number):
 /** Shared raw PPP before the source rounds country statistics; sector projection needs this precision. */
 export function eraPurchasingPower(country:Country,era:Era,calendarYear:number):number {
  if(era==='today')return country.ppp;
- const year=clamp(Math.round(calendarYear),1950,2100),history=series[country.id];
+ const year=clamp(Math.round(calendarYear),1950,2100),history=series[nationalCountryId(country.id)];
  let scale=1;
  if(year<=2025)scale=history?.g?interpolate(history.g,year)/1000:1.02**(year-2026);
  else {

@@ -1,0 +1,156 @@
+{
+  "apprenticeship": {
+    "title": "Пока только помощник",
+    "context": "Ты помогаешь мастеру поставить на место слетевшую цепь. Он достаёт из ящика список местных курсов.",
+    "speaker": "Механик",
+    "scene": {
+      "en": "You’re good with your hands. Would you like to be my apprentice?",
+      "ru": "У тебя умелые руки. Хочешь стать моим учеником?"
+    },
+    "vocabulary": [
+      {
+        "en": "apprentice",
+        "ru": "ученик мастера"
+      }
+    ],
+    "hint": "apprentice — ученик мастера",
+    "choices": {
+      "mechanic": {
+        "en": "I’d like to train as a mechanic.",
+        "ru": "Хочу выучиться на механика."
+      },
+      "hairdresser": {
+        "en": "I’d prefer the hairdressing course.",
+        "ru": "Я предпочту курсы парикмахера."
+      },
+      "keepJob": {
+        "en": "I’ll skip the courses for now.",
+        "ru": "Пока обойдусь без курсов."
+      }
+    }
+  },
+  "job": {
+    "title": "Мы готовы тебя взять",
+    "context": "После собеседований пришли ответы. Теперь нужно выбрать предложение или продолжить поиск.",
+    "speaker": "Специалист по найму",
+    "scene": {
+      "en": "We’d like to offer you a position. Can you start soon?",
+      "ru": "Мы хотим предложить тебе работу. Сможешь скоро приступить?"
+    },
+    "vocabulary": [
+      {
+        "en": "offer",
+        "ru": "предлагать"
+      }
+    ],
+    "hint": "offer — предлагать",
+    "choices": {
+      "offer": {
+        "en": "I’ll take the {job} position.",
+        "ru": "Принимаю предложение — {job}."
+      },
+      "wait": {
+        "en": "I’ll turn down the offers and keep looking.",
+        "ru": "Отклоню предложения и продолжу поиск."
+      }
+    }
+  },
+  "academicAfterUniversity": {
+    "title": "После выпускного",
+    "context": "После выпускного преподаватель напоминает о твоей исследовательской работе и спрашивает о дальнейших планах.",
+    "speaker": "Преподаватель",
+    "scene": {
+      "en": "Have you thought about continuing your studies?",
+      "ru": "Ты думал о том, чтобы продолжить учёбу?"
+    },
+    "vocabulary": [
+      {
+        "en": "continuing your studies",
+        "ru": "продолжить учёбу"
+      }
+    ],
+    "hint": "continuing your studies — продолжить учёбу",
+    "choices": {
+      "academicKeep": {
+        "en": "I’ll keep my current job.",
+        "ru": "Останусь на своей работе."
+      },
+      "academicWork": {
+        "en": "I’ll look for a job.",
+        "ru": "Поищу работу."
+      },
+      "academicGraduate": {
+        "en": "I’d like to apply for a master’s degree.",
+        "ru": "Подам заявление в двухлетнюю магистратуру."
+      },
+      "academicGraduateAbroad": {
+        "en": "I’d like to apply abroad.",
+        "ru": "Подам заявление за границу."
+      }
+    }
+  },
+  "marriage": {
+    "title": "Разговор о будущем",
+    "context": "В воскресенье вечером ты собираешься домой. У двери вы снова договариваетесь, когда увидитесь. Партнёр задерживает тебя на минуту.",
+    "speaker": "Партнёр",
+    "scene": {
+      "en": "I’ve been thinking about us. What do you want for our future?",
+      "ru": "Я тут думаю о нас. Как ты видишь наше будущее?"
+    },
+    "vocabulary": [
+      {
+        "en": "our future",
+        "ru": "наше будущее"
+      }
+    ],
+    "hint": "our future — наше будущее",
+    "choices": {
+      "marry": {
+        "en": "I want to marry you.",
+        "ru": "Я хочу, чтобы мы поженились."
+      },
+      "cohabit": {
+        "en": "I’d like us to move in together.",
+        "ru": "Я хочу, чтобы мы съехались."
+      },
+      "keepDating": {
+        "en": "I want to stay together, but I’m not ready to move in yet.",
+        "ru": "Я хочу продолжать встречаться, но пока не готов к совместной жизни."
+      },
+      "breakUp": {
+        "en": "I’ve been thinking about it too. I think we should break up.",
+        "ru": "Я тоже об этом думаю. По-моему, нам пора расстаться."
+      }
+    }
+  },
+  "children": {
+    "title": "Свободная комната",
+    "context": "Вы обсуждаете, как обустроить дом. Ты предлагаешь поставить у окна рабочий стол. В ответ повисает пауза.",
+    "speaker": "Партнёр",
+    "scene": {
+      "en": "What if we used that room for a baby?",
+      "ru": "А если сделать там детскую?"
+    },
+    "vocabulary": [
+      {
+        "en": "What if",
+        "ru": "А что, если"
+      }
+    ],
+    "hint": "What if — А что, если",
+    "choices": {
+      "haveChild": {
+        "en": "I’m ready. Let’s have a baby.",
+        "ru": "Я готов к рождению ребёнка."
+      },
+      "waitChild": {
+        "en": "Let’s wait a few years.",
+        "ru": "Подождём несколько лет."
+      },
+      "childfree": {
+        "en": "I don’t want to have children.",
+        "ru": "Я не хочу детей."
+      }
+    }
+  }
+}

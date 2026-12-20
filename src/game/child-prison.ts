@@ -1,3 +1,4 @@
+import {nationalCountryId} from './countries';
 import type { Sex } from './types';
 /** Calendar-year representation; source rules use player ages instead. */
 export interface ChildSentence {
@@ -33,7 +34,7 @@ export function childPrisonChance(context: ChildPrisonContext): number {
       c.childAge < 18 || c.childAge > 45) return 0;
   const quintile = Math.max(1, Math.min(5, Math.ceil(c.householdPercentile * 5)));
   const householdFactor = [1.6, 1.25, 1, 0.75, 0.55][quintile - 1];
-  return 0.0006 * ((prisonRates[c.country] ?? 140) / 140) * householdFactor *
+  return 0.0006 * ((prisonRates[nationalCountryId(c.country)] ?? 140) / 140) * householdFactor *
     (c.playerPrisonHistory ? 1.3 : 1) * (c.sex === 'M' ? 1 : 0.08);
 }
 export function drawChildSentence(random: () => number): number {

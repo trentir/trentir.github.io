@@ -21,6 +21,7 @@ export type Era = 'past' | 'today' | 'future';
 export interface Country {
   id: string; flag: string; name_en: string; name_zh: string; name_ko: string;
   region: string; region_en: string; region_zh: string;
+  lifeExpectancyBySex?: Record<Sex, number>;
   pop: number; births: number; le: number; gap: number; u5: number; im: number;
   ppp: number; gi: number; tfr: number; mmr: number; urb: number; agr: number;
   hiv: number; hom: number; road: number; mal: number; net: number; ter: number;
@@ -35,6 +36,8 @@ export interface Settings {
   classroom: boolean;
   autoChoices: boolean;
   autoLean?: 'balanced' | 'cautious' | 'adventurous' | 'family';
+  /** Start in the Russian regional catalog. */
+  geography?: 'russia';
   /** Optional requested birth country; realCountry is a comparison only. */
   country?: string;
   realCountry?: string;
@@ -62,7 +65,8 @@ export interface Stats {
   employment: Employment; job: Job; incomeQuintile: number;
   birthPlaceType: 'urban' | 'rural'; religion: Religion;
 }
-export type EventKind = 'birth' | 'milestone' | 'everyday' | 'career' | 'family' | 'health' | 'finance' | 'decision' | 'death' | 'reflection';
+export const EVENT_KINDS = ['birth', 'milestone', 'everyday', 'career', 'family', 'health', 'finance', 'decision', 'death', 'reflection'] as const;
+export type EventKind = typeof EVENT_KINDS[number];
 export type EventParams = Record<string, string | number>;
 export interface GameEvent { id: string; age: number; year: number; key: string; params: EventParams; kind: EventKind; icon: string }
 export interface Choice { id: string; key: string; params: EventParams }

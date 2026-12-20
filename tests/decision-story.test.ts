@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import {createNewGame} from "../src/game/new-game";
 import {advanceYear,makeChoice,addReflection,DEFAULT_SETTINGS} from "../src/game/engine";
 import {decisionStory,validateStories} from "../src/game/decision-story";
-import stories from "../src/game/decision-stories.json";
-import actions from "../src/game/decision-actions.json";
+import stories from "../src/game/content/dialogues/decision-stories.json";
+import actions from "../src/game/content/dialogues/decision-actions.json";
 
 test("reject missing actions, invented jobs and unresolved parameters",()=>{
   for(const key of Object.keys(actions)){
@@ -21,7 +21,7 @@ test("reject missing actions, invented jobs and unresolved parameters",()=>{
 test("real decisions preserve the engine's options, RNG, job terms and relationship outcomes",()=>{
   const seen = new Set<string>();
   const label = (key:string)=>key;
-  for(const seed of [1,2,3]){
+  for(const seed of [1,2,3,7]){
     let l=createNewGame(DEFAULT_SETTINGS,seed);
     for(let i=0;l.alive && l.age<42 && i<700;i++){
       const d=l.pendingDecision;

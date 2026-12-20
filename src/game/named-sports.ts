@@ -1,3 +1,4 @@
+import {nationalCountryId} from './countries';
 import type {Life,HobbyId} from './types';
 /** Factual sport names and country distribution audited from original English 0.8.39.
  * Messages and implementation are independently authored. */
@@ -188,7 +189,7 @@ export function hobbyPracticeBlocked(life:Life,id:string,atAge=life.age):boolean
  if(!isNamedSport(id))return false;const pool=physicalSportPool(life,atAge);
  return !!pool&&!pool.includes(id.slice(3) as SportId)||atAge>=80&&isStrenuousSport(id);
 }
-const countrySports=(country:string):readonly SportId[]=>(COUNTRY_SPORTS as Partial<Record<string,readonly SportId[]>>)[country]??[];
+const countrySports=(country:string):readonly SportId[]=>(COUNTRY_SPORTS as Partial<Record<string,readonly SportId[]>>)[nationalCountryId(country)]??[];
 export function discoverySports(life:Life):NamedSportId[]{
  if(life.age>=70&&life.stats.health<40)return [];
  const pool=physicalSportPool(life),local=pool??countrySports(life.country.id);

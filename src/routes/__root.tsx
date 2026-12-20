@@ -29,13 +29,13 @@ export const Route = createRootRoute({
 });
 function Root() {
   return (
-    <html lang="ru" suppressHydrationWarning>
+    <html lang="ru" data-theme="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('1in8bn-theme')||'light'}catch(e){}",
+              "try{document.documentElement.dataset.theme=localStorage.getItem('1in8bn-theme')||'dark'}catch(e){}",
           }}
         />
       </head>

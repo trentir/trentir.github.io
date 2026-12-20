@@ -1,3 +1,4 @@
+import {nationalCountryId} from './countries';
 /** Audited school3 admission rules. The life adapter must provide current policy and birth-country access separately. */
 export interface SpecialistSchool {kind:'art'|'sport';hobby:string;level:number}
 export interface UpperSecondaryContext {
@@ -17,7 +18,7 @@ const reforms:Record<string,number>={ITA:2007,FRA:1968,GBR:1972,BEL:1983,NLD:200
 const generalFallback=new Set(['KOR','JPN','TWN']);
 const artHobbies=new Set(['art','music','dance','drama','crafts','craft','photo']);
 const clamp=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
-function free(c:UpperSecondaryContext){return reforms[c.country]!==undefined&&c.year>=reforms[c.country]&&!c.refugee&&!c.irregular;}
+function free(c:UpperSecondaryContext){const country=nationalCountryId(c.country);return reforms[country]!==undefined&&c.year>=reforms[country]&&!c.refugee&&!c.irregular;}
 function admission(c:UpperSecondaryContext,vocational=false){
  const transition=vocational?Math.max(c.transition,Math.min(.98,c.transition*1.2+.1)):c.transition;
  const p=clamp(Math.max(transition,.08),.0001,.9999);

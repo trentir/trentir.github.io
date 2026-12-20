@@ -1,7 +1,9 @@
+import type { GameEvent } from "../game/types";
 import { useState } from "react";
 
-export function ReadingLine({text, translation}: {text: string; translation: string}) {
+export function ReadingLine({text, translation, kind}: {text: string; translation: string; kind: GameEvent["kind"]}) {
   const [open, setOpen] = useState(false);
+  if (kind === "everyday") return translation;
   if (text === translation) return text;
   return <>
     <span lang="ru">{translation}</span>{" "}

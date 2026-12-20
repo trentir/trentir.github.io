@@ -1,29 +1,30 @@
+import {lifeDialogue,lifeDialogues} from "../game/life-dialogues";
 import {JobOffers,scenesFor} from "./JobOffers";
 import {decisionStory,storyResult} from "../game/decision-story";
 import {translator} from "../lib/i18n";
-import type {Life} from "../game/types";
+import type {Life,Settings} from "../game/types";
 import {Deltas,money,SceneIntro} from "./LearningFeedback";
 import {useState} from "react";
 import {DecisionReply} from "./DecisionReply";
 import {Lesson} from "./Lesson";
-import {attachPack,parsePack} from "../game/lesson-pack";
+import {attachPack,parsePack,type Pack} from "../game/lesson-pack";
 import {createNewGame} from "../game/new-game";
 import {advanceYear,addReflection,makeChoice,answerLesson,DEFAULT_SETTINGS} from "../game/engine";
-import catalog from "../game/decision-stories.json";
-import data from "../game/everyday.json";
+import catalog from "../game/content/dialogues/decision-stories.json";
+import data from "../game/content/lessons/everyday.json";
 
-const pack=parsePack(data);
+import {exemplars} from "./PackMenu";
+
+const everyday=parsePack(data);
+const previewSettings: Settings = {...DEFAULT_SETTINGS, geography: "russia", dailyThemeDay: "2026-12-20"};
 const titles={marriage:"Брак",job:"Работа",relationship:"Знакомство",children:"Дети",apprenticeship:"Профессия",balance:"Приоритеты"};
-const situations=pack.events.map(scene=>scene.title ?? scene.id);
 const samples=Object.keys(titles).flatMap(key=>{
   const kind=key as keyof typeof titles;
   return catalog[kind].map((_,i)=>({kind,title:titles[kind]+" · "+(i+1)}));
 });
 // Use isolated games so a preview can resolve the same decision as a normal life.
 function example(kind:string,second:boolean){
-  // Keep the example's job offers stable when the daily theme changes.
-  const settings=kind==="job"?{...DEFAULT_SETTINGS,dailyThemeDay:"2026-12-20"}:DEFAULT_SETTINGS;
-  let life=createNewGame(settings,kind==="job"?2:kind==="apprenticeship"?3:1);
+  let life=createNewGame(previewSettings,kind==="apprenticeship"?7:1);
   for(let i=0;life.alive && life.age<=41 && i<700;i++){
     const d=life.pendingDecision;
     if(!d){life=advanceYear(life);continue}
@@ -35,15 +36,16 @@ function example(kind:string,second:boolean){
     life=makeChoice(life,cohabit?"cohabit":d.choices[0].id);
   }
 }
-function StorySample({index,next}:{index:number;next:()=>void}){
-  const {kind}=samples[index];
-  const [before]=useState(()=>example(kind,index%2===1));
+const dialogueKinds=Object.keys(lifeDialogues) as (keyof typeof lifeDialogues)[];
+function StorySample({index,next,dialogue}:{index:number;next:()=>void;dialogue?:keyof typeof lifeDialogues}){
+  const kind=dialogue ?? samples[index].kind;
+  const [before]=useState(()=>example(kind,!dialogue && index%2===1));
   const [after,setAfter]=useState<Life>();
   const [ru,setRu]=useState(false);
   const [result,setResult]=useState("");
   const [action,setAction]=useState("");
   const translate=translator("ru","RUB");
-  const story=before && decisionStory(before,translator("en"),translate,index%2?1:0);
+  const story=before && (dialogue?lifeDialogue(before,translator("en","RUB"),translate):decisionStory(before,translator("en","RUB"),translate,index%2?1:0));
   if(!before || !story)return <p>Для этой сцены пока нет примера прохождения.</p>;
   const reply=story.options.get(action);
   const details=(id:string)=>{
@@ -61,7 +63,7 @@ function StorySample({index,next}:{index:number;next:()=>void}){
       <button className="primary" onClick={next}>Дальше</button>
     </section>
   }
-  const jobs=kind==="job"?scenesFor(before,index%2):undefined;
+  const jobs=!dialogue && kind==="job"?scenesFor(before,index%2):undefined;
   if(jobs)return <JobOffers life={before} rows={jobs} format={money} commit={(choice,text)=>{
     setAction(choice.id);setResult(text);setAfter(makeChoice(before,choice.id));
   }}/>;
@@ -78,26 +80,37 @@ function StorySample({index,next}:{index:number;next:()=>void}){
     </>}
   </>;
 }
-function EventSample({index,next}:{index:number;next:(index?:number)=>void}){
+function EventSample({pack,index,next}:{pack:Pack;index:number;next:(index?:number)=>void}){
   const [life,setLife]=useState(()=>{
-    const sample=attachPack(createNewGame(DEFAULT_SETTINGS,1),pack);
+    const sample=attachPack(createNewGame(previewSettings,1),pack);
     sample.stats.savings=100;
+    if(pack===exemplars){
+      sample.age=pack.events[index].age[0];
+      sample.stats.savings=1000000;
+      sample.stats.incomeQuintile=5;
+      sample.residence="rural";
+      sample.schooling.enrolled=false;
+      sample.stats.education=4;
+    }
     sample.lessons!.pending=pack.events[index].id;
     return sample;
   });
-  return <Lesson stats={life.stats} log={life.lessons!} answer={id=>setLife(l=>answerLesson(l,id))}
+  return <Lesson life={life} stats={life.stats} log={life.lessons!} answer={id=>setLife(l=>answerLesson(l,id))}
     update={patch=>{
       if("pending" in patch) {
         const attempt=life.lessons!.history.at(-1);
         const upcoming=pack.events[index+1];
         const skip=upcoming?.after?.id===attempt?.id && upcoming?.after?.answer!==attempt?.answer;
-        next((index+(skip?2:1))%situations.length);
+        next(pack===exemplars?undefined:(index+(skip?2:1))%pack.events.length);
       }
       else setLife(l=>({...l,lessons:{...l.lessons!,...patch}}));
     }}/>;
 }
-export function PackPreview({stories}:{stories:boolean}){
+export function PackPreview({stories,examplePack=false}:{stories:boolean;examplePack?:boolean}){
   const [index,setIndex]=useState(0);
+  const pack=examplePack?exemplars:everyday;
+  const situations=pack.events.map(scene=>("title" in scene?scene.title:undefined) ?? scene.id);
+  if(examplePack)situations.push(...dialogueKinds.map(kind=>lifeDialogues[kind].title));
   const names=stories?samples.map(s=>s.title):situations;
   const next=()=>setIndex((index+1)%names.length);
 
@@ -109,7 +122,7 @@ export function PackPreview({stories}:{stories:boolean}){
       </select>
       <button onClick={next}>Дальше →</button>
     </div>
-    {stories ? <StorySample key={index} index={index} next={next}/> :
-      <EventSample key={index} index={index} next={target=>target===undefined?next():setIndex(target)}/>}
+    {examplePack && index>=pack.events.length ? <StorySample key={index} index={index} dialogue={dialogueKinds[index-pack.events.length]} next={next}/> : stories ? <StorySample key={index} index={index} next={next}/> :
+      <EventSample pack={pack} key={index} index={index} next={target=>target===undefined?next():setIndex(target)}/>}
   </>;
 }

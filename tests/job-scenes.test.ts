@@ -4,7 +4,7 @@ import {createNewGame} from "../src/game/new-game";
 import {advanceYear,makeChoice,addReflection,DEFAULT_SETTINGS} from "../src/game/engine";
 import {encodeSave,decodeSave} from "../src/game/storage";
 import {validateJobs,jobScenes} from "../src/game/job-scenes";
-import data from "../src/game/job-scenes.json";
+import data from "../src/game/content/dialogues/job-scenes.json";
 
 test("job scenes preserve the preview offer IDs, salary, RNG and saved outcomes",()=>{
   const catalog=validateJobs(data);

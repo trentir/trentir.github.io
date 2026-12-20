@@ -8,17 +8,19 @@ export function Portrait({
   seed = 1,
   age = 20,
   sex = "M",
+  regional,
   paths: drawn,
 }: {
   seed?: number;
   age?: number;
   sex?: string;
+  regional?: boolean;
   paths?: { color: string; d: string }[];
 }) {
-  const computed = useMemo(() => drawn ? null : portraitPaths({ seed, age, sex }), [drawn, seed, age, sex]);
+  const computed = useMemo(() => drawn ? null : portraitPaths({ seed, age, sex, regional }), [drawn, seed, age, sex, regional]);
   const paths = drawn ?? computed ?? [];
   return (
-    <svg className="portrait" viewBox="0 0 40 48" shapeRendering="crispEdges" aria-hidden="true">
+    <svg className="portrait" viewBox={drawn || age < 3 ? "0 0 40 48" : "3 4 34 40.8"} shapeRendering="crispEdges" aria-hidden="true">
       {paths.map((p) => (
         <path key={p.color} fill={p.color} d={p.d} />
       ))}
@@ -72,7 +74,7 @@ export function Scene({ life, label }: { life: Life; label: string }) {
   const partner = life.family.partner;
   const src = useMemo(
     () => sceneDataUrl(pixelScene(life)),
-    [life.seed, life.age, life.alive, life.residence, life.stats.job, life.pendingDecision?.key, partner?.id, partner?.deathAge, life.family.marriageAge, life.family.children.length, life.family.children.filter((c) => c.alive).length, life.pets.filter((p) => p.alive).map((p) => p.kind).join(), life.descendants?.grandchildren.length],
+    [life.settings.geography, life.events.at(-1)?.id, life.lessons?.pending, life.seed, life.age, life.alive, life.residence, life.stats.job, life.pendingDecision?.key, partner?.id, partner?.deathAge, life.family.marriageAge, life.family.children.length, life.family.children.filter((c) => c.alive).length, life.pets.filter((p) => p.alive).map((p) => p.kind).join(), life.descendants?.grandchildren.length],
   );
   return <img className="life-scene" src={src} alt={label} width={960} height={540} />;
 }

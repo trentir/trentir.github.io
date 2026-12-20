@@ -1,11 +1,11 @@
 import type {Life} from './types';
-import {getCountries} from './countries';
+import {getPlaces} from './countries';
 import {incomeAtPercentile} from './income-distribution';
 import {educationEraInputs} from './education-era';
 import {childImprisoned} from './child-prison';
 import {normalizeFocusTime} from './focus-effects';
 import {canRequestChildHelp,childHelpBond,requestChildHelp} from './child-help';
-const countries=new Map(getCountries().map(c=>[c.id,c]));
+const countries=new Map(getPlaces().map(c=>[c.id,c]));
 function context(life:Life){
  const country={...life.country,...educationEraInputs(life.country,life.era,life.year).statistics};
  const ages=life.decisions.flatMap(id=>{const m=/^activity-askKids-(\d{1,3})$/.exec(id);return m?[Number(m[1])]:[];});

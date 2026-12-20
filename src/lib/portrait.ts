@@ -18,15 +18,21 @@ const SKIN = ["#f3cfb1", "#e3b18e", "#c98d68", "#a5694a", "#7c4a32", "#5a3524"].
 const HAIR = ["#2b2220", "#47302a", "#6b4630", "#9c6337", "#c79a5a", "#1d1b22", "#7a3b2a"].map(c);
 const toneIndex = (seed: number, salt: number, n: number) => (Math.imul((Math.abs(Math.floor(seed)) >>> 0) + salt * 977, 2654435761) >>> 0) % n;
 /** Shared with the scenes so a person's portrait and figure match, and families can share a tone. */
-export const skinTone = (seed: number) => hex(SKIN[toneIndex(seed, 1, SKIN.length)]);
+// Art palette for the regional campaign. Keep identity stable across moves.
+const regionalSkin = ["#ffddbd","#f8cfaf","#f5c29e","#e8b08d","#e9bc9d","#ffd6b8","#dba180","#efbe9c","#f0c7ac","#cd916e","#a96c50","#794835"].map(c);
+export function skinTone(seed: number, regional = false) {
+  if (!regional) return hex(SKIN[toneIndex(seed, 1, SKIN.length)]);
+  const index = toneIndex(seed, 1, 42);
+  return hex(regionalSkin[index < 40 ? index % 10 : index - 30]);
+}
 export const hairTone = (seed: number) => hex(HAIR[toneIndex(seed, 2, HAIR.length)]);
 const CLOTHES = ["#4f8a8b", "#b25e6d", "#5f78b0", "#d39a4c", "#6f9150", "#8d6bb0", "#c9705a", "#3f6f86", "#7d8b99"].map(c);
 const BACKDROPS = ["#cfe0dc", "#ecd8cf", "#d6dcec", "#ece0c4", "#ddd3e8", "#d3e4cd"].map(c);
 
-export interface PortraitSpec { seed: number; age: number; sex: string }
+export interface PortraitSpec { regional?:boolean; seed: number; age: number; sex: string }
 export interface PortraitPath { color: string; d: string }
 
-export function portraitPaths({ seed, age, sex }: PortraitSpec): PortraitPath[] {
+export function portraitPaths({ seed, age, sex, regional }: PortraitSpec): PortraitPath[] {
   const s = Math.abs(Math.floor(seed)) >>> 0;
   const pick = <T,>(list: T[], salt: number) => list[(Math.imul(s + salt * 977, 2654435761) >>> 0) % list.length];
   const px = new Int32Array(W * H).fill(-1);
@@ -56,7 +62,7 @@ export function portraitPaths({ seed, age, sex }: PortraitSpec): PortraitPath[] 
   };
 
   const baby = age < 3, child = age < 13 && !baby, elder = age >= 62;
-  const skin = SKIN[toneIndex(seed, 1, SKIN.length)];
+  const skin = c(skinTone(seed, regional));
   const lum = (v: Rgb) => ((v >> 16) & 255) * 0.3 + ((v >> 8) & 255) * 0.59 + (v & 255) * 0.11;
   // Hair close in tone to the skin reads as a bald head, so such pairs are pushed apart (as in the scenes).
   const toneHair = HAIR[toneIndex(seed, 2, HAIR.length)];
@@ -65,22 +71,28 @@ export function portraitPaths({ seed, age, sex }: PortraitSpec): PortraitPath[] 
   const cloth = pick(CLOTHES, 3), backdrop = pick(BACKDROPS, 4);
   const eye = c("#2b2230"), shade = dark(skin, 0.16), blush = mix(skin, c("#e8848c"), baby || child ? 0.42 : 0.3);
   const female = sex === "F";
-  const style = (s >>> 3) % (female ? 5 : 4);
+  const identity = Math.imul(s ^ (s >>> 16), 0x45d9f3b) >>> 0;
+  const style = female ? (s >>> 3) % 5 : (identity >>> 12) % 4;
+  const adolescent = female && age < 18;
   const bald = !female && age >= 55 && s % 3 === 0;
   const beard = !female && age >= 22 && s % 5 === 0;
-  const glasses = age >= 48 && (s >>> 5) % 2 === 0;
+  const glasses = age >= 48 && (identity >>> 5) % 2 === 0;
 
-  // Backdrop: a soft cameo with a lighter halo behind the head.
-  rect(0, 0, W, H, backdrop);
-  ellipse(20, 20, 17, 17, lite(backdrop, 0.28));
-  ellipse(20, 20, 13, 13, lite(backdrop, 0.42));
+  // A cool studio backdrop and a slant of reflected light.
+  const wall = mix(backdrop, pick([0x29515a,0x844638,0x384565,0x565940],7),0.78);
+  rect(0,0,W,H,wall);
+  for(let y=0;y<H;y++){
+    rect(0,y,Math.round(28-y*.48),1,lite(wall,.09));
+    rect(0,y,Math.max(0,Math.round(17-y*.48)),1,lite(wall,.21));
+  }
+  ellipse(21,29,18,22,lite(wall,.13));
 
   if (baby || child) {
     (baby ? drawBaby : drawChild)();
     return flatten();
   }
-  const cx = 20, cy = baby ? 25 : child ? 22 : 21;
-  const rx = baby ? 10 : child ? 9 : 8, ry = baby ? 10 : child ? 9.5 : 10;
+  const cx = 20, cy = adolescent ? 22 : 21;
+  const rx = 8 + ((identity >>> 10) % 2), ry = 10 + ((identity >>> 16) % 2);
   const chin = Math.round(cy + ry);
 
   sprite(() => {
@@ -96,7 +108,7 @@ export function portraitPaths({ seed, age, sex }: PortraitSpec): PortraitPath[] 
       const blanket = mix(cloth, c("#f6efe6"), 0.55);
       ellipse(cx, H + 2, 18, 15, blanket); for (let x = 6; x < 36; x += 5) rect(x, 38, 1, 10, dark(blanket, 0.08)); ellipse(cx - 6, 40, 4, 2, lite(blanket, 0.3));
     } else {
-      const sw = child ? 14 : 17, top = chin + (child ? 4 : 5);
+      const sw = adolescent ? 14 : female ? 15 : 17, top = chin + (adolescent ? 4 : 5);
       ellipse(cx, top + 13, sw, 13, cloth);
       ellipse(cx + 5, top + 14, sw - 5, 11, dark(cloth, 0.14));
       ellipse(cx - 6, top + 12, 5, 9, lite(cloth, 0.12));
@@ -133,7 +145,7 @@ export function portraitPaths({ seed, age, sex }: PortraitSpec): PortraitPath[] 
       if (style === 2) { ellipse(cx, cy - ry - 2, 4, 3.5, hair); ellipse(cx - 1, cy - ry - 3, 2, 1.5, lite(hair, 0.2)); }
       if (style === 1) rect(cx - rx, cy - 5, rx * 2 + 1, 2, hair);
       else { rect(cx - rx + 1, cy - 5, rx, 2, hair); set(cx + 1, cy - 4, hair); }
-      rect(cx - rx - 1, cy - 4, 2, style === 2 ? 4 : 9, hair); rect(cx + rx, cy - 4, 2, style === 2 ? 4 : 9, dark(hair, 0.1));
+      rect(cx - rx - 1, cy - 4, 2, style === 2 ? 5 : style === 4 ? 12 : 9, hair); rect(cx + rx, cy - 4, 2, style === 2 ? 5 : style === 4 ? 12 : 9, dark(hair, 0.1));
     }
     if (!baby && !bald) ellipse(cx - 3, cy - ry + 2, 3, 1, lite(hair, 0.22), -Infinity, cy - ry + 2);
     // Face.
@@ -141,6 +153,13 @@ export function portraitPaths({ seed, age, sex }: PortraitSpec): PortraitPath[] 
     const lx = cx - (baby || child ? 4 : 4), rxE = cx + (baby || child ? 3 : 3);
     if (!baby) { rect(lx - 1, ey - 2, 3, 1, brow); rect(rxE, ey - 2, 3, 1, brow); }
     rect(lx, ey, 2, 2, eye); rect(rxE, ey, 2, 2, eye); set(lx, ey, c("#ffffff")); set(rxE, ey, c("#ffffff"));
+    const iris = pick([0x53756b,0x604236,0x54637b,0x785b3e],11);
+    for(const x of [lx,rxE]){
+      set(x,ey+1,iris);
+      set(x+1,ey-1,dark(skin,.32));
+      set(x-1,ey+1,lite(skin,.32));
+    }
+    if(identity%4===0)for(const x of [-5,-3,2,4,5])set(cx+x,ey+2+Math.abs(x)%2,dark(skin,.24));
     if (glasses) { const f = c("#5b5048"); for (const gx of [lx - 1, rxE - 1]) { rect(gx, ey - 1, 4, 1, f); rect(gx, ey + 2, 4, 1, f); rect(gx, ey - 1, 1, 4, f); rect(gx + 3, ey - 1, 1, 4, f); } rect(cx - 1, ey, 2, 1, f); }
     rect(cx, ey + 3, 1, 2, shade); set(cx + 1, ey + 4, dark(skin, 0.24));
     rect(lx - 1, ey + 3, 2, 1, blush); rect(rxE + 1, ey + 3, 2, 1, blush);
@@ -249,6 +268,15 @@ export function portraitPaths({ seed, age, sex }: PortraitSpec): PortraitPath[] 
   }
 
   function flatten() {
+  // Warm rim light on the silhouette and cooler shadows on the far cheek.
+  for(let y=0;y<H;y++)for(let x=W-1;x>=0;x--){
+    const i=y*W+x, v=px[i];
+    if(v===skin && x>22)px[i]=mix(v,0x80455a,x>25?.22:.1);
+    if(x>0 && v!==wall && lum(px[i-1])-lum(v)>38 && x<18)
+      px[i]=mix(v,0xffbb72,.42);
+    if(v===hair && x<20 && y<19 && (x+y)%5===0)px[i]=lite(v,.16);
+    if(v===cloth && x>22)px[i]=dark(v,.2);
+  }
   // Group pixels into one path per colour.
   const byColor = new Map<number, string[]>();
   for (let y = 0; y < H; y++) for (let x = 0; x < W;) {

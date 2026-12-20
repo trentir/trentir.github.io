@@ -6,7 +6,7 @@ import runner as run
 import support, solo
 
 GAME = support.ROOT
-CATALOG = GAME / 'src/game/decision-actions.json'
+CATALOG = GAME / 'src/game/content/dialogues/decision-actions.json'
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

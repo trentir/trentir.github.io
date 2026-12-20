@@ -1,14 +1,17 @@
+import {lessonAction} from "../game/engine";
 import type {Life} from "../game/types";
 import {SceneIntro,Deltas,Verdict,money,playReply} from "./LearningFeedback";
 import {useState} from "react";
 import { lessonTask, outcome, type LearningLog } from "../game/lesson-pack";
 
-export function Lesson({log, update, answer, stats}: {
+export function Lesson({log, update, answer, stats,life}: {
+  life?:Life;
   log: LearningLog; stats:Life["stats"];
   update: (patch: Partial<LearningLog>) => void;
   answer: (id: string) => void;
 }) {
   const task = lessonTask(log)!;
+  const action=life && lessonAction(life,task.id);
   const row = log.feedback ? log.history.at(-1) : undefined;
   const result = row && outcome(task, row.answer!);
   const selected = task.options.find(option => option.id === row?.answer);
@@ -41,13 +44,15 @@ export function Lesson({log, update, answer, stats}: {
       {translated && <p>{task.ru}</p>}
       <div className="choices decision-choices">
         {task.options.map((o,i)=>{
-          const cost=-(outcome(task,o.id).effects?.savings??0);
-          return <button key={o.id} disabled={cost>stats.savings} onClick={()=>{
+          const consequence=o.id==="accept"?action:undefined;
+          const cost=consequence?.cost ?? -(outcome(task,o.id).effects?.savings??0);
+          return <button key={o.id} disabled={consequence?.available===false || cost>stats.savings} onClick={()=>{
             playReply(task.kind==="practice"?task.correct===o.id:undefined);answer(o.id)
           }}>
             <span>{i+1}</span><span className="choice-body">
               <span className="choice-label" lang="en">{o.en}</span>
               {translated && <small>{o.ru}</small>}
+              {consequence && <small>{consequence.label}</small>}
               {cost>0 && <small>−{money(cost)}{cost>stats.savings?" · Недостаточно накоплений":""}</small>}
             </span>
           </button>
@@ -61,7 +66,7 @@ export function LessonSummary({log}: {log: LearningLog}) {
   const checked = log.history.filter(r=>r.correct!==undefined);
   return <section className="panel">
     <h3>Мой английский</h3>
-    <p>Решений в пакете · {log.history.filter(r=>r.answer).length}</p>
+    <p>Решений в наборе · {log.history.filter(r=>r.answer).length}</p>
     <p>Верных ответов · {checked.filter(r=>r.correct).length} из {checked.length}</p>
     <p>Переводов · {log.translations.length + log.history.filter(r=>r.translated).length}</p>
     <p>Подсказок · {log.history.filter(r=>r.hinted).length}</p>
@@ -74,5 +79,20 @@ export function LessonSummary({log}: {log: LearningLog}) {
         <p>{task.explanation}</p>
       </details>;
     })}
+  </section>;
+}
+
+export function StoryTags({log}: {log: LearningLog}) {
+  const tags = log.history.flatMap(({id, answer}) => {
+    if (!answer || !log.pack.events.some(e => e.after?.id === id && e.after.answer === answer)) return [];
+    const scene = log.pack.events.find(e => e.id === id);
+    if (scene?.kind !== "meaning_choice") return [];
+    const result = outcome(scene, answer);
+    return [result.title ?? scene.title ?? result.ru];
+  });
+  return <section className="panel story-tags">
+    <h3>Теги истории</h3>
+    {tags.length ? <ul>{[...new Set(tags)].map(tag => <li key={tag}>{tag}</li>)}</ul>
+      : <small>Здесь появятся решения, которые влияют на продолжение истории.</small>}
   </section>;
 }

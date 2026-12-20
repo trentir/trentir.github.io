@@ -1,14 +1,15 @@
+import {lifeDialogue} from "../game/life-dialogues";
 import {JobOffers,scenesFor} from "./JobOffers";
 import {SceneIntro,ReplySounds} from "./LearningFeedback";
 import { PackMenu, usePackSelection } from "./PackMenu";
 import { PackPreview } from "./PackPreview";
 import { decisionStory,storyResult } from "../game/decision-story";
 import { DecisionReply } from "./DecisionReply";
-import { Lesson, LessonSummary } from "./Lesson";
+import { Lesson, LessonSummary, StoryTags } from "./Lesson";
 import { attachPack, lessonText, packTitle } from "../game/lesson-pack";
 import { answerLesson } from "../game/engine";
 import { ReadingLine } from "./ReadingPractice";
-import {SiteHeader} from './SiteHeader';
+
 import { Sprout, UserRound, UsersRound } from "lucide-react";
 import { phoneTabsCopy, type PhoneTab } from "../lib/phone-tabs-copy";
 import {hobbyDisplayKey} from '../game/physical-hobbies';
@@ -51,6 +52,7 @@ import { translator, type Locale } from "../lib/i18n";
 import { Portrait, Scene } from "./Visuals";
 import {
   getCountryById,
+  isRussianRegion,
   countryName,
 } from "../game/countries";
 import {
@@ -161,12 +163,31 @@ function Segments<TValue extends string | number>({
     </fieldset>
   );
 }
+const russianGeographyCopy = new Map([
+  ["activity.migration", "Подумать о переезде в другой регион"],
+  ["decision.migration", "Появилась возможность переехать в другой регион. Поедешь с семьёй, самостоятельно или останешься?"],
+  ["event.migration", "Ты переезжаешь в другой регион. Теперь нужно найти работу и устроиться на новом месте."],
+  ["decision.descendantMigration", "{name} хочет переехать с семьёй. Регион: {country}. Поможешь?"],
+  ["event.descendantMigration", "{name} переезжает с семьёй. Регион: {country}. Твоя помощь: {amount}."],
+  ["family.migrated", "Переезд в другой регион в {year} году"],
+  ["country", "Регион"],
+  ["bornIn", "Регион рождения: {country}"],
+  ["sceneHome", "Дом. Регион: {country}"],
+]);
+
 export function GameApp({ locale }: { locale: Locale }) {
-  const moneyRegion = defaultMoneyRegion(locale);
-  const t = useMemo(() => translator(locale, moneyRegion), [locale, moneyRegion]),
-    [life, setLife] = useState<Life | null>(null),
-    [past, setPast] = useState<Life[]>([]),
-    [view, setView] = useState<"home" | "draw" | "birth" | "game" | "ending">("home");
+  const [life, setLife] = useState<Life | null>(null);
+  const [past, setPast] = useState<Life[]>([]);
+  const [view, setView] = useState<"home" | "draw" | "birth" | "game" | "ending">("home");
+  const russianLife = !!life && isRussianRegion(life.country.id);
+  const moneyRegion = russianLife ? "RUB" : defaultMoneyRegion(locale);
+  const geographyCopy = russianLife && locale === "ru" ? russianGeographyCopy : undefined;
+  const t = useMemo(() => translator(locale, moneyRegion, geographyCopy), [locale, moneyRegion, geographyCopy]);
+  useEffect(() => {
+    if (view !== "birth") return;
+    const timer = window.setTimeout(() => setView("game"), 4000);
+    return () => window.clearTimeout(timer);
+  }, [view]);
   const birthAttempt = useRef<{ticket:ReturnType<typeof createBirthTicket<Life>>;settings:Settings;previous:Life|null;selected:boolean}|null>(null);
   const [birthRun,setBirthRun]=useState(0);
   const packs = usePackSelection();
@@ -181,10 +202,18 @@ export function GameApp({ locale }: { locale: Locale }) {
     return {...current, lessons:{...log, translations:[...log.translations,id].slice(-1500)}};
   });
   const [translatedDecision, setTranslatedDecision] = useState<Life["pendingDecision"]>(null);
-  const showTranslation = !!translatedDecision && translatedDecision === life?.pendingDecision;
+  const healthDecision = life?.pendingDecision?.key.startsWith("decision.health");
+  const neonatalDecision = life?.pendingDecision?.key === "decision.healthNeonatal";
+  const healthPatient = life && healthDecision ? life.healthcare.episodes.find(
+    episode => episode.id === life.healthcare.activeEpisodeId
+  ) : undefined;
+  const healthRussian = locale === "ru" && healthDecision;
+  const languageSwitched = !!translatedDecision && translatedDecision === life?.pendingDecision;
+  const showTranslation = healthRussian ? !languageSwitched : languageSwitched;
   const decisionText = showTranslation ? t : reading;
-  const story = packs.selection.stories && life && locale==="ru" ? decisionStory(life,reading,t) : undefined;
-  const jobs = story?.kind==="job" && life ? scenesFor(life) : undefined;
+  const dialogue = life?.lessons?.pack.id==="exemplars" && locale==="ru" ? lifeDialogue(life,reading,t) : undefined;
+  const story = dialogue ?? (packs.selection.stories && life && locale==="ru" ? decisionStory(life,reading,t) : undefined);
+  const jobs = !dialogue && story?.kind==="job" && life ? scenesFor(life) : undefined;
   const [preview,setPreview] = useState<{decision:Life["pendingDecision"]; choice:Choice}>();
   const proposed = story && preview && preview.decision===life?.pendingDecision ? preview.choice : undefined;
   const proposedOffer = proposed && life?.jobOffers.find(item=>item.id===proposed.id);
@@ -207,7 +236,7 @@ export function GameApp({ locale }: { locale: Locale }) {
     [fastForward, setFastForward] = useState(false),
     [modal, setModal] = useState(""),
     [aside, setAside] = useState(false),
-    [theme, setTheme] = useState("light"),
+    [theme, setTheme] = useState("dark"),
     [toast, setToast] = useState(""),
     [music, setMusic] = useState(() => calmMusic.isPlaying()),
     [toolsOpen, setToolsOpen] = useState(false),
@@ -314,7 +343,7 @@ export function GameApp({ locale }: { locale: Locale }) {
         }
         // Optional preferences must not disable a successfully restored game save.
         try {
-          setTheme(localStorage.getItem("1in8bn-theme") || "light");
+          setTheme(localStorage.getItem("1in8bn-theme") || "dark");
         } catch { /* Keep default preferences when storage is denied or malformed. */ }
         setSaveEnabled(true);
         setRecovery(null);
@@ -422,7 +451,7 @@ export function GameApp({ locale }: { locale: Locale }) {
   const begin = () => {
     if(birthAttempt.current)return;
 
-    const snapshot: Settings = { ...DEFAULT_SETTINGS, era: "today", duration: SOLO_DURATION };
+    const snapshot: Settings = { ...DEFAULT_SETTINGS, era: "today", duration: SOLO_DURATION, geography: "russia" };
     birthAttempt.current={ticket:createBirthTicket(()=>createNewGame(snapshot)),settings:snapshot,previous:life,selected:false};
     setBirthRun(run=>run+1);
     setView("draw");
@@ -523,7 +552,7 @@ export function GameApp({ locale }: { locale: Locale }) {
         return;
       }
       if (modal || view === "draw") return;
-      if (view === "game" && life?.pendingDecision && !aside) {
+      if (view === "game" && life?.pendingDecision && !lessonOpen && !aside) {
         if(jobs)return;
         const n = Number(e.key);
         const choice = life.pendingDecision.choices[n - 1];
@@ -584,12 +613,11 @@ export function GameApp({ locale }: { locale: Locale }) {
       />
       {view === "home" ? (
         <>
-          <SiteHeader onHome={()=>{setView("home");window.scrollTo(0,0);}}/>
           <main className="wrap home">
             <section className="hero solo-hero">
               <div>
                 <h1>Languagochi</h1>
-                <p className="intro">Проживи жизнь на английском. Открывай перевод, когда он нужен.</p>
+                <p className="intro">Учи английский, пока твой герой строит свою жизнь.</p>
                 <div className="home-mode-actions">
                   {life?.alive && <button className="hero-resume-btn" onClick={resume}>
                     <span className="hero-resume-text">
@@ -602,8 +630,7 @@ export function GameApp({ locale }: { locale: Locale }) {
                     Начать новую жизнь <ChevronRight size={16} aria-hidden="true" />
                   </button>
                 </div>
-                <PackMenu state={packs} preview={mode=>setModal("preview-"+mode)} active={life?.alive && activePack?packTitle(activePack):undefined}/>
-                <p className="muted">{t("ui.rateNoteAge")}</p>
+                <PackMenu state={packs} preview={mode=>setModal("preview-"+mode)}/>
               </div>
             </section>
             {past.length > 0 && <section className="past-section">
@@ -623,7 +650,7 @@ export function GameApp({ locale }: { locale: Locale }) {
                         setModal("lifeRecord");
                       }}
                     >
-                      <Portrait seed={l.seed} age={l.age} sex={l.sex} />
+                      <Portrait regional={l.settings.geography==="russia"} seed={l.seed} age={l.age} sex={l.sex} />
                       <strong>{l.name}</strong>
                       <span>
                         {l.birthYear} — {l.year}
@@ -642,18 +669,12 @@ export function GameApp({ locale }: { locale: Locale }) {
           {foot}
         </>
       ) : null}
-      {view === "draw" && birthAttempt.current && <BirthDraw key={birthRun} locale={locale} weight={birthAttempt.current.settings.weightMode} onSelect={selectBirth} onDone={enterBirth}/>}
+      {view === "draw" && birthAttempt.current && <BirthDraw key={birthRun} locale={locale} weight={birthAttempt.current.settings.weightMode} geography={birthAttempt.current.settings.geography} onSelect={selectBirth} onDone={enterBirth}/>}
       {view === "birth" && life && (
-        <>
-          <SiteHeader onHome={()=>{setView("home");window.scrollTo(0,0);}}/>
-          <main className="birth-page wrap">
-            <section className="birth-paper birth-paper--reveal" key={life.id}>
-              <div className="certificate-top">
-                <span>{t("birthRegistration")} <b className="certificate-domain">1in8bn.com</b></span>
-                <span>{t("feature.certificateNumber",{n:life.certificate})}</span>
-              </div>
+        <main className="birth-page wrap birth-intro">
+          <section className="birth-paper birth-paper--reveal" key={life.id}>
               <div className="certificate-heading">
-                <Portrait seed={life.seed} age={0} sex={life.sex} />
+                <Portrait regional={life.settings.geography==="russia"} seed={life.seed} age={0} sex={life.sex} />
                 <p className="eyebrow">
                   {t("bornIn", {
                     country: countryName(
@@ -668,39 +689,8 @@ export function GameApp({ locale }: { locale: Locale }) {
                   {(life.migration?.birthCountry ?? life.country).flag}
                 </p>
               </div>
-              <div className="actions birth-actions">
-                <button
-                  className="primary large"
-                  onClick={() => setView("game")}
-                >
-                  {t("begin")}
-                  <ChevronRight size={20} />
-                </button>
-              </div>
-              <div className="birth-details">
-                {[
-                  ["sex", t(life.sex === "M" ? "male" : "female")],
-                  [
-                    "country",
-                    countryName(
-                      life.migration?.birthCountry ?? life.country,
-                      locale,
-                    ),
-                  ],
-                  ["place", t(life.stats.birthPlaceType)],
-                  ["familyBackground", `${life.stats.incomeQuintile} / 5`],
-                  ["siblings", life.family.siblings.length],
-                ].map(([k, v]) => (
-                  <div key={k}>
-                    <small>{t(String(k))}</small>
-                    <strong>{v}</strong>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </main>
-          {foot}
-        </>
+          </section>
+        </main>
       )}
       {(view === "game" || view === "ending") && life && (
         <>
@@ -802,7 +792,7 @@ export function GameApp({ locale }: { locale: Locale }) {
               <ChoiceJournal entries={journal} t={t} />
               <ul className="story-preview">
                 {life.events.filter(event => event.kind === "milestone").slice(-8).map(event =>
-                  <li key={event.id}><ReadingLine text={reading(event.key, event.params)} translation={t(event.key, event.params)} /></li>
+                  <li key={event.id}><ReadingLine kind={event.kind} text={reading(event.key, event.params)} translation={t(event.key, event.params)} /></li>
                 )}
               </ul>
               <div className="actions ending-actions">
@@ -817,11 +807,11 @@ export function GameApp({ locale }: { locale: Locale }) {
             <aside className="side-me">
               <section className="passport panel">
                 <div className="passport-band">
-                  {t("identity")} · {life.country.id}
+                  {t("identity")}{!russianLife && ` · ${life.country.id}`}
                   <span>{life.birthYear}</span>
                 </div>
                 <div className="passport-content">
-                  <Portrait seed={life.seed} age={life.age} sex={life.sex} />
+                  <Portrait regional={life.settings.geography==="russia"} seed={life.seed} age={life.age} sex={life.sex} />
                   <h2>{life.name}</h2>
                   <dl>
                     {[
@@ -895,7 +885,7 @@ export function GameApp({ locale }: { locale: Locale }) {
               </section>
             </aside>
             <section className="main-life">
-              <Healthcare life={life} t={t} locale={locale} />
+              <Healthcare life={life} t={t} />
               <div className="minibar" id="miniBar" role="group" aria-label={t("status")}>
                 <div className="mb-st">
                   <span className="mb-i" title={`${t("health")} ${Math.round(life.stats.health)}`}>
@@ -995,7 +985,6 @@ export function GameApp({ locale }: { locale: Locale }) {
                   )}
                 </section>
               )}
-              {life.lessons && <LessonSummary log={life.lessons} />}
               <section className="panel record" ref={recordRef}>
 
                 <h3>
@@ -1017,7 +1006,17 @@ export function GameApp({ locale }: { locale: Locale }) {
                       if (kDiff !== 0) fxParts.push(`${t("knowledge")} ${kDiff > 0 ? `+${kDiff}` : kDiff}`);
                       if (sDiff !== 0) fxParts.push(`${t("social")} ${sDiff > 0 ? `+${sDiff}` : sDiff}`);
                     }
+                    const impacts = e.kind === "everyday" ? (["happiness","health","knowledge","social","bond"] as const).flatMap(key => {
+                      const delta = e.params["delta_" + key];
+                      if (typeof delta !== "number" || !delta) return [];
+                      const label = key === "bond" ? (locale === "ru" ? "Близость с партнёром" : "Partner bond") : t(key);
+                      const amount = Math.abs(delta).toLocaleString(locale, {maximumFractionDigits: 2});
+                      return <span key={key} className={delta > 0 ? "gain" : "loss"}>
+                        {label} {delta > 0 ? "+" : "−"}{amount}
+                      </span>;
+                    }) : [];
                     const hasFx = fxParts.length > 0;
+                    const yearLabel = locale === "ru" ? "За год" : t("ui.statEffects");
                     const isFxOpen = fxExpanded.includes(e.id);
                     return (
                       <li
@@ -1026,6 +1025,17 @@ export function GameApp({ locale }: { locale: Locale }) {
                       >
                         <span className="event-age">
                           {t("age")} {e.age}
+                          {hasFx && (
+                            <button
+                              type="button"
+                              className="fxk"
+                              aria-expanded={isFxOpen}
+                              onClick={() => setFxExpanded(ids => ids.includes(e.id)
+                                ? ids.filter(id => id !== e.id) : [...ids, e.id])}
+                            >
+                              {yearLabel} {isFxOpen ? "▴" : "▾"}
+                            </button>
+                          )}
                         </span>
                         <div>
                           <span className="event-icon">{e.icon}</span>
@@ -1034,26 +1044,14 @@ export function GameApp({ locale }: { locale: Locale }) {
                               {t("feel.youChose")}: <b>{choiceLabel(journalByEvent.get(e.id)!, t)}</b>
                             </span>
                           ) : (
-                            <ReadingLine text={lessonText(life,e)?.en ?? reading(e.key, e.params)} translation={lessonText(life,e)?.ru ?? t(e.key, e.params)} />
+                            <ReadingLine kind={e.kind} text={lessonText(life,e)?.en ?? reading(e.key, e.params)} translation={lessonText(life,e)?.ru ?? t(e.key, e.params)} />
                           )}
-                          {hasFx && (
-                            <span className="fx-wrap">
-                              <button
-                                type="button"
-                                className="fxk"
-                                aria-label={t("ui.statEffects")}
-                                title={t("ui.statEffects")}
-                                onClick={(ev) => {
-                                  ev.stopPropagation();
-                                  setFxExpanded((p) => p.includes(e.id) ? p.filter((x) => x !== e.id) : [...p, e.id]);
-                                }}
-                              >
-                                ±
-                              </button>
-                              {isFxOpen && <span className="fx">{fxParts.join(" · ")}</span>}
-                            </span>
+                          {impacts.length > 0 && <span className="record-impact">{impacts}</span>}
+                          {e.kind === "everyday" && e.params.noStatChange === 1 && (
+                            <span className="record-impact">{locale === "ru" ? "Показатели без изменений" : "No stat change"}</span>
                           )}
                         </div>
+                        {hasFx && isFxOpen && <span className="fx">{yearLabel} · {fxParts.join(" · ")}</span>}
                       </li>
                     );
                   })}
@@ -1061,6 +1059,10 @@ export function GameApp({ locale }: { locale: Locale }) {
               </section>
             </section>
             <aside className="side-world">
+              {life.lessons && <>
+                <LessonSummary log={life.lessons} />
+                <StoryTags log={life.lessons} />
+              </>}
               <section className="panel family">
                 <h3>{t("family")}</h3>
                 <dl>
@@ -1147,17 +1149,17 @@ export function GameApp({ locale }: { locale: Locale }) {
       {view === "game" && life?.lessons?.pending && (
         <Modal title={packTitle(life.lessons.pack)} closeLabel="Продолжить задание" canClose={false}
           backdropCloses={false} onClose={()=>{}}>
-          <Lesson stats={life.stats} log={life.lessons} answer={id=>change(current=>answerLesson(current,id))}
+          <Lesson life={life} stats={life.stats} log={life.lessons} answer={id=>change(current=>answerLesson(current,id))}
             update={patch=>change(current=>({...current,lessons:{...current.lessons!,...patch}}))} />
         </Modal>
       )}
-      {life?.pendingDecision &&
+      {life?.pendingDecision && !lessonOpen &&
         view === "game" &&
         !aside &&
         !modal &&
         life.pendingDecision.type === "choice" && (
           <Modal closeLabel={t("close")} backdropCloses={false}
-            title={`${t("decision")} · ${t("age")} ${life.age}`}
+            title={healthPatient ? t(`health.level.${healthPatient.level}`) : `${t("decision")} · ${t("age")} ${life.age}`}
             headerActions={<button type="button" className="decmin" onClick={() => setAside(true)}>{t("setAside")} ▾</button>}
             onClose={() => setAside(true)}
           >
@@ -1170,20 +1172,23 @@ export function GameApp({ locale }: { locale: Locale }) {
               format={amount=>t.money(amount)} commit={choose} shortcuts
               translate={id=>trackTranslation(life.pendingDecision!.id+"-"+id)}/> : <>
             {story ? <SceneIntro key={life.pendingDecision.id} help={story.help} dialogue={story.scene[storyLang]}/> :
-              <h2 lang={showTranslation ? locale : "en"}>{decisionText(life.pendingDecision.key, life.pendingDecision.params)}</h2>}
+              <h2 lang={showTranslation ? locale : "en"}>{decisionText(
+                neonatalDecision && healthPatient && healthPatient.patientId !== "self" ? "decision.healthNeonatalChild" : life.pendingDecision.key,
+                life.pendingDecision.params
+              )}</h2>}
             {story && proposed ? <DecisionReply key={proposed.id} action={proposed.id}
               reply={story.options.get(proposed.id)!}
-              details={proposedOffer ? [t("job."+proposedOffer.job), t.money(proposedOffer.income),
+              details={proposed.id==="academicGraduateAbroad" && typeof proposed.params.amount==="number" ? "Расходы · "+t.money(proposed.params.amount) : proposedOffer ? [t("job."+proposedOffer.job), t.money(proposedOffer.income),
                 proposedOffer.terms && t(proposedOffer.terms.formal ? "ui.formalJobOffer" : "ui.informalJobOffer")].filter(Boolean).join(" · ") : undefined}
               cancel={()=>setPreview(undefined)} confirm={()=>choose(proposed)} /> : <>
             {locale === "ru" && (
               <button type="button" className="reading-toggle" aria-pressed={showTranslation}
-                onClick={() => { setTranslatedDecision(showTranslation ? null : life.pendingDecision); if (!showTranslation) trackTranslation("decision-"+life.pendingDecision!.id); }}>
-                {showTranslation ? "Вернуть английский" : "Перевести вопрос и ответы"}
+                onClick={() => { setTranslatedDecision(languageSwitched ? null : life.pendingDecision); if (!showTranslation) trackTranslation("decision-"+life.pendingDecision!.id); }}>
+                {healthRussian ? (showTranslation ? "На английском" : "На русском") : (showTranslation ? "Вернуть английский" : "Перевести вопрос и ответы")}
               </button>
             )}
             {life.hobbyState?.offer?.age===life.age && /^hobby(?:-\d+)?$/.test(life.pendingDecision.id) && typeof life.pendingDecision.params.replace==='string' && life.pendingDecision.params.replace && <p>{t("hobby.replace",{hobby:t(hobbyDisplayKey(life,life.pendingDecision.params.replace))})}</p>}
-            {life.pendingDecision.key.startsWith("decision.health") && <Healthcare life={life} t={t} locale={locale} decision />}
+            {life.pendingDecision.key.startsWith("decision.health") && <Healthcare life={life} t={t} decision />}
             {life.pendingDecision.id.includes("migration") &&
               life.migration.offerCountry && (
                 <p>{countryName(life.migration.offerCountry, locale)}</p>
@@ -1200,7 +1205,7 @@ export function GameApp({ locale }: { locale: Locale }) {
               {physicalAccess(physicalEnvironment(life))<.2&&<p>{t('physical.equipmentLimited')}</p>}
               {!life.pendingDecision.choices.some(c=>c.id==='physicalAidGet')&&<p>{t('physical.equipmentDebitUnavailable')}</p>}
             </>}
-              <div className="choices decision-choices">
+              <div className={healthDecision ? "choices decision-choices medical-choices" : "choices decision-choices"}>
                 {life.pendingDecision.choices.map((c, i) => (
                   <button
                     key={c.id}
@@ -1209,6 +1214,7 @@ export function GameApp({ locale }: { locale: Locale }) {
                     <span>{i + 1}</span>
                     <span className="choice-body">
                       <span className="choice-label" lang={showTranslation ? locale : "en"}>{story?.options.get(c.id)?.[storyLang] ?? decisionText(c.key, (life.pendingDecision?.id.startsWith("job-") || life.pendingDecision?.key.startsWith("decision.health") || life.pendingDecision?.id.startsWith("descendant-") || life.pendingDecision?.id.startsWith("studyDestination-") || c.id === "academicGraduateAbroad") && typeof c.params.amount === "number" ? { ...c.params, amount: t.money(c.params.amount) } : c.params)}</span>
+                      {dialogue && c.id==="academicGraduateAbroad" && typeof c.params.amount==="number" && <small>{t.money(c.params.amount)}</small>}
                       {c.id.startsWith("major_") && <MajorChoiceDetails life={life} choice={c.id} t={t} />}
                       {c.id.startsWith("offer") &&
                         life.jobOffers?.[Number(c.id.slice(5))] && (
@@ -1244,13 +1250,13 @@ export function GameApp({ locale }: { locale: Locale }) {
       {modal && (
         <Modal closeLabel={t("close")}
           canClose={!archiveDeleting}
-          title={modal.startsWith("preview-") ? "Попробовать пакет" : modal === "settings" ? "Настройки" : modal === "archive" ? archiveCopy[locale].title : t(modal === "shortcuts" ? "ui.shortcuts" : modal === "lifeRecord" ? "pastLives" : modal)}
+          title={modal.startsWith("preview-") ? "Попробовать тематический набор" : modal === "settings" ? "Настройки" : modal === "archive" ? archiveCopy[locale].title : t(modal === "shortcuts" ? "ui.shortcuts" : modal === "lifeRecord" ? "pastLives" : modal)}
           onClose={() => {
             setModal("");
             setSelected(null);
           }}
         >
-          {modal.startsWith("preview-") ? <PackPreview stories={modal==="preview-stories"}/> : modal === "archive" ? <ArchiveManager past={past} active={!!life?.alive} locale={locale} t={t} onRemove={removeArchive} onBackup={() => {
+          {modal.startsWith("preview-") ? <PackPreview stories={modal==="preview-stories"} examplePack={modal==="preview-exemplars"}/> : modal === "archive" ? <ArchiveManager past={past} active={!!life?.alive} locale={locale} t={t} onRemove={removeArchive} onBackup={() => {
             try { downloadFile("languagochi-lives.json", exportBackup(life, past), "application/json"); }
             catch { setToast(t("storageError")); }
           }} /> : modal === "lifeRecord" && selected ? (
@@ -1273,7 +1279,7 @@ export function GameApp({ locale }: { locale: Locale }) {
               {selected.events.length > 0 && <section className="story-preview">
                 {selected.events.map(event => <article key={event.id}>
                   <small>{t("age")} {event.age}</small>
-                  <p><ReadingLine text={lessonText(selected,event)?.en ?? reading(event.key, event.params)} translation={lessonText(selected,event)?.ru ?? t(event.key, event.params)} /></p>
+                  <p><ReadingLine kind={event.kind} text={lessonText(selected,event)?.en ?? reading(event.key, event.params)} translation={lessonText(selected,event)?.ru ?? t(event.key, event.params)} /></p>
                 </article>)}
               </section>}
             </>

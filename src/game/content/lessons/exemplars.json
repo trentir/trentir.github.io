@@ -1,0 +1,1015 @@
+{
+  "version": 2,
+  "id": "exemplars",
+  "title": "Английский в жизни",
+  "level": "b1_b2",
+  "events": [
+    {
+      "id": "kitten",
+      "topic": "kitten",
+      "age": [
+        7,
+        12
+      ],
+      "weight": 1,
+      "title": "Котёнок у двери",
+      "context": "Котёнок идёт за тобой до подъезда. У двери вас встречает мама.",
+      "speaker": "Мама",
+      "en": "What should we do with him?",
+      "ru": "Что нам с ним делать?",
+      "target": "owner",
+      "vocabulary": [
+        {
+          "en": "owner",
+          "ru": "хозяин"
+        }
+      ],
+      "hint": "Подумай, какую помощь предлагает каждая реплика.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "owner",
+          "en": "Let’s find his owner.",
+          "ru": "Давай найдём хозяина.",
+          "result": {
+            "title": "Котёнок у двери",
+            "ru": "Ты рисуешь объявление. Соседка помогает развесить копии во дворе.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "feed",
+          "en": "Can we give him some food?",
+          "ru": "Можно дать ему еды?",
+          "result": {
+            "title": "Котёнок у двери",
+            "ru": "Котёнок ест из блюдца и впервые подходит к тебе сам.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
+        {
+          "id": "vet",
+          "en": "Let’s take him to the vet.",
+          "ru": "Давай отнесём его к ветеринару.",
+          "result": {
+            "title": "Котёнок у двери",
+            "ru": "Врач показывает, как осмотреть больную лапу.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "concert",
+      "topic": "concert",
+      "age": [
+        12,
+        17
+      ],
+      "weight": 1,
+      "title": "Первый концерт",
+      "context": "Знакомый гитарист впервые выступает завтра. Вечером он пишет тебе.",
+      "speaker": "Гитарист",
+      "en": "I’m nervous about tomorrow. Will you be there?",
+      "ru": "Я волнуюсь из-за завтрашнего концерта. Ты придёшь?",
+      "target": "might",
+      "vocabulary": [
+        {
+          "en": "might",
+          "ru": "возможно"
+        }
+      ],
+      "hint": "Заметь, какую уверенность выражает каждый ответ.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "promise",
+          "en": "I’ll be there.",
+          "ru": "Я приду.",
+          "result": {
+            "title": "Первый концерт",
+            "ru": "Он оставляет тебе место в первом ряду.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "maybe",
+          "en": "I might be there.",
+          "ru": "Возможно, я приду.",
+          "result": {
+            "title": "Первый концерт",
+            "ru": "Он просит написать, когда будешь знать точно.",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "video",
+          "en": "I won’t be there. Can you send me a video?",
+          "ru": "Я не приду. Пришлёшь видео?",
+          "result": {
+            "title": "Первый концерт",
+            "ru": "После выступления он присылает запись любимой песни.",
+            "effects": {
+              "happiness": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "concert_memory",
+      "topic": "concert_memory",
+      "age": [
+        13,
+        25
+      ],
+      "weight": 1,
+      "title": "Первый ряд",
+      "context": "Ты обещал прийти на первый концерт. Теперь гитарист вспоминает отведённое тебе место.",
+      "speaker": "Гитарист",
+      "en": "Remember the seat I saved for you? I’m playing again next month.",
+      "ru": "Помнишь место, которое я тебе оставил? В следующем месяце я снова выступаю.",
+      "target": "saved",
+      "vocabulary": [
+        {
+          "en": "saved",
+          "ru": "оставил, придержал"
+        }
+      ],
+      "hint": "Вспомни, что человек уже знает о твоих планах.",
+      "after": {
+        "id": "concert",
+        "answer": "promise"
+      },
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "book",
+          "en": "Save me a seat again.",
+          "ru": "Оставь мне место ещё раз.",
+          "result": {
+            "title": "Первый ряд",
+            "ru": "Он вписывает твоё имя в список гостей.",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "date",
+          "en": "Tell me the date first.",
+          "ru": "Сначала скажи дату.",
+          "result": {
+            "title": "Первый ряд",
+            "ru": "Он присылает афишу, и ты сверяешься с календарём.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "topic": "train",
+      "age": [
+        14,
+        38
+      ],
+      "weight": 1,
+      "title": "Объявление на вокзале",
+      "context": "Ты ждёшь поезд. На экране появляется обновление.",
+      "speaker": "Табло",
+      "en": "The 10:30 train will leave at 11:15 from platform 6 instead of platform 3.",
+      "ru": "Поезд на 10:30 отправится в 11:15 с платформы 6 вместо платформы 3.",
+      "target": "instead of",
+      "vocabulary": [
+        {
+          "en": "instead of",
+          "ru": "вместо"
+        }
+      ],
+      "hint": "После instead of указана прежняя платформа. Ищи новое время перед from.",
+      "kind": "practice",
+      "mode": "ready_replies",
+      "correct": "new",
+      "explanation": "После instead of указана прежняя платформа. Ищи новое время перед from.",
+      "result": {
+        "title": "Объявление на вокзале",
+        "ru": "Ты уточняешь формулировку и продолжаешь разговор.",
+        "effects": {
+          "knowledge": 1
+        }
+      },
+      "options": [
+        {
+          "id": "old",
+          "en": "Go to platform 3 at 10:30.",
+          "ru": "Идти на платформу 3 к 10:30."
+        },
+        {
+          "id": "new",
+          "en": "Go to platform 6 before 11:15.",
+          "ru": "Идти на платформу 6 до 11:15."
+        },
+        {
+          "id": "late",
+          "en": "Go to platform 6 after 11:15.",
+          "ru": "Идти на платформу 6 после 11:15."
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "topic": "window",
+      "age": [
+        8,
+        15
+      ],
+      "weight": 1,
+      "title": "Разбитое окно",
+      "context": "После уроков твой мяч разбил окно библиотеки. Учитель спрашивает, что случилось.",
+      "speaker": "Учитель",
+      "en": "I kicked the ball and ___ the window.",
+      "ru": "Я ударил по мячу и разбил окно.",
+      "target": "broke",
+      "vocabulary": [
+        {
+          "en": "broke",
+          "ru": "разбил"
+        }
+      ],
+      "hint": "В прошедшем времени break превращается в broke.",
+      "requires": [
+        "school"
+      ],
+      "kind": "practice",
+      "mode": "gap_fill",
+      "correct": "broke",
+      "explanation": "В прошедшем времени break превращается в broke.",
+      "result": {
+        "title": "Разбитое окно",
+        "ru": "Ты уточняешь формулировку и продолжаешь разговор.",
+        "effects": {
+          "knowledge": 1
+        }
+      },
+      "options": [
+        {
+          "id": "break",
+          "en": "break",
+          "ru": "разбивать"
+        },
+        {
+          "id": "broke",
+          "en": "broke",
+          "ru": "разбил"
+        },
+        {
+          "id": "breaked",
+          "en": "breaked",
+          "ru": "ошибочная форма"
+        }
+      ]
+    },
+    {
+      "id": "manager",
+      "topic": "manager",
+      "age": [
+        18,
+        60
+      ],
+      "weight": 1,
+      "title": "Первый заказ",
+      "context": "Коллега показывает, как оформить заказ. Ты успеваешь записать, куда вводить данные клиента. Когда снова смотришь на экран, заказ уже отправлен. Какую кнопку нажал коллега?",
+      "speaker": "Коллега",
+      "en": "Enter the customer’s details here. Then click this button. Got it?",
+      "ru": "Введи данные клиента сюда. Затем нажми эту кнопку. Понятно?",
+      "target": "show me",
+      "vocabulary": [
+        {
+          "en": "show me",
+          "ru": "покажи мне"
+        }
+      ],
+      "hint": "Форма просьбы влияет на то, как она звучит.",
+      "requires": [
+        "job"
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "show",
+          "en": "Could you show me which button sends the order?",
+          "ru": "Можешь показать, какая кнопка отправляет заказ?",
+          "result": {
+            "title": "Первый заказ",
+            "ru": "Коллега открывает учебный заказ и показывает кнопку «Отправить» внизу справа. Теперь ты сам отправляешь пробный заказ.",
+            "effects": {
+              "knowledge": 2
+            }
+          }
+        },
+        {
+          "id": "direct",
+          "en": "Show me that again.",
+          "ru": "Покажи ещё раз.",
+          "result": {
+            "title": "Первый заказ",
+            "ru": "Коллега снова заполняет форму. На этот раз ты замечаешь, как он нажимает «Отправить» внизу справа.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        },
+        {
+          "id": "alone",
+          "en": "I think I can figure it out.",
+          "ru": "Думаю, я разберусь.",
+          "result": {
+            "title": "Первый заказ",
+            "ru": "Ты находишь руководство и отмечаешь нужную страницу.",
+            "effects": {
+              "happiness": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "offers",
+      "topic": "offers",
+      "age": [
+        18,
+        60
+      ],
+      "weight": 1,
+      "title": "Два предложения",
+      "context": "Знакомая выбирает между двумя вакансиями. Ей важно не работать по субботам. Она просит тебя прочитать условия.",
+      "speaker": "Работодатели",
+      "en": "A pays more but includes Saturdays. B pays less, and you’ll have weekends off.",
+      "ru": "Вариант А оплачивается выше, но включает субботы. В варианте Б платят меньше, зато выходные свободны.",
+      "target": "weekends off",
+      "vocabulary": [
+        {
+          "en": "weekends off",
+          "ru": "свободные выходные"
+        }
+      ],
+      "hint": "Выбери условие, которое соответствует её планам.",
+      "kind": "practice",
+      "mode": "ready_replies",
+      "correct": "b",
+      "explanation": "Выбери условие, которое соответствует её планам.",
+      "result": {
+        "title": "Два предложения",
+        "ru": "Ты уточняешь формулировку и продолжаешь разговор.",
+        "effects": {
+          "knowledge": 1
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "en": "Choose A. It pays more.",
+          "ru": "Выбирай А. Там выше оплата."
+        },
+        {
+          "id": "b",
+          "en": "Choose B. You won’t work on Saturdays.",
+          "ru": "Выбирай Б. Ты не будешь работать по субботам."
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "topic": "box",
+      "age": [
+        14,
+        55
+      ],
+      "weight": 1,
+      "title": "Какая коробка?",
+      "context": "Ты помогаешь при переезде. У двери стоят светлая коробка с книгами и маленькая коричневая.",
+      "speaker": "Приятель",
+      "en": "Could you take the light one upstairs?",
+      "ru": "Можешь отнести лёгкую коробку наверх?",
+      "target": "light",
+      "vocabulary": [
+        {
+          "en": "light",
+          "ru": "лёгкий или светлый"
+        }
+      ],
+      "hint": "Слово light может описывать вес или цвет. Можно переспросить.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "weight",
+          "en": "Do you mean the one that isn’t heavy?",
+          "ru": "Ты про ту, которая мало весит?",
+          "result": {
+            "title": "Какая коробка?",
+            "ru": "Приятель кивает и показывает на маленькую коричневую коробку.",
+            "effects": {
+              "knowledge": 2
+            }
+          }
+        },
+        {
+          "id": "color",
+          "en": "Do you mean the white one?",
+          "ru": "Ты про белую?",
+          "result": {
+            "title": "Какая коробка?",
+            "ru": "Приятель отвечает: «No, the brown one. The white one is full of books».",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        },
+        {
+          "id": "point",
+          "en": "Which one do you mean?",
+          "ru": "Ты про какую?",
+          "result": {
+            "title": "Какая коробка?",
+            "ru": "Приятель показывает на нужную коробку. Вы относите её наверх вместе.",
+            "effects": {
+              "social": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "topic": "camera",
+      "age": [
+        8,
+        14
+      ],
+      "weight": 1,
+      "title": "Старая камера",
+      "context": "На семейной встрече дедушка достаёт из шкафа плёночную камеру.",
+      "speaker": "Дедушка",
+      "en": "I don’t use this camera anymore. Would you like it?",
+      "ru": "Я больше не пользуюсь этой камерой. Хочешь её взять?",
+      "target": "anymore",
+      "vocabulary": [
+        {
+          "en": "anymore",
+          "ru": "больше, теперь уже не"
+        }
+      ],
+      "hint": "Выбери, что ты хочешь сделать с камерой.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "photo",
+          "en": "Can I take a picture of you?",
+          "ru": "Можно я тебя сфотографирую?",
+          "result": {
+            "title": "Старая камера",
+            "ru": "Дедушка садится у окна. Ты сохраняешь снимок.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        },
+        {
+          "id": "teach",
+          "en": "Can you teach me how to use it?",
+          "ru": "Научишь меня ею пользоваться?",
+          "result": {
+            "title": "Старая камера",
+            "ru": "Вы идёте во двор. Дедушка показывает, как выбрать свет.",
+            "effects": {
+              "knowledge": 2
+            }
+          }
+        },
+        {
+          "id": "story",
+          "en": "Where did you get it?",
+          "ru": "Откуда она у тебя?",
+          "result": {
+            "title": "Старая камера",
+            "ru": "Дедушка достаёт конверт со старыми снимками и рассказывает о них.",
+            "effects": {
+              "social": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "album",
+      "topic": "album",
+      "age": [
+        25,
+        65
+      ],
+      "weight": 1,
+      "title": "Снимок у окна",
+      "context": "Твой ребёнок находит плёночный снимок, который ты сделал в детстве.",
+      "speaker": "Ребёнок",
+      "en": "Who’s that man by the window?",
+      "ru": "Кто этот человек у окна?",
+      "target": "by the window",
+      "vocabulary": [
+        {
+          "en": "by the window",
+          "ru": "у окна"
+        }
+      ],
+      "hint": "Ребёнок спрашивает о человеке на фотографии.",
+      "requires": [
+        "child"
+      ],
+      "after": {
+        "id": "camera",
+        "answer": "photo"
+      },
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "story",
+          "en": "That’s my grandfather. I took this picture as a child.",
+          "ru": "Это мой дедушка. Я сделал этот снимок в детстве.",
+          "result": {
+            "title": "Снимок у окна",
+            "ru": "Ребёнок подписывает снимок и кладёт его в семейный альбом.",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "room",
+          "en": "That’s my grandfather. This was his favourite chair.",
+          "ru": "Это мой дедушка. Это было его любимое кресло.",
+          "result": {
+            "title": "Снимок у окна",
+            "ru": "Вы разглядываете детали комнаты. Ты вспоминаешь свет из окна.",
+            "effects": {
+              "happiness": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "topic": "move",
+      "age": [
+        25,
+        55
+      ],
+      "weight": 1,
+      "title": "Работа в другом городе",
+      "context": "На работе обсуждают перевод в другой город. Дома вы с партнёром впервые взвешиваете эту возможность.",
+      "speaker": "Партнёр",
+      "en": "If my job is here, how will we manage if you move?",
+      "ru": "Если моя работа здесь, как мы справимся, если ты переедешь?",
+      "target": "manage",
+      "vocabulary": [
+        {
+          "en": "manage",
+          "ru": "справляться"
+        }
+      ],
+      "hint": "Заметь, какие условия меняются в каждом предложении.",
+      "requires": [
+        "job",
+        "partner"
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "wait",
+          "en": "We could wait until we both find work there.",
+          "ru": "Мы можем подождать, пока оба найдём там работу.",
+          "result": {
+            "title": "Работа в другом городе",
+            "ru": "Вы договариваетесь сначала узнать о вакансиях для двоих.",
+            "effects": {
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "visit",
+          "en": "What if I visit first and ask about the job?",
+          "ru": "А если я сначала съезжу и разузнаю о работе?",
+          "result": {
+            "title": "Работа в другом городе",
+            "ru": "Ты записываешь вопросы, которые хочешь задать на месте.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        },
+        {
+          "id": "stay",
+          "en": "I’d rather stay here this year.",
+          "ru": "Я предпочёл бы в этом году остаться здесь.",
+          "result": {
+            "title": "Работа в другом городе",
+            "ru": "Вы закрываете список квартир и спокойно ужинаете.",
+            "effects": {
+              "happiness": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "borrow",
+      "topic": "borrow",
+      "age": [
+        10,
+        17
+      ],
+      "weight": 1,
+      "title": "Калькулятор",
+      "context": "Перед уроком одноклассник ищет калькулятор. У тебя есть запасной.",
+      "speaker": "Одноклассник",
+      "en": "Can I borrow your calculator until lunch?",
+      "ru": "Можно взять твой калькулятор до обеда?",
+      "target": "borrow",
+      "vocabulary": [
+        {
+          "en": "borrow",
+          "ru": "взять взаймы"
+        }
+      ],
+      "hint": "Обрати внимание, кто просит вещь и кто её даёт.",
+      "requires": [
+        "school"
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "share",
+          "en": "Sure, bring it back at lunch.",
+          "ru": "Конечно, верни к обеду.",
+          "result": {
+            "title": "Калькулятор",
+            "ru": "В обед одноклассник возвращает калькулятор.",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "pair",
+          "en": "Let’s use it together.",
+          "ru": "Давай воспользуемся им вместе.",
+          "result": {
+            "title": "Калькулятор",
+            "ru": "Вы вдвоём проверяете расчёты перед уроком.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lend",
+      "topic": "lend",
+      "age": [
+        13,
+        26
+      ],
+      "weight": 1,
+      "title": "Наушники",
+      "context": "Ты забыл наушники. У знакомой с собой запасные. Сформулируй просьбу.",
+      "speaker": "Знакомая",
+      "en": "Could you ___ me your headphones?",
+      "ru": "Можешь одолжить мне свои наушники?",
+      "target": "lend",
+      "vocabulary": [
+        {
+          "en": "lend",
+          "ru": "дать взаймы"
+        }
+      ],
+      "hint": "Lend — дать на время, borrow — взять на время. Кто даёт наушники?",
+      "after": {
+        "id": "borrow",
+        "answer": "share"
+      },
+      "kind": "practice",
+      "mode": "gap_fill",
+      "correct": "lend",
+      "explanation": "Lend — дать на время, borrow — взять на время. Кто даёт наушники?",
+      "result": {
+        "title": "Наушники",
+        "ru": "Ты уточняешь формулировку и продолжаешь разговор.",
+        "effects": {
+          "knowledge": 1
+        }
+      },
+      "options": [
+        {
+          "id": "borrow",
+          "en": "borrow",
+          "ru": "взять взаймы"
+        },
+        {
+          "id": "lend",
+          "en": "lend",
+          "ru": "дать взаймы"
+        },
+        {
+          "id": "bring",
+          "en": "bring",
+          "ru": "принести"
+        }
+      ]
+    },
+    {
+      "id": "city_room",
+      "topic": "city_room",
+      "age": [
+        18,
+        30
+      ],
+      "weight": 1,
+      "title": "Комната в городе",
+      "context": "Друг присылает фото комнаты с окном во двор. До центра города десять минут пешком.",
+      "speaker": "Друг",
+      "en": "My roommate is moving out. Want to move in and split the rent?",
+      "ru": "Мой сосед съезжает. Хочешь въехать и делить аренду пополам?",
+      "target": "move in",
+      "vocabulary": [
+        {
+          "en": "move in",
+          "ru": "въехать"
+        }
+      ],
+      "hint": "Обрати внимание на выражение move in — въехать.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "decline",
+          "en": "I’d rather stay here for now.",
+          "ru": "Пока я лучше останусь здесь.",
+          "result": {
+            "title": "Комната в городе",
+            "ru": "Друг рассказывает, во сколько ему обходится жизнь в городе.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        },
+        {
+          "id": "accept",
+          "en": "I’ll take the room.",
+          "ru": "Я сниму комнату.",
+          "result": {
+            "title": "Комната в городе",
+            "ru": "Ты переезжаешь в город. Друг помогает занести вещи. Пора искать работу.",
+            "effects": {
+              "social": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "snowy",
+      "topic": "snowy",
+      "age": [
+        8,
+        19
+      ],
+      "weight": 1,
+      "title": "Белое ухо",
+      "context": "После твоего объявления хозяин так и не нашёлся. Котёнок с белым ухом каждый вечер приходит к двери. На кухне появилась вторая миска.",
+      "speaker": "Мама",
+      "en": "I think he lives here now. Shall we keep him?",
+      "ru": "Кажется, теперь он здесь живёт. Оставим его?",
+      "target": "keep him",
+      "vocabulary": [
+        {
+          "en": "keep him",
+          "ru": "оставить его у себя"
+        }
+      ],
+      "hint": "Обрати внимание на выражение keep him — оставить его у себя.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "after": {
+        "id": "kitten",
+        "answer": "owner"
+      },
+      "options": [
+        {
+          "id": "accept",
+          "en": "Let’s keep him and call him Snowy.",
+          "ru": "Оставим его и назовём Снежком.",
+          "result": {
+            "title": "Белое ухо",
+            "ru": "Теперь у тебя живёт кот Снежок. Он сразу облюбовал подоконник.",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "en": "Let’s find him another home.",
+          "ru": "Давай найдём ему другой дом.",
+          "result": {
+            "title": "Белое ухо",
+            "ru": "Ты узнаёшь, как проверить будущих хозяев. Котёнка забирает знакомая семья.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "photo_club",
+      "topic": "photo_club",
+      "age": [
+        12,
+        24
+      ],
+      "weight": 1,
+      "title": "Последний кадр",
+      "context": "Ты показываешь снимки с дедушкиной камеры. На последнем кадре в луже отражается весь город.",
+      "speaker": "Фотограф",
+      "en": "Did you take this yourself? Our photography club meets on Saturdays.",
+      "ru": "Ты сам это снял? Наш фотоклуб собирается по субботам.",
+      "target": "photography club",
+      "vocabulary": [
+        {
+          "en": "photography club",
+          "ru": "фотоклуб"
+        }
+      ],
+      "hint": "Обрати внимание на выражение photography club — фотоклуб.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "after": {
+        "id": "camera",
+        "answer": "teach"
+      },
+      "options": [
+        {
+          "id": "decline",
+          "en": "Could you explain why the other photos are so dark?",
+          "ru": "Почему остальные фотографии такие тёмные?",
+          "result": {
+            "title": "Последний кадр",
+            "ru": "Фотограф показывает, как снимать при слабом свете.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        },
+        {
+          "id": "accept",
+          "en": "I’d like to join the club.",
+          "ru": "Я хочу вступить в клуб.",
+          "result": {
+            "title": "Последний кадр",
+            "ru": "Фотография становится твоим увлечением. На первой прогулке вы снимаете отражения.",
+            "effects": {
+              "social": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "second_guitar",
+      "topic": "second_guitar",
+      "age": [
+        13,
+        27
+      ],
+      "weight": 1,
+      "title": "Вторая гитара",
+      "context": "После выступления знакомого гитариста ты помогаешь убрать аппаратуру. В углу стоит гитара в потёртом чехле.",
+      "speaker": "Гитарист",
+      "en": "You can borrow my old guitar if you want to learn.",
+      "ru": "Можешь взять мою старую гитару на время, если хочешь научиться играть.",
+      "target": "borrow",
+      "vocabulary": [
+        {
+          "en": "borrow",
+          "ru": "взять на время"
+        }
+      ],
+      "hint": "Обрати внимание на выражение borrow — взять на время.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "after": {
+        "id": "concert",
+        "answer": "promise"
+      },
+      "options": [
+        {
+          "id": "accept",
+          "en": "Teach me a few chords. I’ll practise at home.",
+          "ru": "Научи меня паре аккордов. Я буду заниматься дома.",
+          "result": {
+            "title": "Вторая гитара",
+            "ru": "Ты начинаешь заниматься музыкой. Друг записывает для тебя первые аккорды.",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "en": "I’d rather listen. How do you tune it?",
+          "ru": "Я лучше послушаю. Как ты её настраиваешь?",
+          "result": {
+            "title": "Вторая гитара",
+            "ru": "Друг показывает, как настроить гитару на слух.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uncle_car",
+      "topic": "uncle_car",
+      "age": [
+        18,
+        50
+      ],
+      "weight": 1,
+      "title": "Машина дяди",
+      "context": "Дядя покупает новую машину. Старую он уже вымыл и выставил у ворот.",
+      "speaker": "Дядя",
+      "en": "The engine is fine. You can have it for half the usual price.",
+      "ru": "Двигатель в порядке. Можешь купить её за половину обычной цены.",
+      "target": "half",
+      "vocabulary": [
+        {
+          "en": "half",
+          "ru": "половина"
+        }
+      ],
+      "hint": "Обрати внимание на выражение half — половина.",
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "accept",
+          "en": "I’ll buy it. I’ve been saving for a car.",
+          "ru": "Покупаю. Я давно коплю на машину.",
+          "result": {
+            "title": "Машина дяди",
+            "ru": "Ты покупаешь машину за полцены. Дядя отдаёт ключи и показывает, где запаска.",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "en": "I’d rather keep my savings.",
+          "ru": "Я предпочитаю сохранить накопления.",
+          "result": {
+            "title": "Машина дяди",
+            "ru": "Вы вместе подсчитываете, сколько стоит содержание машины.",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

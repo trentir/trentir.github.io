@@ -1,3 +1,4 @@
+import { EVENT_KINDS } from "./types";
 import {validateLessons} from "./lesson-pack";
 import {hobbyPracticeBlocked} from './named-sports';
 import {physicalSportPool} from './physical-activity';
@@ -43,14 +44,14 @@ import { MAX_GREAT_GRANDCHILDREN, MAX_GREAT_GREAT_GRANDCHILDREN } from "./later-
 import { childcareChoices, localPartnerPresent } from './childcare';
 import { canResolveDescendantChoice, addChildProgress, descendantSubject, descendantChoiceCost, descendantDecision, descendantChoiceIds, emptyDescendants, FAMILY_LIMITS, MAX_RELATIVES, MAX_GRANDCHILDREN, MAX_CHILD_GRANDCHILDREN, parseDescendantDecision } from './descendants';
 import { emptyHealthcare, FOLLOWUP_TREATMENTS, HEALTH_TREATMENTS, healthDecisionKey, treatmentCost } from './health';
-import { getCountries } from './countries';
+import { getPlaces } from './countries';
 import { ALLOCATIONS, FOCUSES, HOBBIES, PET_KINDS, REFLECTION_AGES, SPENDING_CATEGORIES, TEMPERAMENTS, emptyBudget, getDailyTheme } from './engine';
 import { ENGINE_MESSAGES } from './messages';
 import type { Country, Life } from './types';
 
 export const MAX_SAVE_BYTES = 10_000_000;
 export const MAX_PAST_LIVES = 100;
-const catalog = new Map(getCountries().map(country => [country.id, country]));
+const catalog = new Map(getPlaces().map(country => [country.id, country]));
 const jobs = JOB_IDS;
 const causes = new Set(Object.keys(ENGINE_MESSAGES).filter(key => key.startsWith('cause.')));
 const events = new Set(Object.keys(ENGINE_MESSAGES).filter(key => key.startsWith('event.')));
@@ -715,7 +716,7 @@ function validateDecision(value: Record<string, any>, decision: any) {
       } else if (descendant) {
         const subject=descendantSubject(value as Life,descendant.childId),child=subject?.person,state=subject?.state;
         if(!child?.alive||!state||value.decisions.includes(decision.id))fail();
-        if(!canResolveDescendantChoice(child,state,descendant.kind,value.year))fail();
+        if(!canResolveDescendantChoice(child,state,descendant.kind,value.year,true))fail();
         const expected=descendantDecision(value as Life,child,descendant.kind);
         if(decision.key!==expected.key||Object.keys(decision.params).length!==Object.keys(expected.params).length||Object.entries(expected.params).some(([key,value])=>decision.params[key]!==value))fail();
         ids=[...descendantChoiceIds(state,descendant.kind)];
@@ -739,6 +740,10 @@ function validateDecision(value: Record<string, any>, decision: any) {
       }
     }
     // Accept the exact historical list before normalizing; arbitrary additions still fail.
+    if (recurring(decision.id)?.kind === 'marriage' && value.family.partner?.sex === value.sex &&
+        Array.isArray(decision.choices) && decision.choices.length === recurringChoices.marriage.length - 1) {
+      ids = recurringChoices.marriage.filter(id => id !== 'marry');
+    }
     const careDecision=recurring(decision.id);
     if(careDecision?.kind==='care'){
       const legacy=recurringChoices.care.filter(id=>id!=='grandparents'||value.family.parents.some((parent:any)=>parent.alive));
@@ -1179,6 +1184,7 @@ function validateLife(value: unknown): Life {
     oneOf(value.playback.speed, [1, 2, 4, 8, 12, 16]);
   }
   object(value.settings);
+  if (value.settings.geography !== undefined) oneOf(value.settings.geography, ['russia']);
   oneOf(value.settings.weightMode, ['births', 'population', 'equal']);
   oneOf(value.settings.era, ['past', 'today', 'future', 'random']);
   oneOf(value.settings.duration, [30, 60, 90]);
@@ -1242,7 +1248,7 @@ function validateLife(value: unknown): Life {
     object(entry); string(entry.id); string(entry.icon, 12);
     integer(entry.age, previousAge, value.age); integer(entry.year, value.birthYear, value.year);
     if (entry.year !== value.birthYear + entry.age || !events.has(entry.key)) fail();
-    oneOf(entry.kind, ['birth', 'milestone', 'everyday', 'career', 'family', 'health', 'finance', 'decision', 'death', 'reflection']);
+    oneOf(entry.kind, EVENT_KINDS);
     params(entry.params); previousAge = entry.age;
   }
   if(value.occupationExperience!==undefined&&!validOccupationExperience(value.occupationExperience,value.birthYear,value.year))fail();
@@ -1433,6 +1439,21 @@ function validateLife(value: unknown): Life {
   for(let i=1;i<helpAges.length;i++)if(helpAges[i]-helpAges[i-1]<3)fail();
   validateTimeline(value);
   if (value.pendingDecision !== null) validateDecision(value, value.pendingDecision);
+  const pending = value.pendingDecision;
+  if (pending && recurring(pending.id)?.kind === 'marriage' && value.family.partner?.sex === value.sex) {
+    pending.choices = pending.choices.filter((choice: any) => choice.id !== 'marry');
+  }
+  const blockedWedding = (id: string | undefined) => {
+    const wedding = parseDescendantDecision(id);
+    return wedding?.kind === 'wedding' &&
+      descendantSubject(value as Life, wedding.childId)?.state.unionPlan?.sameSexPartner === true;
+  };
+  if (blockedWedding(pending?.id)) value.pendingDecision = null;
+  const timeline = (value as Life).timeline;
+  if (timeline?.scheduledDecisions) {
+    timeline.scheduledDecisions = timeline.scheduledDecisions.filter(decision => !blockedWedding(decision.id));
+    timeline.queue = timeline.queue.filter(slot => slot.kind !== 'decision' || !blockedWedding(slot.id));
+  }
   const careDecision=value.pendingDecision&&recurring(value.pendingDecision.id);
   if(careDecision?.kind==='care'){
     if(value.family.children[careDecision.index!].country!==physicalCountry(value as Life))value.pendingDecision=null;

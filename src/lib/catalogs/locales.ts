@@ -10,7 +10,7 @@ import th from './th';
 import es from './es';
 import de from './de';
 import tr from './tr.json';
-import ru from './ru.json';
+import ru from './ru';
 import pt from './pt.json';
 import id from './id.json';
 

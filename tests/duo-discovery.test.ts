@@ -23,8 +23,10 @@ const { GameApp, server } = loaded.exports;
 test('solo home offers practice without language, sharing or multiplayer controls', () => {
   const html = renderToStaticMarkup(createElement(GameApp, { locale: 'ru' }));
   assert.match(html, /Languagochi/);
-  assert.match(html, /Проживи жизнь на английском/);
+  assert.match(html, /Учи английский, пока твой герой строит свою жизнь/);
   assert.match(html, /Начать новую жизнь/);
+  assert.match(html, /Тематические наборы/);
+  assert.doesNotMatch(html, /Для лиц старше 15 лет|Решения меняются сразу|Сейчас в игре/);
   assert.doesNotMatch(html, /duo-entry|footer-languages|world-explore|weightMode|ShareDestinations/);
 });
 

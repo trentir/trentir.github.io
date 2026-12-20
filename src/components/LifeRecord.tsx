@@ -223,7 +223,7 @@ export function LifeRecord({
 
         <div className="death-record-content">
           <div>
-            <div className="death-record-portrait"><Portrait seed={life.seed} age={life.age} sex={life.sex} /></div>
+            <div className="death-record-portrait"><Portrait regional={life.settings.geography==="russia"} seed={life.seed} age={life.age} sex={life.sex} /></div>
             <p className="eyebrow">
               {countryName(life.country, locale)} · {t(life.sex === "M" ? "male" : "female")}
             </p>

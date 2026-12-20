@@ -1,7 +1,7 @@
 import {useState,useEffect} from "react";
 import type {Life,Choice} from "../game/types";
 import {validateJobs,jobScenes,type JobScene} from "../game/job-scenes";
-import data from "../game/job-scenes.json";
+import data from "../game/content/dialogues/job-scenes.json";
 import {SceneIntro} from "./LearningFeedback";
 import {DecisionReply} from "./DecisionReply";
 

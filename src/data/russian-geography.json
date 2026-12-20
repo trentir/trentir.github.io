@@ -1,0 +1,259 @@
+{
+  "sources": {
+    "demographics": {
+      "year": 2023,
+      "populationAsOf": "2024-01-01",
+      "url": "https://rosstat.gov.ru/storage/mediabank/Ejegodnik_2025.pdf#page=85",
+      "table": "4.2"
+    },
+    "wages": {
+      "year": 2023,
+      "url": "https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2024.pdf#page=205",
+      "table": "4.6",
+      "unit": "nominal gross RUB per month"
+    },
+    "births": {
+      "year": 2023,
+      "url": "https://rosstat.gov.ru/compendium/document/13269",
+      "table": "2. Родившиеся, умершие и естественный прирост населения",
+      "mirror": "https://roschart.ru/dataset/edn-2023-2-rodivshiesya-umershie-i-estestvennyy-prirost-nase"
+    },
+    "urbanization": {
+      "asOf": "2024-01-01",
+      "url": "https://rosstat.gov.ru/storage/mediabank/Region_Pokaz_2024.pdf#page=50",
+      "table": "2.3",
+      "unit": "percent of population"
+    }
+  },
+  "districts": {
+    "central": {
+      "name": "Центральный",
+      "population": 40198700,
+      "lifeExpectancy": 74.79,
+      "maleLifeExpectancy": 69.87,
+      "femaleLifeExpectancy": 79.63,
+      "fertility": 1.314,
+      "infantMortality": 3.9,
+      "monthlyWage": 94239,
+      "births": 320604,
+      "urbanPercent": 82.2
+    },
+    "northwest": {
+      "name": "Северо-Западный",
+      "population": 13840400,
+      "lifeExpectancy": 73.83,
+      "maleLifeExpectancy": 68.56,
+      "femaleLifeExpectancy": 78.8,
+      "fertility": 1.242,
+      "infantMortality": 4.1,
+      "monthlyWage": 81424,
+      "births": 108189,
+      "urbanPercent": 85.1
+    },
+    "south": {
+      "name": "Южный",
+      "population": 16624100,
+      "lifeExpectancy": 73.6,
+      "maleLifeExpectancy": 68.59,
+      "femaleLifeExpectancy": 78.69,
+      "fertility": 1.369,
+      "infantMortality": 4.1,
+      "monthlyWage": 53432,
+      "births": 137588,
+      "urbanPercent": 63.3
+    },
+    "north-caucasus": {
+      "name": "Северо-Кавказский",
+      "population": 10251100,
+      "lifeExpectancy": 77,
+      "maleLifeExpectancy": 73.29,
+      "femaleLifeExpectancy": 80.69,
+      "fertility": 1.723,
+      "infantMortality": 4.9,
+      "monthlyWage": 42091,
+      "births": 127031,
+      "urbanPercent": 50.9
+    },
+    "volga": {
+      "name": "Приволжский",
+      "population": 28540800,
+      "lifeExpectancy": 72.75,
+      "maleLifeExpectancy": 66.92,
+      "femaleLifeExpectancy": 78.57,
+      "fertility": 1.366,
+      "infantMortality": 3.9,
+      "monthlyWage": 55724,
+      "births": 230403,
+      "urbanPercent": 72.4
+    },
+    "urals": {
+      "name": "Уральский",
+      "population": 12262300,
+      "lifeExpectancy": 72.88,
+      "maleLifeExpectancy": 67.15,
+      "femaleLifeExpectancy": 78.48,
+      "fertility": 1.59,
+      "infantMortality": 4.0,
+      "monthlyWage": 77889,
+      "births": 117263,
+      "urbanPercent": 82.1
+    },
+    "siberia": {
+      "name": "Сибирский",
+      "population": 16567100,
+      "lifeExpectancy": 71.05,
+      "maleLifeExpectancy": 64.93,
+      "femaleLifeExpectancy": 77.19,
+      "fertility": 1.447,
+      "infantMortality": 4.6,
+      "monthlyWage": 66423,
+      "births": 146686,
+      "urbanPercent": 75.1
+    },
+    "far-east": {
+      "name": "Дальневосточный",
+      "population": 7866300,
+      "lifeExpectancy": 69.81,
+      "maleLifeExpectancy": 63.8,
+      "femaleLifeExpectancy": 76.27,
+      "fertility": 1.53,
+      "infantMortality": 4.7,
+      "monthlyWage": 85449,
+      "births": 76590,
+      "urbanPercent": 73.8
+    }
+  },
+  "regions": [
+    {
+      "id": "R78",
+      "nameRu": "Санкт-Петербург",
+      "nameEn": "Saint Petersburg",
+      "district": "northwest",
+      "population": 5597800,
+      "births": 48016,
+      "urbanPercent": 100
+    },
+    {
+      "id": "R10",
+      "nameRu": "Республика Карелия",
+      "nameEn": "Republic of Karelia",
+      "district": "northwest",
+      "population": 523900,
+      "births": 4243
+    },
+    {
+      "id": "R23",
+      "nameRu": "Краснодарский край",
+      "nameEn": "Krasnodar Krai",
+      "district": "south",
+      "population": 5833000,
+      "births": 53026
+    },
+    {
+      "id": "R61",
+      "nameRu": "Ростовская область",
+      "nameEn": "Rostov Oblast",
+      "district": "south",
+      "population": 4152500,
+      "births": 32171
+    },
+    {
+      "id": "R26",
+      "nameRu": "Ставропольский край",
+      "nameEn": "Stavropol Krai",
+      "district": "north-caucasus",
+      "population": 2886100,
+      "births": 24601
+    },
+    {
+      "id": "R02",
+      "nameRu": "Республика Башкортостан",
+      "nameEn": "Republic of Bashkortostan",
+      "district": "volga",
+      "population": 4064300,
+      "births": 35388
+    },
+    {
+      "id": "R16",
+      "nameRu": "Республика Татарстан",
+      "nameEn": "Republic of Tatarstan",
+      "district": "volga",
+      "population": 4003000,
+      "births": 36398
+    },
+    {
+      "id": "R66",
+      "nameRu": "Свердловская область",
+      "nameEn": "Sverdlovsk Oblast",
+      "district": "urals",
+      "population": 4222700,
+      "births": 38497
+    },
+    {
+      "id": "R24",
+      "nameRu": "Красноярский край",
+      "nameEn": "Krasnoyarsk Krai",
+      "district": "siberia",
+      "population": 2846100,
+      "births": 25792
+    },
+    {
+      "id": "R38",
+      "nameRu": "Иркутская область",
+      "nameEn": "Irkutsk Oblast",
+      "district": "siberia",
+      "population": 2330500,
+      "births": 23273
+    },
+    {
+      "id": "R77",
+      "nameRu": "Москва",
+      "nameEn": "Moscow",
+      "district": "central",
+      "population": 13149800,
+      "births": 120620,
+      "urbanPercent": 100
+    },
+    {
+      "id": "R36",
+      "nameRu": "Воронежская область",
+      "nameEn": "Voronezh Oblast",
+      "district": "central",
+      "population": 2273400,
+      "births": 16403
+    },
+    {
+      "id": "R05",
+      "nameRu": "Республика Дагестан",
+      "nameEn": "Republic of Dagestan",
+      "district": "north-caucasus",
+      "population": 3232200,
+      "births": 42320
+    },
+    {
+      "id": "R74",
+      "nameRu": "Челябинская область",
+      "nameEn": "Chelyabinsk Oblast",
+      "district": "urals",
+      "population": 3395800,
+      "births": 30183
+    },
+    {
+      "id": "R14",
+      "nameRu": "Республика Саха (Якутия)",
+      "nameEn": "Sakha Republic (Yakutia)",
+      "district": "far-east",
+      "population": 1001700,
+      "births": 11156
+    },
+    {
+      "id": "R25",
+      "nameRu": "Приморский край",
+      "nameEn": "Primorsky Krai",
+      "district": "far-east",
+      "population": 1806400,
+      "births": 15767
+    }
+  ],
+  "nationalMonthlyWage": 74854
+}

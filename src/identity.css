@@ -268,3 +268,10 @@ footer {margin-top:50px;border-top:2px solid var(--ink);}
   color: inherit;
   padding-inline: 0;
 }
+
+.birth-page.birth-intro { min-height: 100svh; display: grid; align-items: center; }
+.birth-intro .birth-paper { width: min(100%, 560px); padding: clamp(20px, 4vw, 36px); }
+.birth-intro .certificate-heading { padding: 0; }
+.story-tags ul { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.story-tags li { border: 1px solid var(--line); border-radius: 14px; padding: 4px 10px; font-size: 13px; overflow-wrap: anywhere; }
+.story-tags small { color: var(--muted); }
