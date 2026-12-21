@@ -6509,3 +6509,28 @@ button.reading-toggle {
 .medical-choices .choice-label {
   overflow-wrap: anywhere;
 }
+
+.pack-modes,.pack-creator>div {display:flex;gap:8px}
+.pack-modes {background:var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.pack-menu .pack-modes button,.pack-menu .pack-creator button {
+  flex:auto;padding:10px 8px;font:inherit;font-weight:600;font-size:14px;
+  color:var(--ink);border:0;border-radius:11px;background:transparent;box-shadow:none;
+}
+.pack-menu .pack-modes button[aria-pressed=true],.pack-menu .pack-creator button {background:var(--teal);color:white}
+.pack-creator,.pack-creator label {display:grid;min-width:0;gap:6px}
+.pack-creator {gap:12px;overflow-wrap:anywhere}
+.pack-creator label {flex:1;font-size:14px;font-weight:600}
+.pack-creator :is(input,textarea,select) {
+  box-sizing:border-box;width:100%;min-width:0;
+  font-family:inherit;font-weight:400;font-size:16px;line-height:1.4;
+  padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)
+}
+.pack-creator textarea {resize:vertical}
+.pack-creator>div {flex-wrap:wrap}
+.pack-creator fieldset {flex:1;min-width:145px;margin:0;padding:0;border:0}
+.pack-creator legend {padding:0 0 6px;font-size:14px;font-weight:600}
+.pack-stepper {display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px}
+.pack-menu .pack-stepper button {background:transparent;color:var(--ink)}
+.pack-menu .pack-stepper button[aria-pressed=true] {background:var(--teal);color:white}
+.pack-menu .pack-stepper button:disabled {opacity:.4}
+.pack-stepper output {min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}

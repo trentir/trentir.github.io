@@ -37,10 +37,10 @@ export function BirthDraw({locale,weight,geography,onSelect,onDone}:{locale:Loca
  const name=countryName(country,locale),odds=new Intl.NumberFormat(locale==='zh'?'zh-Hant':locale,{style:'percent',maximumFractionDigits:2}).format(countryProbability(country,weight));
  return <main ref={region} tabIndex={-1} className={`birth-draw ${settled?'birth-draw--settled':''}`} aria-label={copy.choosing} onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();choose(true);}}}>
    <p className="birth-draw-brand">{domestic ? 'Languagochi' : <>1 <span>in 8 Billion</span></>}</p>
-   <div className="birth-draw-map" aria-hidden="true"><WorldMap players={[{country:nationalCountryId(country.id),count:1}]}/></div>
+   {!domestic && <div className="birth-draw-map" aria-hidden="true"><WorldMap players={[{country:nationalCountryId(country.id),count:1}]}/></div>}
    <div className="birth-draw-copy">
      <p className="eyebrow" role="status">{settled?copy.selected:copy.choosing}</p>
-     <div className="birth-draw-country" aria-hidden="true"><span className="birth-draw-flag">{country.flag}</span><h1 key={country.id}>{name}</h1></div>
+     <div className="birth-draw-country" aria-hidden="true">{!domestic && <span className="birth-draw-flag">{country.flag}</span>}<h1 key={country.id}>{name}</h1></div>
      <p className="birth-draw-odds" aria-hidden="true">{regionalOdds} <strong>{odds}</strong></p>
      <span className="sr-only" aria-live="polite">{settled?`${name}. ${regionalOdds}: ${odds}`:''}</span>
      <div className="birth-draw-progress" aria-hidden="true"><i/></div>

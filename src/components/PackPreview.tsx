@@ -13,7 +13,7 @@ import {advanceYear,addReflection,makeChoice,answerLesson,DEFAULT_SETTINGS} from
 import catalog from "../game/content/dialogues/decision-stories.json";
 import data from "../game/content/lessons/everyday.json";
 
-import {exemplars} from "./PackMenu";
+import {exemplars,moments,business} from "./PackMenu";
 
 const everyday=parsePack(data);
 const previewSettings: Settings = {...DEFAULT_SETTINGS, geography: "russia", dailyThemeDay: "2026-12-20"};
@@ -84,6 +84,7 @@ function EventSample({pack,index,next}:{pack:Pack;index:number;next:(index?:numb
   const [life,setLife]=useState(()=>{
     const sample=attachPack(createNewGame(previewSettings,1),pack);
     sample.stats.savings=100;
+    if(pack===moments || pack===business) sample.age=pack.events[index].age[0];
     if(pack===exemplars){
       sample.age=pack.events[index].age[0];
       sample.stats.savings=1000000;
@@ -106,9 +107,9 @@ function EventSample({pack,index,next}:{pack:Pack;index:number;next:(index?:numb
       else setLife(l=>({...l,lessons:{...l.lessons!,...patch}}));
     }}/>;
 }
-export function PackPreview({stories,examplePack=false}:{stories:boolean;examplePack?:boolean}){
+export function PackPreview({stories,examplePack=false,smallMoments=false,businessWork=false}:{stories:boolean;examplePack?:boolean;smallMoments?:boolean;businessWork?:boolean}){
   const [index,setIndex]=useState(0);
-  const pack=examplePack?exemplars:everyday;
+  const pack=businessWork?business:smallMoments?moments:examplePack?exemplars:everyday;
   const situations=pack.events.map(scene=>("title" in scene?scene.title:undefined) ?? scene.id);
   if(examplePack)situations.push(...dialogueKinds.map(kind=>lifeDialogues[kind].title));
   const names=stories?samples.map(s=>s.title):situations;

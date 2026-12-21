@@ -12,13 +12,14 @@ const variant = z.strictObject({...support,scene:pair, choices:z.record(z.string
 type Variant = z.infer<typeof variant>;
 
 export function validateStories(input: unknown) {
-  const data = z.record(z.string(),z.array(variant).length(2)).parse(input);
+  const data = z.record(z.string(),z.array(variant)).parse(input);
   const same = (a:string[], b:string[]) => a.slice().sort().join("|") === b.slice().sort().join("|");
   if (!same(Object.keys(actions),Object.keys(data))) throw Error("Incomplete story catalog");
   for (const [kind, rows] of Object.entries(data)) {
     const expected = actions[kind as Kind];
     const token = kind === "marriage" ? "{partner}" : kind === "relationship" ? "{name}" : "";
-    if (rows[0].scene.en === rows[1].scene.en) throw Error(kind);
+    if (rows.length !== (kind === "temperament" ? 3 : 2) ||
+        new Set(rows.map(row=>row.scene.en)).size !== rows.length) throw Error(kind);
     for (const row of rows) {
       checkLanguage(row,row.scene.en,Object.values(row.choices).map(o=>o.en));
       russian.parse(row.scene.ru);
@@ -50,7 +51,7 @@ export function decisionStory(life: Life, en:(key:string)=>string, ru:(key:strin
   if (kind==="relationship" && typeof d.params.name!=="string") return;
   const index = kind==="marriage" ? Number(life.relationship.status==="cohabiting") :
     kind==="children" ? Number(life.family.children.length>0) :
-    (life.seed + life.decisions.filter(id=>id.startsWith(kind+"-")).length) % 2;
+    (life.seed + life.decisions.filter(id=>id.startsWith(kind+"-")).length) % stories[kind].length;
   const row = stories[kind][previewVariant ?? index];
   const options = new Map<string,z.infer<typeof pair>>();
   const name = kind==="marriage" ? partner?.name : d.params.name;

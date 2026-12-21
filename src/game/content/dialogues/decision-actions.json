@@ -1,4 +1,5 @@
 {
+  "temperament": ["curious", "sociable", "careful", "energetic"],
   "relationship": ["partner","independent"],
   "marriage": ["marry","cohabit","keepDating","breakUp"],
   "job": ["offer","wait"],

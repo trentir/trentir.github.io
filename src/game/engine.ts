@@ -1750,7 +1750,7 @@ export function adoptPet(input:Life,kind:string,name=''):Life {
 const exampleScenes = contract.parse(exampleData).events;
 export function lessonAction(life:Life,id:string) {
   const pack=life.lessons?.pack;
-  if(pack?.id!=="exemplars")return;
+  if(pack?.id!=="exemplars" && pack?.id!=="exemplars_business")return;
   const scene=exampleScenes.find(e=>e.id===id);
   if(!scene || JSON.stringify(scene)!==JSON.stringify(pack.events.find(e=>e.id===id)))return;
   const free=life.alive && !life.pendingDecision && life.justice.prisonUntil===null;

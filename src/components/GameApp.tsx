@@ -207,11 +207,10 @@ export function GameApp({ locale }: { locale: Locale }) {
   const healthPatient = life && healthDecision ? life.healthcare.episodes.find(
     episode => episode.id === life.healthcare.activeEpisodeId
   ) : undefined;
-  const healthRussian = locale === "ru" && healthDecision;
   const languageSwitched = !!translatedDecision && translatedDecision === life?.pendingDecision;
-  const showTranslation = healthRussian ? !languageSwitched : languageSwitched;
+  const showTranslation = languageSwitched;
   const decisionText = showTranslation ? t : reading;
-  const dialogue = life?.lessons?.pack.id==="exemplars" && locale==="ru" ? lifeDialogue(life,reading,t) : undefined;
+  const dialogue = life && (activePack?.id==="exemplars" || activePack?.id==="exemplars_business") && locale==="ru" ? lifeDialogue(life,reading,t) : undefined;
   const story = dialogue ?? (packs.selection.stories && life && locale==="ru" ? decisionStory(life,reading,t) : undefined);
   const jobs = !dialogue && story?.kind==="job" && life ? scenesFor(life) : undefined;
   const [preview,setPreview] = useState<{decision:Life["pendingDecision"]; choice:Choice}>();
@@ -579,7 +578,7 @@ export function GameApp({ locale }: { locale: Locale }) {
   const foot = (
     <footer>
       <button onClick={() => setModal("settings")}>Настройки</button>
-      <a href="/THIRD_PARTY_NOTICES.txt">{t("feature.license")}</a>
+      <a href={`${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.txt`}>{t("feature.license")}</a>
     </footer>
   );
   return (
@@ -633,38 +632,6 @@ export function GameApp({ locale }: { locale: Locale }) {
                 <PackMenu state={packs} preview={mode=>setModal("preview-"+mode)}/>
               </div>
             </section>
-            {past.length > 0 && <section className="past-section">
-              <div className="section-heading">
-                <h2>{t("pastLives")}</h2>
-                <button disabled={!ready || !saveEnabled} onClick={() => setModal("archive")}>
-                  {archiveCopy[locale].title}
-                </button>
-              </div>
-                <div className="life-shelf">
-                  {past.map((l) => (
-                    <button
-                      className="life-book"
-                      key={l.id}
-                      onClick={() => {
-                        setSelected(l);
-                        setModal("lifeRecord");
-                      }}
-                    >
-                      <Portrait regional={l.settings.geography==="russia"} seed={l.seed} age={l.age} sex={l.sex} />
-                      <strong>{l.name}</strong>
-                      <span>
-                        {l.birthYear} — {l.year}
-                      </span>
-                      <small>
-                        {countryName(l.country, locale)}
-                        {!l.alive && ` · ${t("years", { n: l.age })}`}
-                      </small>
-                    </button>
-                  ))}
-                </div>
-            </section>}
-
-
           </main>
           {foot}
         </>
@@ -685,8 +652,8 @@ export function GameApp({ locale }: { locale: Locale }) {
                 </p>
                 <h1>{life.name}</h1>
                 <p>
-                  {t("bornOn", { year: life.birthYear })} ·{" "}
-                  {(life.migration?.birthCountry ?? life.country).flag}
+                  {t("bornOn", { year: life.birthYear })}
+                  {life.settings.geography!=="russia" && <> · {(life.migration?.birthCountry ?? life.country).flag}</>}
                 </p>
               </div>
           </section>
@@ -1159,7 +1126,7 @@ export function GameApp({ locale }: { locale: Locale }) {
         !modal &&
         life.pendingDecision.type === "choice" && (
           <Modal closeLabel={t("close")} backdropCloses={false}
-            title={healthPatient ? t(`health.level.${healthPatient.level}`) : `${t("decision")} · ${t("age")} ${life.age}`}
+            title={healthPatient ? decisionText(`health.level.${healthPatient.level}`) : `${t("decision")} · ${t("age")} ${life.age}`}
             headerActions={<button type="button" className="decmin" onClick={() => setAside(true)}>{t("setAside")} ▾</button>}
             onClose={() => setAside(true)}
           >
@@ -1184,11 +1151,11 @@ export function GameApp({ locale }: { locale: Locale }) {
             {locale === "ru" && (
               <button type="button" className="reading-toggle" aria-pressed={showTranslation}
                 onClick={() => { setTranslatedDecision(languageSwitched ? null : life.pendingDecision); if (!showTranslation) trackTranslation("decision-"+life.pendingDecision!.id); }}>
-                {healthRussian ? (showTranslation ? "На английском" : "На русском") : (showTranslation ? "Вернуть английский" : "Перевести вопрос и ответы")}
+                {showTranslation ? "Вернуть английский" : "Перевести вопрос и ответы"}
               </button>
             )}
             {life.hobbyState?.offer?.age===life.age && /^hobby(?:-\d+)?$/.test(life.pendingDecision.id) && typeof life.pendingDecision.params.replace==='string' && life.pendingDecision.params.replace && <p>{t("hobby.replace",{hobby:t(hobbyDisplayKey(life,life.pendingDecision.params.replace))})}</p>}
-            {life.pendingDecision.key.startsWith("decision.health") && <Healthcare life={life} t={t} decision />}
+            {life.pendingDecision.key.startsWith("decision.health") && <Healthcare life={life} t={decisionText} decision />}
             {life.pendingDecision.id.includes("migration") &&
               life.migration.offerCountry && (
                 <p>{countryName(life.migration.offerCountry, locale)}</p>
@@ -1256,7 +1223,7 @@ export function GameApp({ locale }: { locale: Locale }) {
             setSelected(null);
           }}
         >
-          {modal.startsWith("preview-") ? <PackPreview stories={modal==="preview-stories"} examplePack={modal==="preview-exemplars"}/> : modal === "archive" ? <ArchiveManager past={past} active={!!life?.alive} locale={locale} t={t} onRemove={removeArchive} onBackup={() => {
+          {modal.startsWith("preview-") ? <PackPreview stories={modal==="preview-stories"} examplePack={modal==="preview-exemplars"} smallMoments={modal==="preview-small_moments"} businessWork={modal==="preview-business_work"}/> : modal === "archive" ? <ArchiveManager past={past} active={!!life?.alive} locale={locale} t={t} onRemove={removeArchive} onBackup={() => {
             try { downloadFile("languagochi-lives.json", exportBackup(life, past), "application/json"); }
             catch { setToast(t("storageError")); }
           }} /> : modal === "lifeRecord" && selected ? (

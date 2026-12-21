@@ -1,5 +1,7 @@
 # 1in8b (1 in 8 Billion): Build a two-player life simulator with Agora WebRTC voice chat
 
+> Historical upstream recipe for the original 1in8b multiplayer implementation. Languagochi runs in solo mode. Its room routes and API return 404. See the [Languagochi README](README.md) for current launch and hosting instructions.
+
 How do you add voice chat to a multiplayer browser game without making audio responsible for game state? This guide follows the implementation in [1in8b](https://github.com/0xRe/1in8b), an open-source life simulator with solo and private two-player modes.
 
 Each player lives a different life. They make individual choices, respond to shared events, and can talk about what happens using Agora WebRTC voice chat. You can run the game locally, inspect the implementation, and deploy your own copy on Cloudflare Workers.

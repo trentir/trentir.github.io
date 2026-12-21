@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Two-player & solo browser life simulation with real-time Agora WebRTC voice, TanStack Start SSR, and Cloudflare Workers",
+  "description": "Languagochi: a solo browser life simulator with English learning scenes",
   "repository": {
     "type": "git",
     "url": "https://github.com/0xRe/1in8b.git"
@@ -16,6 +16,8 @@
   "scripts": {
     "dev": "SITE_ID=1in8bn vite --host 127.0.0.1 --port 3089",
     "build": "SITE_ID=1in8bn vite build",
+    "build:pages": "vite build --config vite.pages.config.ts",
+    "preview:pages": "vite preview --config vite.pages.config.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "events": "tsx scripts/event-catalog.ts",

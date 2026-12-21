@@ -1,0 +1,354 @@
+{
+  "version": 2,
+  "title": "Маленькие истории",
+  "id": "small_moments",
+  "level": "a1_a2",
+  "events": [
+    {
+      "id": "find_the_seedling",
+      "topic": "find_the_seedling",
+      "age": [
+        8,
+        14
+      ],
+      "weight": 1,
+      "requires": [
+        "siblings"
+      ],
+      "en": "How can I tell which cup is mine?",
+      "ru": "Как мне понять, какой стаканчик мой?",
+      "target": "which cup is mine",
+      "title": "Мой стаканчик",
+      "context": "Вода смыла имена с двух стаканчиков с рассадой. Ты помнишь, что у ростка младшего брата загнут листик. Брат хочет сам узнавать свой стаканчик.",
+      "speaker": "Младший брат",
+      "hint": "Подумай, что поможет брату в каждом случае: рисунок, место или совместный поиск.",
+      "vocabulary": [
+        {
+          "en": "which cup is mine",
+          "ru": "какой стаканчик мой"
+        },
+        {
+          "en": "How can I tell",
+          "ru": "Как мне понять"
+        }
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "draw_a_star",
+          "en": "Let's draw a star on your cup.",
+          "ru": "Давай нарисуем звезду на твоём стаканчике.",
+          "result": {
+            "ru": "Брат находит стаканчик по звезде и сам берётся за лейку.",
+            "title": "Звёздная отметка",
+            "effects": {
+              "knowledge": 1,
+              "happiness": 1
+            }
+          }
+        },
+        {
+          "id": "move_it_to_the_window",
+          "en": "Let's put your cup by the window.",
+          "ru": "Давай поставим твой стаканчик у окна.",
+          "result": {
+            "ru": "Брат запоминает место у окна и находит там свой росток.",
+            "title": "Место у окна",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        },
+        {
+          "id": "look_together",
+          "en": "Let's look together. You can choose first.",
+          "ru": "Давай поищем вместе. Ты можешь выбрать первым.",
+          "result": {
+            "ru": "Брат первым выбирает стаканчик, а ты подтверждаешь его выбор.",
+            "title": "Совместный поиск",
+            "effects": {
+              "happiness": 1,
+              "social": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "water_the_seedling",
+      "topic": "water_the_seedling",
+      "age": [
+        9,
+        15
+      ],
+      "weight": 1,
+      "requires": [
+        "siblings"
+      ],
+      "after": {
+        "id": "find_the_seedling",
+        "answer": "draw_a_star"
+      },
+      "en": "I see a star here. Which cup should I water?",
+      "ru": "Я вижу здесь звезду. Какой стаканчик мне полить?",
+      "target": "on the side of the cup",
+      "title": "Звезда на стаканчике",
+      "context": "Новая весна. Брат снова посадил семечко в стаканчик, на котором ты нарисовал звезду. Рядом стоит похожий стаканчик с наклейкой в виде звезды.",
+      "speaker": "Брат",
+      "hint": "Подумай, поможет ли брату подсказка, указание или возможность сравнить отметки.",
+      "vocabulary": [
+        {
+          "en": "on the side of your cup",
+          "ru": "сбоку на твоём стаканчике"
+        },
+        {
+          "en": "compare the stars",
+          "ru": "сравнить звёзды"
+        }
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "describe_the_mark",
+          "en": "I drew the star on the side of your cup.",
+          "ru": "Я нарисовал звезду сбоку на твоём стаканчике.",
+          "result": {
+            "ru": "Брат осматривает стаканчики, находит звезду сбоку и берёт лейку.",
+            "title": "Нашёл по подсказке",
+            "effects": {
+              "knowledge": 2
+            }
+          }
+        },
+        {
+          "id": "point_to_the_cup",
+          "en": "Here, this one is yours.",
+          "ru": "Вот, этот твой.",
+          "result": {
+            "ru": "Брат сразу поливает нужный росток и благодарит тебя.",
+            "title": "Стаканчик найден",
+            "effects": {
+              "happiness": 1,
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "compare_the_stars",
+          "en": "Put them side by side and compare the stars.",
+          "ru": "Поставь их рядом и сравни звёзды.",
+          "result": {
+            "ru": "Брат ставит стаканчики рядом и выбирает тот, где звезда нарисована, а не наклеена.",
+            "title": "Самостоятельный выбор",
+            "effects": {
+              "knowledge": 1,
+              "happiness": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "which_glasses",
+      "topic": "which_glasses",
+      "age": [
+        16,
+        24
+      ],
+      "weight": 1,
+      "en": "Can you bring the glasses?",
+      "ru": "Можешь принести стаканы?",
+      "target": "glasses — очки или стаканы",
+      "title": "Что принести?",
+      "context": "Вы накрываете на стол. На кухне остались мамины очки, а рядом с кувшином стоят два стакана.",
+      "speaker": "Мама",
+      "hint": "Уточни, какую вещь имеет в виду мама.",
+      "vocabulary": [
+        {
+          "en": "bring the glasses",
+          "ru": "принести очки или стаканы"
+        },
+        {
+          "en": "pitcher",
+          "ru": "кувшин"
+        }
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "ask_about_eyeglasses",
+          "en": "Do you mean your glasses?",
+          "ru": "Ты про свои очки?",
+          "result": {
+            "ru": "Мама качает головой и показывает на кувшин. «No, the ones for water.»",
+            "title": "Кувшин с водой",
+            "effects": {
+              "knowledge": 1
+            }
+          }
+        },
+        {
+          "id": "ask_about_drinking_glasses",
+          "en": "Do you mean the glasses by the pitcher?",
+          "ru": "Ты имеешь в виду стаканы у кувшина?",
+          "result": {
+            "ru": "Мама подтверждает, и ты ставишь стаканы на стол.",
+            "title": "Стаканы у кувшина",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "ask_her_to_point",
+          "en": "Can you point to what you need?",
+          "ru": "Можешь показать, что тебе нужно?",
+          "result": {
+            "ru": "Мама указывает на стаканы, и ты приносишь их.",
+            "title": "Мама показывает",
+            "effects": {
+              "happiness": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feed_the_cat",
+      "topic": "feed_the_cat",
+      "age": [
+        25,
+        35
+      ],
+      "weight": 1,
+      "en": "Can you feed him tomorrow morning?",
+      "ru": "Можешь покормить его завтра утром?",
+      "target": "I can / I can only … / I can’t",
+      "title": "Утренний визит",
+      "context": "Завтра соседка уезжает до рассвета. Её кот трётся о твою ногу, пока она снимает с кольца запасной ключ.",
+      "speaker": "Соседка",
+      "hint": "Выбери ответ, который точно передаёт, когда ты сможешь прийти.",
+      "vocabulary": [
+        {
+          "en": "feed him",
+          "ru": "покормить его"
+        },
+        {
+          "en": "tomorrow morning",
+          "ru": "завтра утром"
+        }
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "offer_after_nine",
+          "en": "I can only come after nine.",
+          "ru": "Я смогу прийти только после девяти.",
+          "result": {
+            "ru": "«После девяти подойдёт. Он обычно спит до десяти». Соседка кладёт ключ тебе в ладонь.",
+            "title": "Время подходит",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "commit_to_the_morning",
+          "en": "I can feed him tomorrow morning.",
+          "ru": "Я могу покормить его завтра утром.",
+          "result": {
+            "ru": "Соседка оставляет тебе запасной ключ и спокойно уезжает.",
+            "title": "Ключ у тебя",
+            "effects": {
+              "happiness": 1,
+              "social": 2
+            }
+          }
+        },
+        {
+          "id": "decline",
+          "en": "I can’t come tomorrow morning.",
+          "ru": "Я не смогу прийти завтра утром.",
+          "result": {
+            "ru": "Соседка благодарит тебя за честный ответ, пишет другому знакомому и договаривается о визите.",
+            "title": "Помощь найдена",
+            "effects": {
+              "knowledge": 1,
+              "social": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "laundry_cart",
+      "topic": "laundry_cart",
+      "age": [
+        36,
+        45
+      ],
+      "weight": 1,
+      "en": "Are you using this?",
+      "ru": "Ты пользуешься этой тележкой?",
+      "target": "You can take it / I need it for another minute",
+      "title": "Тележка в прачечной",
+      "context": "В прачечной посетитель показывает на тележку с твоей пустой корзиной. У сушилок есть ещё одна свободная тележка.",
+      "speaker": "Посетитель прачечной",
+      "hint": "Выбери, что сообщить: тележка уже свободна, нужна ещё ненадолго или рядом есть другая.",
+      "vocabulary": [
+        {
+          "en": "using this",
+          "ru": "пользуешься этой"
+        },
+        {
+          "en": "another minute",
+          "ru": "ещё минуту"
+        }
+      ],
+      "kind": "meaning_choice",
+      "mode": "ready_replies",
+      "options": [
+        {
+          "id": "ask_for_a_minute",
+          "en": "I need it for another minute. Could you wait?",
+          "ru": "Она нужна мне ещё на минуту. Подождёшь?",
+          "result": {
+            "ru": "Посетитель ждёт, пока ты снимешь корзину, а потом забирает тележку.",
+            "title": "Ещё минута",
+            "effects": {
+              "social": 1
+            }
+          }
+        },
+        {
+          "id": "point_to_another_cart",
+          "en": "That one is free by the dryers.",
+          "ru": "Вон та свободна у сушилок.",
+          "result": {
+            "ru": "Посетитель берёт тележку у сушилок, и обе стирки продолжаются без задержки.",
+            "title": "Свободная тележка",
+            "effects": {
+              "happiness": 1
+            }
+          }
+        },
+        {
+          "id": "free_the_cart",
+          "en": "You can take it. I’m done with it.",
+          "ru": "Можешь взять. Она мне больше не нужна.",
+          "result": {
+            "ru": "Ты снимаешь корзину. Посетитель подкатывает тележку к своей машинке.",
+            "title": "Тележка свободна",
+            "effects": {
+              "social": 2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

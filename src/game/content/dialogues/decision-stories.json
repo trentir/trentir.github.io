@@ -1,4 +1,108 @@
 {
+  "temperament": [
+    {
+      "title": "Башня из кубиков",
+      "context": "Ты играешь с кубиками. Рядом другой ребёнок строит башню.",
+      "speaker": "Ребёнок",
+      "hint": "В каждом ответе герой по-своему включается в игру.",
+      "vocabulary": [
+        {
+          "en": "a tower",
+          "ru": "башня"
+        }
+      ],
+      "scene": {
+        "en": "Want to build a tower?",
+        "ru": "Хочешь построить башню?"
+      },
+      "choices": {
+        "curious": {
+          "en": "How did you do that?",
+          "ru": "Как у тебя так получилось?"
+        },
+        "sociable": {
+          "en": "Let's build it together.",
+          "ru": "Давай построим её вместе."
+        },
+        "careful": {
+          "en": "I'll watch first.",
+          "ru": "Я сначала посмотрю."
+        },
+        "energetic": {
+          "en": "I'll make a big tower!",
+          "ru": "Я построю большую башню!"
+        }
+      }
+    },
+    {
+      "title": "Мяч на площадке",
+      "context": "К твоим ногам подкатывается мяч. Другой ребёнок бежит за ним.",
+      "speaker": "Ребёнок",
+      "hint": "В каждом ответе герой по-своему включается в игру.",
+      "vocabulary": [
+        {
+          "en": "play with me",
+          "ru": "поиграть со мной"
+        }
+      ],
+      "scene": {
+        "en": "Want to play with me?",
+        "ru": "Хочешь поиграть со мной?"
+      },
+      "choices": {
+        "curious": {
+          "en": "How do we play?",
+          "ru": "Как мы будем играть?"
+        },
+        "sociable": {
+          "en": "Yes, let's play together.",
+          "ru": "Да, давай играть вместе."
+        },
+        "careful": {
+          "en": "Show me first.",
+          "ru": "Сначала покажи мне."
+        },
+        "energetic": {
+          "en": "Yes! Catch the ball!",
+          "ru": "Да! Лови мяч!"
+        }
+      }
+    },
+    {
+      "title": "Рисунок мелом",
+      "context": "На площадке рисуют мелом. Взрослый протягивает тебе кусочек мела.",
+      "speaker": "Взрослый",
+      "hint": "В каждом ответе герой по-своему включается в игру.",
+      "vocabulary": [
+        {
+          "en": "draw",
+          "ru": "рисовать"
+        }
+      ],
+      "scene": {
+        "en": "Do you want to draw?",
+        "ru": "Хочешь порисовать?"
+      },
+      "choices": {
+        "curious": {
+          "en": "What can I draw?",
+          "ru": "Что я могу нарисовать?"
+        },
+        "sociable": {
+          "en": "Let's draw together.",
+          "ru": "Давай нарисуем вместе."
+        },
+        "careful": {
+          "en": "Can I watch you first?",
+          "ru": "Можно я сначала посмотрю?"
+        },
+        "energetic": {
+          "en": "I'll draw a big sun!",
+          "ru": "Я нарисую большое солнце!"
+        }
+      }
+    }
+  ],
   "relationship": [
     {
       "scene": {
